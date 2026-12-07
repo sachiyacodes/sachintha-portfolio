@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download, FileText, Lock, Mail } from "lucide-react";
+import { ArrowUpRight, Download, FileText, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyCodeButton } from "@/components/CaseStudyInteractive";
@@ -258,7 +258,7 @@ export default function ResumePage() {
                 </Link>
               </div>
 
-              <div className="divide-y rounded-[22px] border border-black/[0.09] bg-white">
+              <div className="divide-y divide-black/[0.07] rounded-[22px] border border-black/[0.09] bg-white">
                 {resumeData.projects.map((proj) => (
                   <Link
                     key={proj.name}
@@ -278,12 +278,7 @@ export default function ResumePage() {
                       <span className="hidden font-mono text-xs text-[#6B6260] sm:inline">
                         {proj.stack}
                       </span>
-                      {!proj.repoUrl && (
-                        <Badge tone="warn">
-                          <Lock className="h-2.5 w-2.5" aria-hidden="true" />
-                          <span>Private</span>
-                        </Badge>
-                      )}
+                      {!proj.repoUrl && <Badge tone="warn">Private</Badge>}
                       <span className="font-sans text-xs font-semibold text-[#09090B] transition-transform duration-200 group-hover:translate-x-0.5">
                         Full details →
                       </span>

@@ -127,7 +127,7 @@ export function CapabilityRows() {
         {/* Hairline-Divided Interactive Rows (Locked row height, smooth merged [->][Open] hover) */}
         <div
           data-reveal-scope
-          className="divide-y border-y"
+          className="divide-y divide-black/[0.08] border-y"
           style={{ borderColor: "var(--theme-border)" }}
         >
           {projects.map((project, idx) => (
