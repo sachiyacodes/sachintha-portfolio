@@ -116,14 +116,14 @@ const HERO_POLYGON_TAGS: Array<{
   },
   {
     id: "tag-kdu",
-    label: "BSc DS & BA · KDU",
+    label: "KDU · DS & BA",
     leftPct: "85.2%",
     topPct: "10.8%",
     delayMs: 2180,
   },
   {
-    id: "tag-fixtures",
-    label: "6,080 EPL FIXTURES",
+    id: "tag-ai",
+    label: "AI-ASSISTED BUILDER",
     leftPct: "44.5%",
     topPct: "52.5%",
     delayMs: 2520,
@@ -395,26 +395,26 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
                 className="mb-5 inline-flex items-center gap-2"
               >
                 <span className="id-tag-clipped inline-flex items-center border border-[#09090B]/30 bg-white/45 px-3 py-1 font-mono text-xs font-medium tracking-[0.12em] text-[#09090B] uppercase backdrop-blur-xs">
-                  FOUNDER @ 94X · DATA SCIENCE · ML · SOFTWARE
+                  SACHINTHA WIJEKOON
                 </span>
               </div>
 
               <h1
                 id="hero-heading"
                 data-reveal-lines
-                className="text-[2.25rem] leading-[1.04] font-semibold tracking-[-0.035em] text-[#09090B] sm:text-[3.1rem] lg:text-[3.85rem]"
+                className="text-[2.3rem] leading-[1.04] font-semibold tracking-[-0.035em] text-[#09090B] sm:text-[3.2rem] lg:text-[3.95rem]"
               >
-                Models audited out of time. Software built to hold up.
+                Clean data. Tested models. Working software.
               </h1>
             </div>
 
-            <div className="mt-8 max-w-[440px] md:mt-16">
+            <div className="mt-8 max-w-[410px] md:mt-16">
               <p
                 data-reveal-lines
                 className="text-base leading-relaxed font-normal text-[#241E1C] sm:text-[1.0625rem]"
               >
-                Founder of 94X and Data Science &amp; Analytics undergraduate at KDU
-                building walk-forward ML, SQL pipelines, and full-stack software.
+                Data Science undergraduate at KDU &amp; Founder of 94X — building web apps,
+                SQL pipelines, and ML projects with AI-assisted workflows.
               </p>
 
               <div
@@ -488,18 +488,12 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
                   <AnimatedFactValue raw={fact.value} active={statsActive} />
                 </p>
                 <p
-                  className="mt-2.5 text-base font-medium"
-                  style={{ color: "var(--theme-text)" }}
+                  className="mt-2 text-sm font-medium"
+                  style={{ color: "var(--theme-muted)" }}
                 >
                   {fact.label}
                 </p>
               </div>
-              <p
-                className="mt-2 font-mono text-xs tracking-[0.04em]"
-                style={{ color: "var(--theme-muted)" }}
-              >
-                {fact.source}
-              </p>
             </div>
           ))}
         </div>

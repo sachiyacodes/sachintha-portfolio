@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  S_LOGO_BOTTOM_PATH,
+  S_LOGO_ORANGE_PATH,
+  S_LOGO_TOP_PATH,
+  S_LOGO_VIEWBOX,
+} from "@/components/BrandSignature";
 
 const STORAGE_KEY = "sachintha-loader-v1";
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -45,7 +51,7 @@ export function SessionPreloader() {
   const leftRef = useRef<HTMLSpanElement | null>(null);
   const rightRef = useRef<HTMLSpanElement | null>(null);
   const markRef = useRef<SVGSVGElement | null>(null);
-  const frag1Ref = useRef<SVGGElement | null>(null);
+  const frag1Ref = useRef<SVGPathElement | null>(null);
   const frag2Ref = useRef<SVGPathElement | null>(null);
   const frag3Ref = useRef<SVGPathElement | null>(null);
   const [removed, setRemoved] = useState(false);
@@ -294,44 +300,32 @@ export function SessionPreloader() {
         {"\u00A0".repeat(9)}
       </span>
 
-      {/* Central 3-fragment hexagonal SW brand mark assembly */}
+      {/* Central 3-fragment assembly of Sachintha's uploaded 3-piece S logo */}
       <svg
         ref={markRef}
         aria-hidden="true"
-        viewBox="0 0 72 72"
-        className="h-16 w-16 overflow-visible text-[#09090B]"
+        viewBox={S_LOGO_VIEWBOX}
+        className="h-14 w-auto overflow-visible text-[#09090B]"
       >
-        {/* Fragment 1: outer architectural hexagon + top orange diamond vertex */}
-        <g ref={frag1Ref} style={{ opacity: 0 }}>
-          <polygon
-            points="36,4 64,20 64,52 36,68 8,52 8,20"
-            fill="rgba(9,9,11,0.04)"
-            stroke="currentColor"
-            strokeOpacity="0.28"
-            strokeWidth="2.2"
-          />
-          <polygon points="36,4 50,12 36,20 22,12" fill="#EA580C" />
-        </g>
-        {/* Fragment 2: crisp geometric S monogram stroke */}
+        {/* Fragment 1: top curved S-blade */}
         <path
-          ref={frag2Ref}
-          d="M30.4 27 H22.4 C19.8 27 18.4 28.6 18.4 30.6 C18.4 32.6 19.8 33.8 22.6 34.4 L26.8 35.4 C30 36.2 31.6 37.8 31.6 40.4 C31.6 43.4 29.2 45.2 25.4 45.2 H17.6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          ref={frag1Ref}
+          d={S_LOGO_TOP_PATH}
+          fill="currentColor"
           style={{ opacity: 0 }}
         />
-        {/* Fragment 3: crisp geometric W monogram stroke */}
+        {/* Fragment 2: centre vivid orange parallelogram core */}
+        <path
+          ref={frag2Ref}
+          d={S_LOGO_ORANGE_PATH}
+          fill="#FA7921"
+          style={{ opacity: 0 }}
+        />
+        {/* Fragment 3: bottom curved S-blade */}
         <path
           ref={frag3Ref}
-          d="M36.8 27.2 L40.2 45 L45.2 33.6 L50.2 45 L53.8 27.2"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          d={S_LOGO_BOTTOM_PATH}
+          fill="currentColor"
           style={{ opacity: 0 }}
         />
       </svg>

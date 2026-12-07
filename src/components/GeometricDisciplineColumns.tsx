@@ -22,36 +22,36 @@ const COLUMNS: DisciplineColumn[] = [
   {
     id: "col-audit",
     number: "01",
-    title: "Source Auditing",
-    description: "SHA-256 raw checksums and logged row exclusions before modelling.",
+    title: "Clean Data First",
+    description: "Check raw files and fix bad rows.",
     kind: "hexagons",
   },
   {
     id: "col-chron",
     number: "02",
-    title: "Walk-Forward Splits",
-    description: "Strict T-1 cutoffs and untouched temporal holdouts.",
+    title: "Honest Testing",
+    description: "Test models on unseen future data.",
     kind: "bars",
   },
   {
     id: "col-sql",
     number: "03",
-    title: "SQL Reconciliation",
-    description: "Shared batch contracts across Python, PostgreSQL, and BigQuery.",
+    title: "SQL Pipelines",
+    description: "Match numbers across Python & SQL.",
     kind: "arcs",
   },
   {
     id: "col-tx",
     number: "04",
-    title: "Transactional Locks",
-    description: "Sorted FOR UPDATE locks and immutable PL/pgSQL triggers.",
+    title: "AI-Assisted Speed",
+    description: "Ship full-stack apps fast with AI.",
     kind: "cubes",
   },
   {
     id: "col-ci",
     number: "05",
-    title: "Automated CI Gates",
-    description: "Bootstrap promotion checks, Docker Postgres CI, and socket tests.",
+    title: "Automated Checks",
+    description: "Verify builds with automated tests.",
     kind: "pentagon",
   },
 ];
@@ -199,7 +199,7 @@ export function GeometricDisciplineColumns() {
             data-reveal-block
             className="font-mono text-xs font-medium tracking-[0.14em] text-[#C2410C] uppercase"
           >
-            ENGINEERING METHODOLOGY
+            HOW I WORK
           </p>
           <h2
             id="disciplines-heading"
@@ -207,9 +207,9 @@ export function GeometricDisciplineColumns() {
             className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] sm:text-[2.5rem] sm:leading-[1.1]"
             style={{ color: "var(--theme-text)" }}
           >
-            Built for reviewers who read the code.{" "}
+            Simple standards.{" "}
             <span style={{ color: "var(--theme-heading-accent)" }}>
-              Five standards applied across repositories.
+              Applied across every build.
             </span>
           </h2>
         </div>

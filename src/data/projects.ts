@@ -58,9 +58,9 @@ export const projects: PortfolioProject[] = [
     category: "Software",
     roleTier: "founder-lead",
     accentHex: "#EA580C",
-    type: "Founder · Multi-Division Agency Platform, CMS & CRM",
+    type: "Founder · Multi-Division Agency Website, CRM & CMS",
     summary:
-      "Founded 94X (94X Tech, 94X Live, 94X Social) and architected its full-stack agency platform with idempotent lead capture, staff CRM, draft/publish PostgreSQL CMS, customer portal, and Cloudflare Workers edge deployment.",
+      "Founded 94X (94X Tech, 94X Live, 94X Social) and built its agency website, client enquiry CRM, and PostgreSQL content system using AI-assisted development workflows and automated tests.",
     proof:
       "Verified by 454 automated Vitest unit/PGlite tests, 83 PostgreSQL 16 integration tests, and 48 Playwright + axe WCAG 2.2 AA end-to-end checks.",
     badges: [

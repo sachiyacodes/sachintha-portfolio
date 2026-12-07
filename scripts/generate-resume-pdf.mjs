@@ -75,7 +75,7 @@ const html = `<!doctype html>
 
     @page {
       size: A4 portrait;
-      margin: 8.8mm 11.5mm;
+      margin: 12mm 14mm;
     }
 
     * {
@@ -88,8 +88,8 @@ const html = `<!doctype html>
       background: #ffffff;
       color: #111114;
       font-family: "GeistSans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 8.8pt;
-      line-height: 1.33;
+      font-size: 9.4pt;
+      line-height: 1.42;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -159,24 +159,24 @@ const html = `<!doctype html>
 
     /* Sections */
     section {
-      margin-top: 6.5px;
+      margin-top: 10px;
     }
 
     h2 {
-      font-size: 8pt;
+      font-size: 8.3pt;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.08em;
       color: #09090b;
       border-bottom: 1px solid #d4d4d8;
-      padding-bottom: 1.5px;
-      margin-bottom: 3.5px;
+      padding-bottom: 2px;
+      margin-bottom: 5px;
     }
 
     .summary {
       color: #27272a;
-      font-size: 8.75pt;
-      line-height: 1.34;
+      font-size: 9.2pt;
+      line-height: 1.42;
     }
 
     /* Skills */
@@ -289,7 +289,7 @@ const html = `<!doctype html>
     <header class="header">
       <div class="header-top">
         <h1>${esc(resumeData.name.toUpperCase())}</h1>
-        <span class="headline">${esc(resumeData.headline)}</span>
+        ${resumeData.headline ? `<span class="headline">${esc(resumeData.headline)}</span>` : ""}
       </div>
       <div class="contact-row">
         <span>${esc(resumeData.location)}</span>
@@ -310,7 +310,7 @@ const html = `<!doctype html>
     </section>
 
     <section>
-      <h2>Founder &amp; Engineering Experience</h2>
+      <h2>Experience</h2>
       <div class="entries">
         ${resumeData.experience
           .map(
@@ -349,7 +349,7 @@ const html = `<!doctype html>
     </section>
 
     <section>
-      <h2>Selected Engineering &amp; Data Projects</h2>
+      <h2>Projects</h2>
       <div class="entries">
         ${resumeData.projects
           .map(

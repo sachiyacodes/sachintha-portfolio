@@ -77,7 +77,7 @@ export const caseStudies: CaseStudy[] = [
     title: "94",
     titleAccent: "X",
     fullTitle: "94X",
-    category: "Founder · Independent Multi-Division Agency & Edge Platform",
+    category: "Founder · Independent Multi-Division Agency",
     templateTier: "software-flagship",
     accentHex: "#EA580C",
     badges: [
@@ -85,9 +85,9 @@ export const caseStudies: CaseStudy[] = [
       { label: "Private", tone: "warn" },
     ],
     summary:
-      "Founded 94X — an independent Sri Lankan agency uniting technology (94X Tech), live events (94X Live), and digital campaigns (94X Social) — and architected its full-stack agency platform, PostgreSQL CMS, staff CRM, customer portal, and Cloudflare Workers edge runtime.",
-    status: "Private source reviewed at commit 43cf22a · live edge deployment on Cloudflare Workers",
-    role: "Founder & sole platform engineer under sachiyacodes (94X / 94X Global).",
+      "Founded 94X — an independent Sri Lankan agency uniting software builds (94X Tech), live events (94X Live), and digital media (94X Social) — and built its full-stack agency website, client enquiry CRM, and PostgreSQL content system using AI-assisted development workflows.",
+    status: "Private source reviewed at commit 43cf22a · deployed on Cloudflare Workers",
+    role: "Founder of 94X; built and verified using AI-assisted coding workflows under sachiyacodes.",
     stack: [
       "Next.js 16",
       "TypeScript",

@@ -87,14 +87,13 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
                 data-reveal-lines
                 className="mt-4 max-w-xl text-3xl font-semibold tracking-[-0.035em] text-[#09090B] sm:text-4xl lg:text-[3.1rem] lg:leading-[1.05]"
               >
-                Proof that persists. Built, tested, and traceable end to end.
+                Let&apos;s build something useful.
               </h2>
             </div>
 
             <div className="lg:pl-8">
               <p className="max-w-md text-base leading-relaxed text-[#1E1917]">
-                Hiring across Data Science, Analytics, or Software Engineering?
-                Send a quick note or download the 1-page ATS résumé.
+                Open to internships, collaborations, and project enquiries.
               </p>
 
               {/* Paired Slanted Merge Buttons */}
@@ -138,8 +137,8 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
                 </Link>
 
                 <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#524B4B]">
-                  Founder of 94X and BSc (Hons) Data Science &amp; Business Analytics
-                  undergraduate at KDU, Sri Lanka.
+                  Data Science &amp; Business Analytics undergraduate at KDU (entering
+                  3rd year) and Founder of 94X.
                 </p>
               </div>
 
