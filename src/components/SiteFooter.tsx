@@ -138,7 +138,16 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
 
                 <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#524B4B]">
                   Data Science &amp; Business Analytics undergraduate at KDU (entering
-                  3rd year) and Founder of 94X.
+                  3rd year) and Founder of{" "}
+                  <a
+                    href="https://94x-site.94xglobal.workers.dev"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-[#09090B] underline decoration-black/25 underline-offset-4 transition-opacity hover:opacity-70"
+                  >
+                    94X ↗
+                  </a>
+                  .
                 </p>
               </div>
 
@@ -262,6 +271,17 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
                     Profiles
                   </p>
                   <ul className="mt-3 space-y-2 text-sm font-medium">
+                    <li>
+                      <a
+                        href="https://94x-site.94xglobal.workers.dev"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 transition-opacity duration-180 hover:opacity-65"
+                      >
+                        <span>94X Agency</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </li>
                     <li>
                       <a
                         href="https://github.com/sachiyacodes"

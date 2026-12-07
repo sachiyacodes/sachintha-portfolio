@@ -704,8 +704,14 @@ html.anim-ready [data-reveal-scope]:not([data-reveal-done]) [data-reveal-pop] {
 }
 
 /* Shiki code blocks */
+.shiki-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .shiki-wrap pre {
   margin: 0;
+  max-width: 100%;
   padding: 16px 20px;
   overflow-x: auto;
   background-color: #09090C !important;

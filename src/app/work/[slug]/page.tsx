@@ -128,8 +128,8 @@ function CodeBlockSection({
   if (!study.querySample || !highlightedCode) return null;
 
   return (
-    <section data-reveal-scope aria-labelledby="code-heading" className="mb-12">
-      <Card className="overflow-hidden">
+    <section data-reveal-scope aria-labelledby="code-heading" className="mb-12 min-w-0">
+      <Card className="min-w-0 overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] px-5 py-3.5">
           <div>
             <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
@@ -194,7 +194,7 @@ export default async function CaseStudyPage({
 
       <main
         id="main-content"
-        className="px-3 pt-4 pb-16 sm:px-6 sm:pt-5"
+        className="overflow-x-clip px-3 pt-4 pb-16 sm:px-6 sm:pt-5"
       >
         <div className="mx-auto w-full max-w-[1280px]">
           {/* Warm Moving-Gradient Case-Study Hero Stage */}

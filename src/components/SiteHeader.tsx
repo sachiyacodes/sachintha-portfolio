@@ -57,12 +57,13 @@ const MEGA_PANELS: Record<MenuPanelId, { heading: string; cards: MegaCard[] }> =
     heading: "Interactive Explorers, Résumé & Source Proofs",
     cards: [
       {
-        id: "res-graph",
-        eyebrow: "Interactive Explorers",
-        title: "Live Confirmation & Holdout Demos",
-        description: "Inspect 380 EPL match predictions and 56-day GBP forecast folds in browser.",
-        href: "/work/touchline#interactive-demo",
-        icon: "demos",
+        id: "res-94x",
+        eyebrow: "Founder · Live Agency Site",
+        title: "94X (94X Tech · Live · Social)",
+        description: "Visit the live 94X independent Sri Lankan agency website.",
+        href: "https://94x-site.94xglobal.workers.dev",
+        external: true,
+        icon: "graph",
       },
       {
         id: "res-resume",
@@ -76,10 +77,10 @@ const MEGA_PANELS: Record<MenuPanelId, { heading: string; cards: MegaCard[] }> =
         id: "res-github",
         eyebrow: "Public Repositories",
         title: "GitHub (@sachiyacodes)",
-        description: "Tagged source releases, SQL warehouse views, and automated CI checks.",
+        description: "Tagged source releases, SQL warehouse views, and interactive ML demos.",
         href: "https://github.com/sachiyacodes",
         external: true,
-        icon: "graph",
+        icon: "demos",
       },
     ],
   },
@@ -815,6 +816,16 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                       className="flex min-h-11 items-center justify-between rounded-xl px-3.5 text-base font-medium text-[#09090B] hover:bg-[#EAE6E4]"
                     >
                       <span>Download Résumé PDF</span>
+                      <ArrowUpRight className="h-4 w-4 text-[#524B4B]" aria-hidden="true" />
+                    </a>
+                    <a
+                      href="https://94x-site.94xglobal.workers.dev"
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex min-h-11 items-center justify-between rounded-xl px-3.5 text-base font-medium text-[#09090B] hover:bg-[#EAE6E4]"
+                    >
+                      <span>Visit 94X Agency</span>
                       <ArrowUpRight className="h-4 w-4 text-[#524B4B]" aria-hidden="true" />
                     </a>
                     <Link
