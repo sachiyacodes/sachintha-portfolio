@@ -1,10 +1,12 @@
 # Sachintha Wijekoon — Portfolio
 
-An editorial portfolio built with Next.js 16 App Router, React and TypeScript. It presents six evidence-led projects with responsive case studies, a saved light/dark theme, reduced-motion support and a privacy-redacted UD Camera dashboard capture.
+Live site: **[sachinthawijekoon.vercel.app](https://sachinthawijekoon.vercel.app)**
 
-## Run on Windows
+An editorial personal portfolio built with Next.js 16 App Router, React 19, and TypeScript. It presents six evidence-led software, data analytics, and machine-learning research case studies with self-hosted typography (`next/font`), responsive image optimization (`next/image`), a persisted light/dark theme, reduced-motion support, and commit-pinned source disclosures.
 
-Requirements: Node.js compatible with Next.js 16 and npm.
+## Run locally (Windows PowerShell)
+
+Requirements: Node.js 22+ and npm.
 
 ```powershell
 npm ci
@@ -16,32 +18,32 @@ Open `http://127.0.0.1:3000`. If port 3000 is occupied, use the alternate URL pr
 ## Quality checks
 
 ```powershell
+npm run lint
+npm run typecheck
 npm test
 npm run build
-npm run typecheck
 ```
 
-Stop the development server before building so the build can use Next.js's standard `.next` directory. ESLint is not configured yet; the current package has no lint script or ESLint dependency. GitHub Actions is configured to run the lockfile-based install, build, typecheck and data tests after the project is pushed to a GitHub repository.
+Stop any running development server before building so Next.js can write cleanly to `.next` (or pass `$env:NEXT_BUILD_DIR = ".next-verify"` for an isolated build). GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` on every push and pull request.
 
 ## Routes
 
-- `/` — introduction, selected project scenes, supporting work, About and Contact.
-- `/work` — filterable index of six projects.
-- `/work/[slug]` — case studies with media, architecture flows, decisions, evidence and limitations.
-- `/dev/palette` — development palette comparison; not included in the public sitemap and blocked in `robots.txt`.
+- `/` — Recruiter-first introduction, role-focus navigation, flagship project scenes, capabilities summary, and contact.
+- `/work` — Filterable archive of all six projects (`Analytics`, `Software`, `Research`, `Group work`).
+- `/work/[slug]` — Deep-dive engineering case studies with authentic captures/architecture diagrams, system flows, technical decisions, commit-pinned SQL/evidence, and honest limitations.
+- `not-found` (`404`) — Branded editorial fallback route.
+- `/dev/palette` — Local development palette laboratory; excluded from `sitemap.xml`, blocked in `robots.txt`, and disabled (`404`) in production.
 
-## Privacy and evidence
+## Privacy and evidence rules
 
-The UD Camera dashboard is a real capture with account identity, exact amounts, chart values and dates obscured. The image is `public/images/ud-camera-dashboard-sanitized.png`. Keep the original unsanitized capture private; do not link the private UD Camera repository. Evidence and publication constraints are recorded in `docs/project-evidence.md` and `docs/content-facts.md`.
+- **UD Camera (`public/images/ud-camera-dashboard-sanitized.png`)**: Authentic dashboard capture with account identity, exact amounts, chart values, and dates obscured for privacy. The private repository remains unlinked.
+- **CommerceLab & RetailPulse**: Bundled dashboard samples use deterministic synthetic data; optional BigQuery / PostgreSQL warehouse paths are documented with exact boundaries.
+- **Touchline**: Historical Premier League probability research using strict chronological splits and locked promotion gates—not live betting advice.
+- **LanDrop**: C# / WPF local-network streaming prerelease (`v2.0.1-rc.1`), illustrated via an audited protocol architecture diagram (`public/images/landrop/protocol-flow.svg`) and clear plaintext-LAN disclosures.
+- **KDU Academic Advisor**: Group 22 collaborative educational prototype (`IT3182 Essentials of AI`).
 
-CommerceLab dashboard samples are simulated; Touchline is historical research, not live betting advice; RetailPulse uses synthetic data; LanDrop is a prerelease and transfers are not end-to-end encrypted; KDU Academic Advisor is a group educational prototype. See each case study and the evidence notes for details.
+Full commit-pinned verification notes live in `docs/PORTFOLIO_EVIDENCE.md` and `docs/content-facts.md`.
 
 ## Deployment configuration
 
-Set `SITE_URL` to the exact public origin (for example, the final HTTPS domain) in the deployment environment before building. It supplies the canonical URL, absolute sitemap links and the sitemap reference in `robots.txt`. Without it, no canonical URL is emitted and the sitemap is empty. A domain has not been selected and no deployment has been created.
-
-Fonts are requested from Google Fonts; local system fallbacks are provided. The project does not contain environment secrets. Keep `templates/` as local reference material and do not publish its paid template assets.
-
-## Project documentation
-
-`PORTFOLIO_IMPLEMENTATION_PLAN.md` is the build specification. `docs/template-audit.md`, `docs/content-facts.md`, `docs/project-evidence.md` and `docs/design-decisions.md` track design, claims and asset rights.
+Set `SITE_URL=https://sachinthawijekoon.vercel.app` in the deployment environment so Next.js emits exact per-route canonical URLs, Open Graph URLs, `sitemap.xml`, and `robots.txt`.

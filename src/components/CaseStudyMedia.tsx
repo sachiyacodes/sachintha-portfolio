@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CaseMedia } from "@/data/caseStudies";
 import { Reveal } from "@/components/Reveal";
 
@@ -21,7 +22,15 @@ export function CaseStudyMedia({ media, projectTitle }: { media: CaseMedia[]; pr
         <Reveal className="case-gallery__reveal" key={item.src}>
           <figure className="case-gallery__figure">
             <div className="case-gallery__image">
-              <img src={item.src} alt={item.alt} loading={index === 0 ? "eager" : "lazy"} />
+              <Image
+                src={item.src}
+                alt={item.alt}
+                width={item.width}
+                height={item.height}
+                priority={index === 0}
+                unoptimized={item.unoptimized}
+                sizes={media.length === 1 || (media.length === 3 && index === 0) ? "(max-width: 900px) 94vw, 1280px" : "(max-width: 640px) 94vw, 630px"}
+              />
             </div>
             <figcaption><span>{String(index + 1).padStart(2, "0")} / {item.caption}</span><span>{projectTitle.toUpperCase()}</span></figcaption>
           </figure>

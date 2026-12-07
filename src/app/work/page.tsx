@@ -4,9 +4,18 @@ import { ProjectIndex } from "@/components/ProjectIndex";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
+const hasSiteUrl = Boolean(process.env.SITE_URL);
+
 export const metadata: Metadata = {
   title: "Selected Work | Sachintha Wijekoon",
   description: "A selected archive of analytics, software and research projects by Sachintha Wijekoon.",
+  alternates: hasSiteUrl ? { canonical: "/work" } : undefined,
+  openGraph: {
+    title: "Selected Work | Sachintha Wijekoon",
+    description: "A selected archive of analytics, software and research projects by Sachintha Wijekoon.",
+    url: hasSiteUrl ? "/work" : undefined,
+    type: "website",
+  },
 };
 
 export default function WorkPage() {

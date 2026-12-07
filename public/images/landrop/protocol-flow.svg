@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">LanDrop Local-Network Streaming Architecture (v2.0.1-rc.1)</title>
+  <desc id="desc">Protocol diagram showing UDP peer discovery on port 55002 and bounded 4 MiB TCP chunk streaming with LZ4 compression and 64-bit checksums on port 55001.</desc>
+  <rect width="1440" height="900" fill="#131515" />
+  <rect x="36" y="36" width="1368" height="828" fill="none" stroke="#2d3434" stroke-width="1.5" />
+
+  <!-- Top editorial bar -->
+  <text x="76" y="92" fill="#7de2d1" font-family="IBM Plex Mono, Consolas, monospace" font-size="15" letter-spacing="2.4">SYSTEM ARCHITECTURE DIAGRAM · AUDITED SOURCE COMMIT 3AB0A35</text>
+  <text x="1364" y="92" text-anchor="end" fill="#a3e0d7" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" letter-spacing="1.8">C# / WPF / .NET 10 · TRUSTED LAN</text>
+  <line x1="76" y1="116" x2="1364" y2="116" stroke="#2d3434" stroke-width="1" />
+
+  <!-- Headline -->
+  <text x="76" y="180" fill="#fffafb" font-family="Georgia, serif" font-size="48">Peer discovery &amp; bounded <tspan fill="#7de2d1" font-style="italic">TCP file streaming.</tspan></text>
+  <text x="76" y="216" fill="#a3e0d7" font-family="Segoe UI, Arial, sans-serif" font-size="18">Files and folder trees move directly across the local subnet in pooled chunks without buffering whole files in memory.</text>
+
+  <!-- Sender Node -->
+  <rect x="76" y="272" width="380" height="430" fill="#1b1f1f" stroke="#404747" stroke-width="1.5" />
+  <text x="108" y="314" fill="#7de2d1" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" letter-spacing="2">01 / SENDER PEER (WPF)</text>
+  <text x="108" y="356" fill="#fffafb" font-family="Georgia, serif" font-size="32">Outgoing Stream</text>
+  <line x1="108" y1="378" x2="424" y2="378" stroke="#2d3434" stroke-width="1" />
+
+  <rect x="108" y="404" width="316" height="68" fill="#131515" stroke="#2d3434" />
+  <text x="128" y="432" fill="#fffafb" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">File &amp; Folder Tree Walker</text>
+  <text x="128" y="455" fill="#a3e0d7" font-family="IBM Plex Mono, Consolas, monospace" font-size="12">Relative paths · manifest metadata</text>
+
+  <rect x="108" y="492" width="316" height="68" fill="#131515" stroke="#2d3434" />
+  <text x="128" y="520" fill="#fffafb" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Selective LZ4 Compression</text>
+  <text x="128" y="543" fill="#a3e0d7" font-family="IBM Plex Mono, Consolas, monospace" font-size="12">Bypasses pre-compressed media archives</text>
+
+  <rect x="108" y="580" width="316" height="86" fill="#143d37" stroke="#7de2d1" stroke-width="1" />
+  <text x="128" y="610" fill="#fffafb" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Pooled Buffer Framing</text>
+  <text x="128" y="634" fill="#7de2d1" font-family="IBM Plex Mono, Consolas, monospace" font-size="12">Max 4 MiB chunk · 64-bit stream checksum</text>
+  <text x="128" y="653" fill="#a3e0d7" font-family="IBM Plex Mono, Consolas, monospace" font-size="12">Pause / Resume / Cancel controls</text>
+
+  <!-- Center Network Channels -->
+  <rect x="522" y="302" width="396" height="148" fill="#182220" stroke="#339989" stroke-dasharray="6 4" stroke-width="1.5" />
+  <text x="720" y="338" text-anchor="middle" fill="#7de2d1" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" letter-spacing="2">UDP 55002 · DISCOVERY CHANNEL</text>
+  <text x="720" y="374" text-anchor="middle" fill="#fffafb" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600">Local Subnet Peer Broadcast</text>
+  <text x="720" y="402" text-anchor="middle" fill="#a3e0d7" font-family="IBM Plex Mono, Consolas, monospace" font-size="12">Announces device name &amp; listener endpoint</text>
+  <text x="720" y="426" text-anchor="middle" fill="#7de2d1" font-family="IBM Plex Mono, Consolas, monospace" font-size="13">← Bidirectional presence beacons →</text>
+
+  <line x1="456" y1="376" x2="522" y2="376" stroke="#7de2d1" stroke-width="2" />
+  <line x1="918" y1="376" x2="984" y2="376" stroke="#7de2d1" stroke-width="2" />
+
+  <rect x="522" y="490" width="396" height="182" fill="#1b1f1f" stroke="#7de2d1" stroke-width="1.5" />
+  <text x="720" y="528" text-anchor="middle" fill="#7de2d1" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" letter-spacing="2">TCP 55001 · TRANSFER CHANNEL</text>
+  <text x="720" y="564" text-anchor="middle" fill="#fffafb" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600">Framed Control + Chunk Stream</text>
+  <text x="720" y="594" text-anchor="middle" fill="#a3e0d7" font-family="IBM Plex Mono, Consolas, monospace" font-size="12">Control frame cap: 64 KiB · Data cap: 4 MiB</text>
+  <text x="720" y="618" text-anchor="middle" fill="#a3e0d7" font-family="IBM Plex Mono, Consolas, monospace" font-size="12">Plaintext LAN transport (optional PIN gate)</text>
+  <text x="720" y="648" text-anchor="middle" fill="#7de2d1" font-family="IBM Plex Mono, Consolas, monospace" font-size="13">Bounded sequential frames ─────────▶</text>
+
+  <line x1="456" y1="581" x2="522" y2="581" stroke="#7de2d1" stroke-width="2.5" />
+  <line x1="918" y1="581" x2="984" y2="581" stroke="#7de2d1" stroke-width="2.5" />
+
+  <!-- Receiver Node -->
+  <rect x="984" y="272" width="380" height="430" fill="#1b1f1f" stroke="#404747" stroke-width="1.5" />
+  <text x="1016" y="314" fill="#7de2d1" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" letter-spacing="2">02 / RECEIVER PEER (WPF)</text>
+  <text x="1016" y="356" fill="#fffafb" font-family="Georgia, serif" font-size="32">Bounded Guardrails</text>
+  <line x1="1016" y1="378" x2="1332" y2="378" stroke="#2d3434" stroke-width="1" />
+
+  <rect x="1016" y="404" width="316" height="68" fill="#131515" stroke="#2d3434" />
+  <text x="1036" y="432" fill="#fffafb" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Single-Connection Gate</text>
+  <text x="1036" y="455" fill="#a3e0d7" font-family="IBM Plex Mono, Consolas, monospace" font-size="12">30s handshake &amp; payload read timeouts</text>
+
+  <rect x="1016" y="492" width="316" height="68" fill="#131515" stroke="#2d3434" />
+  <text x="1036" y="520" fill="#fffafb" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Safe Path &amp; Size Enforcement</text>
+  <text x="1036" y="543" fill="#a3e0d7" font-family="IBM Plex Mono, Consolas, monospace" font-size="12">Duplicate collision rename · partial cleanup</text>
+
+  <rect x="1016" y="580" width="316" height="86" fill="#143d37" stroke="#7de2d1" stroke-width="1" />
+  <text x="1036" y="610" fill="#fffafb" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Integrity &amp; History Commit</text>
+  <text x="1036" y="634" fill="#7de2d1" font-family="IBM Plex Mono, Consolas, monospace" font-size="12">Verifies 64-bit checksum before finalize</text>
+  <text x="1036" y="653" fill="#a3e0d7" font-family="IBM Plex Mono, Consolas, monospace" font-size="12">Retains earlier completed batch files</text>
+
+  <!-- Footer boundary disclosure -->
+  <line x1="76" y1="756" x2="1364" y2="756" stroke="#2d3434" stroke-width="1" />
+  <text x="76" y="794" fill="#7de2d1" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" letter-spacing="1.6">HONEST BOUNDARY</text>
+  <text x="270" y="794" fill="#a3e0d7" font-family="Segoe UI, Arial, sans-serif" font-size="15">v2.0.1-rc.1 prerelease diagrammed from source. Stream checksums detect accidental corruption only (not TLS/E2EE).</text>
+  <text x="76" y="824" fill="#a3e0d7" font-family="IBM Plex Mono, Consolas, monospace" font-size="12">NO FABRICATED UI CAPTURE · DOCUMENTED PROTOCOL SPECIFICATION</text>
+</svg>

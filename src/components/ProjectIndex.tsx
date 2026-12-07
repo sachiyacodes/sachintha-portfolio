@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { categories, projects, type ProjectCategory } from "@/data/projects";
 
@@ -24,13 +25,13 @@ export function ProjectIndex() {
               <span className="work-row__number">{project.number}</span>
               <div className="work-row__main">
                 <div className="work-row__top"><span>{project.category} / {project.type}</span><span>{project.stack.slice(0, 3).join(" · ")}</span></div>
-                <h2>{project.title}</h2>
+                <h2><Link href={`/work/${project.slug}`}>{project.title}</Link></h2>
                 <p>{project.summary}</p>
                 {project.caveat && <small>{project.caveat}</small>}
               </div>
-              <a className="work-row__link" href={`/work/${project.slug}`}>
+              <Link className="work-row__link" href={`/work/${project.slug}`}>
                 Read case study<span aria-hidden="true">↗</span>
-              </a>
+              </Link>
             </article>
           ))}
         </div>

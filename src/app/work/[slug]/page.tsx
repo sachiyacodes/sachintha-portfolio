@@ -14,10 +14,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const study = caseStudyBySlug(slug);
   if (!study) return { title: "Project not found | Sachintha Wijekoon" };
+  const hasSiteUrl = Boolean(process.env.SITE_URL);
+  const route = `/work/${study.slug}`;
   return {
     title: `${study.fullTitle} | Sachintha Wijekoon`,
     description: study.summary,
-    openGraph: { title: `${study.fullTitle} | Sachintha Wijekoon`, description: study.summary, type: "article" },
+    alternates: hasSiteUrl ? { canonical: route } : undefined,
+    openGraph: {
+      title: `${study.fullTitle} | Sachintha Wijekoon`,
+      description: study.summary,
+      url: hasSiteUrl ? route : undefined,
+      type: "article",
+    },
   };
 }
 
@@ -42,7 +50,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="case-study__summary">{study.summary}</p>
           <div className="case-study__meta">
             <div><span>STATUS</span><strong>{study.status}</strong></div>
-            <div><span>ROLE / CREDIT</span><strong>{study.role}</strong></div>
+            <div><span>CONTRIBUTION / CREDIT</span><strong>{study.role}</strong></div>
             <div><span>STACK</span><strong>{study.stack.join(" / ")}</strong></div>
           </div>
           <div className="case-study__actions">
@@ -77,6 +85,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <div className="case-section__label"><span>04</span><span>TECHNICAL DECISIONS</span></div>
           <div><h2 id="case-decisions">Choices with <em>reasons.</em></h2><div className="case-decisions__list">{study.decisions.map((decision, decisionIndex) => <article key={decision.title}><span>{String(decisionIndex + 1).padStart(2, "0")}</span><div><h3>{decision.title}</h3><p>{decision.detail}</p></div></article>)}</div></div>
         </section>
+
+        {study.querySample && <section className="case-query" aria-labelledby="case-query-title">
+          <div className="case-section__label"><span>SQL</span><span>QUERY EXCERPT</span></div>
+          <div>
+            <h2 id="case-query-title">{study.querySample.title}</h2>
+            <pre><code>{study.querySample.sql}</code></pre>
+            <p>{study.querySample.explanation}</p>
+            <a href={study.querySample.sourceHref} target="_blank" rel="noreferrer">View full query at the reviewed source commit <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>}
 
         <section className="case-evidence" aria-labelledby="case-evidence-title">
           <div className="case-section__label"><span>05</span><span>EVIDENCE / MEASURES</span></div>
