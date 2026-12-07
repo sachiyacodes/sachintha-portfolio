@@ -1,4 +1,15 @@
-export type ProjectCategory = "Analytics" | "Software" | "Research" | "Group work";
+export type ProjectCategory = "ML" | "Analytics" | "Software" | "Group";
+
+export type ProjectBadge = {
+  label: "Synthetic data" | "Prerelease" | "Private" | "Group project" | "Real data" | "Audited";
+  tone: "warn" | "neutral" | "success";
+};
+
+export type ProjectStat = {
+  value: string;
+  label: string;
+  sourceRef: string;
+};
 
 export type PortfolioProject = {
   slug: string;
@@ -6,89 +17,230 @@ export type PortfolioProject = {
   title: string;
   shortTitle: string;
   category: ProjectCategory;
+  roleTier: "ml-lead" | "analytics-lead" | "software-proof" | "breadth";
+  accentHex: string;
   type: string;
   summary: string;
   proof?: string;
+  badges: ProjectBadge[];
+  stats: ProjectStat[];
   stack: string[];
+  skillTags: string[];
   image?: string;
   imageWidth?: number;
   imageHeight?: number;
   imageAlt?: string;
   imageNote?: string;
+  protocolPreview?: { label: string; value: string; detail: string }[];
+  repoUrl?: string;
+  demoUrl?: string;
+  releaseUrl?: string;
+  releaseLabel?: string;
   href: string;
   hrefLabel: string;
   featured?: boolean;
-  caveat?: string;
+  caveat: string;
 };
 
 export const projects: PortfolioProject[] = [
   {
-    slug: "ud-camera", number: "01", title: "UD Camera", shortTitle: "UD Camera",
-    category: "Software", type: "Retail operations / Private project",
-    summary: "A retail operations system for the everyday work behind a camera store, from stock and purchasing to checkout.",
-    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
-    image: "/images/ud-camera-dashboard-sanitized.png", imageWidth: 1818, imageHeight: 865,
-    imageAlt: "UD Camera dashboard with account identity and business figures obscured",
-    href: "/work/ud-camera", hrefLabel: "Read privacy-redacted engineering case study", featured: true,
-    caveat: "This is a real dashboard capture. Account identity, exact amounts, chart values and dates are obscured for privacy.",
+    slug: "touchline",
+    number: "01",
+    title: "Touchline",
+    shortTitle: "Touchline",
+    category: "ML",
+    roleTier: "ml-lead",
+    accentHex: "#10B981",
+    type: "Probabilistic ML / Walk-Forward Evaluation",
+    summary: "Out-of-time Premier League match outcome probabilities evaluated across 6,080 historical fixtures with frozen calibration and locked promotion gates.",
+    proof: "2025/26 confirmation (380 unseen matches): baseline 47.63% accuracy vs challenger 47.11% — challenger missed promotion gates, so baseline stayed active.",
+    badges: [
+      { label: "Real data", tone: "success" },
+      { label: "Audited", tone: "neutral" },
+    ],
+    stats: [
+      { value: "6,080", label: "EPL matches (2010–2026)", sourceRef: "MODEL_REPORT.md:7" },
+      { value: "5 families", label: "2,660 walk-forward preds", sourceRef: "MODEL_REPORT.md:9,18-24" },
+      { value: "47.63%", label: "Locked confirmation acc.", sourceRef: "MODEL_REPORT.md:33" },
+    ],
+    stack: ["Python", "scikit-learn", "SciPy", "FastAPI", "Next.js", "TypeScript"],
+    skillTags: ["Python", "scikit-learn", "SciPy", "Time-Split Validation", "FastAPI", "Next.js", "TypeScript", "pytest"],
+    image: "/images/touchline/dashboard.png",
+    imageWidth: 1440,
+    imageHeight: 1040,
+    imageAlt: "Touchline historical match probability interface showing Arsenal vs Chelsea outcome bars and snapshot cutoff warnings",
+    imageNote: "Running Next.js + FastAPI app · historical snapshot ends 24 May 2026",
+    repoUrl: "https://github.com/sachiyacodes/epl-match-outcome-predictor",
+    releaseUrl: "https://github.com/sachiyacodes/epl-match-outcome-predictor/releases/tag/v0.1.0",
+    releaseLabel: "v0.1.0 preview",
+    href: "https://github.com/sachiyacodes/epl-match-outcome-predictor",
+    hrefLabel: "View source on GitHub",
+    featured: true,
+    caveat: "Historical research only; not live fixture forecasts or betting advice. Both models had 0% draw recall on argmax classification.",
   },
   {
-    slug: "commercelab", number: "02", title: "CommerceLab", shortTitle: "CommerceLab",
-    category: "Analytics", type: "E-commerce analytics / Product",
-    summary: "A reproducible workspace for validating ecommerce events and exploring funnels, acquisition, retention, products and RFM segments.",
-    proof: "Funnel counts show distinct-user reach; they do not reconstruct ordered journeys.",
-    stack: ["Python", "SQL", "Streamlit", "GA4 sample schema"],
-    image: "/images/commercelab/dashboard.png", imageWidth: 1440, imageHeight: 1000,
-    imageAlt: "CommerceLab funnel dashboard with a visible synthetic-data notice",
-    imageNote: "Product capture / bundled data is synthetic",
-    href: "https://github.com/sachiyacodes/CommerceLab", hrefLabel: "View source on GitHub", featured: true,
-    caveat: "The bundled dataset is simulated. BigQuery access to Google's public sample is optional; the A/B module is educational synthetic analysis.",
+    slug: "retailpulse",
+    number: "02",
+    title: "RetailPulse",
+    shortTitle: "RetailPulse",
+    category: "Analytics",
+    roleTier: "analytics-lead",
+    accentHex: "#06B6D4",
+    type: "Data Pipeline, PostgreSQL Warehouse & Forecasting",
+    summary: "Reproducible transaction cleaning pipeline feeding a 14-view PostgreSQL star schema, Streamlit analytics, and expanding-window revenue forecasts.",
+    proof: "Verified on 541,909 real UCI Online Retail rows (exact Decimal SQL match on £10.25M) with a 14-day untouched holdout (32.07% vs 35.13% WAPE).",
+    badges: [
+      { label: "Synthetic data", tone: "warn" },
+      { label: "Audited", tone: "neutral" },
+    ],
+    stats: [
+      { value: "522,504", label: "Cleaned UCI lines verified", sourceRef: "docs/verification.md:43" },
+      { value: "14 views", label: "PostgreSQL star schema", sourceRef: "sql/analytics.sql" },
+      { value: "3 + 1", label: "Expanding folds + holdout", sourceRef: "docs/forecasting.md:18-22" },
+    ],
+    stack: ["Python", "Pandas", "SQL", "PostgreSQL", "Streamlit", "Docker"],
+    skillTags: ["Python", "Pandas", "SQL", "PostgreSQL", "Time-Split Validation", "Streamlit", "Docker", "pytest"],
+    image: "/images/retailpulse/dashboard.png",
+    imageWidth: 1440,
+    imageHeight: 1050,
+    imageAlt: "RetailPulse sales overview dashboard displaying synthetic demo KPIs, weekly revenue trend, and UK/France/Germany share",
+    imageNote: "Dashboard screenshot displays seeded synthetic demo (£392,016 · 10,738 rows)",
+    repoUrl: "https://github.com/sachiyacodes/retailpulse",
+    releaseUrl: "https://github.com/sachiyacodes/retailpulse/releases/tag/v1.0.0",
+    releaseLabel: "v1.0.0 source",
+    href: "https://github.com/sachiyacodes/retailpulse",
+    hrefLabel: "View source on GitHub",
+    featured: true,
+    caveat: "Dashboard UI captures use seeded synthetic data; real UCI Online Retail results are documented in the repository verification audit.",
   },
   {
-    slug: "touchline", number: "03", title: "Touchline", shortTitle: "Touchline",
-    category: "Research", type: "Football data / Research MVP",
-    summary: "Historical Premier League probabilities with audited data and same-day leakage controls.",
-    proof: "2025/26 confirmation: baseline 47.63% accuracy; challenger 47.11%, so the baseline stayed active.",
-    stack: ["Next.js", "FastAPI", "scikit-learn"],
-    image: "/images/touchline/dashboard.png", imageWidth: 1440, imageHeight: 1040,
-    imageAlt: "Touchline historical match probability interface with research and uncertainty caveats",
-    imageNote: "Product capture / historical matches",
-    href: "https://github.com/sachiyacodes/epl-match-outcome-predictor", hrefLabel: "View source on GitHub", featured: true,
-    caveat: "Historical research only; it is not live betting advice and does not promise certainty.",
+    slug: "ud-camera",
+    number: "03",
+    title: "UD Camera",
+    shortTitle: "UD Camera",
+    category: "Software",
+    roleTier: "software-proof",
+    accentHex: "#F59E0B",
+    type: "Full-Stack Retail POS & Inventory System",
+    summary: "Transactional retail operations application handling multi-location stock, purchase receipts, FIFO/manual cost-batch allocation, and immutable invoicing.",
+    proof: "Deterministic FOR UPDATE row-lock ordering prevents checkout deadlocks; PostgreSQL triggers enforce invoice immutability and append-only audit logs.",
+    badges: [
+      { label: "Private", tone: "warn" },
+    ],
+    stats: [
+      { value: "FIFO", label: "Batch cost depletion", sourceRef: "sales.service.ts:88-165" },
+      { value: "FOR UPDATE", label: "Sorted row-lock ordering", sourceRef: "SALES_ARCHITECTURE.md:14-24" },
+      { value: "PL/pgSQL", label: "Immutable invoice triggers", sourceRef: "06_invoice_immutability.sql" },
+    ],
+    stack: ["Next.js 16", "TypeScript", "Prisma 7", "PostgreSQL", "Supabase Auth"],
+    skillTags: ["Next.js", "TypeScript", "React", "PostgreSQL", "SQL", "Prisma"],
+    image: "/images/ud-camera-dashboard-sanitized.png",
+    imageWidth: 1818,
+    imageHeight: 865,
+    imageAlt: "UD Camera dark-mode dashboard capture with account identity and business figures obscured for privacy",
+    imageNote: "Real dashboard capture · account identity and all business figures obscured",
+    href: "/work/ud-camera",
+    hrefLabel: "Read privacy-redacted engineering case study",
+    featured: true,
+    caveat: "This is a real dashboard capture. Account identity, exact amounts, chart values and dates are obscured for privacy. Source repository is private.",
   },
   {
-    slug: "retailpulse", number: "04", title: "RetailPulse", shortTitle: "RetailPulse",
-    category: "Analytics", type: "Retail analytics / Data product",
-    summary: "A retail analytics pipeline for sales, products, customer activity and time-aware forecasting.",
-    stack: ["Python", "SQL", "PostgreSQL", "Streamlit"],
-    image: "/images/retailpulse/dashboard.png", imageWidth: 1440, imageHeight: 1050,
-    imageAlt: "RetailPulse sales overview with synthetic demo data label",
-    imageNote: "Product capture / synthetic demo data",
-    href: "https://github.com/sachiyacodes/retailpulse", hrefLabel: "View source on GitHub",
-    caveat: "Dashboard sample values use synthetic data; PostgreSQL is optional.",
+    slug: "commercelab",
+    number: "04",
+    title: "CommerceLab",
+    shortTitle: "CommerceLab",
+    category: "Analytics",
+    roleTier: "breadth",
+    accentHex: "#60A5FA",
+    type: "GA4 Event & Product Analytics",
+    summary: "Local-first workspace validating normalized ecommerce event streams across distinct-user funnels, cohorts, RFM segments, and confidence intervals.",
+    proof: "Includes parameterized BigQuery SQL queries, Wilson 95% conversion bounds, and 2,000-draw percentile bootstrap intervals for customer spend.",
+    badges: [
+      { label: "Synthetic data", tone: "warn" },
+    ],
+    stats: [
+      { value: "5,757", label: "Validated simulated rows", sourceRef: "docs/verification.md:9" },
+      { value: "585", label: "Distinct demo visitors", sourceRef: "docs/verification.md:9" },
+    ],
+    stack: ["Python", "Pandas", "BigQuery SQL", "Streamlit", "pytest"],
+    skillTags: ["Python", "Pandas", "SQL", "BigQuery", "Streamlit", "pytest"],
+    image: "/images/commercelab/dashboard.png",
+    imageWidth: 1440,
+    imageHeight: 1000,
+    imageAlt: "CommerceLab funnel dashboard showing visitor KPIs, distinct-user stage bars, and synthetic data disclosure",
+    imageNote: "Streamlit capture · bundled deterministic simulated dataset",
+    repoUrl: "https://github.com/sachiyacodes/CommerceLab",
+    releaseUrl: "https://github.com/sachiyacodes/CommerceLab/releases/tag/v1.0.0",
+    releaseLabel: "v1.0.0 source",
+    href: "https://github.com/sachiyacodes/CommerceLab",
+    hrefLabel: "View source on GitHub",
+    featured: true,
+    caveat: "Bundled CSV is simulated (not Google's GA4 sample); BigQuery loader is optional and the A/B tab is a synthetic teaching module.",
   },
   {
-    slug: "landrop", number: "05", title: "LanDrop", shortTitle: "LanDrop",
-    category: "Software", type: "Windows application / Local network",
-    summary: "A Windows desktop tool for transferring files between devices on a local network, with transfer history and integrity checks.",
-    stack: ["C#", "WPF", ".NET 10"],
-    image: "/images/landrop/protocol-flow.svg", imageWidth: 1440, imageHeight: 900,
-    imageAlt: "LanDrop architectural protocol diagram showing UDP peer discovery on port 55002 and bounded 4 MiB TCP streaming on port 55001",
-    imageNote: "System architecture diagram / audited v2.0.1-rc.1 protocol",
-    href: "https://github.com/sachiyacodes/LanDrop", hrefLabel: "View source on GitHub",
-    caveat: "The repository describes v2.0.1-rc.1 as a prerelease. Transfers are not end-to-end encrypted.",
+    slug: "landrop",
+    number: "05",
+    title: "LanDrop",
+    shortTitle: "LanDrop",
+    category: "Software",
+    roleTier: "breadth",
+    accentHex: "#A78BFA",
+    type: "Windows LAN Peer-to-Peer File Transfer",
+    summary: "Native C# / WPF desktop tool streaming large files and folder trees over a local network with UDP subnet discovery, LZ4 compression, and bounded receive guards.",
+    badges: [
+      { label: "Prerelease", tone: "warn" },
+    ],
+    stats: [
+      { value: "4 MiB", label: "Chunk cap (64 KiB control)", sourceRef: "StreamExtensions.cs:19-20" },
+      { value: "30 sec", label: "Handshake/payload timeout", sourceRef: "FileReceiver.cs:36" },
+    ],
+    protocolPreview: [
+      { label: "DISCOVERY", value: "UDP 55002", detail: "Multi-adapter local subnet broadcast beacons" },
+      { label: "STREAMING", value: "TCP 55001", detail: "Pooled ArrayPool<byte> chunks + selective LZ4" },
+      { label: "GUARDRAILS", value: "4 MiB / 64 KiB", detail: "Single-connection gate, 30s read timeouts, 64-bit stream checksum" },
+    ],
+    stack: ["C#", "WPF", ".NET 10", "TCP / UDP", "LZ4"],
+    skillTags: ["C# / .NET"],
+    repoUrl: "https://github.com/sachiyacodes/LanDrop",
+    releaseUrl: "https://github.com/sachiyacodes/LanDrop/releases/tag/v2.0.1-rc.1",
+    releaseLabel: "v2.0.1-rc.1",
+    href: "https://github.com/sachiyacodes/LanDrop",
+    hrefLabel: "View source on GitHub",
+    featured: true,
+    caveat: "v2.0.1-rc.1 is an unsigned prerelease pending two-PC and WiFi Direct hardware tests. Plaintext LAN transport; not end-to-end encrypted.",
   },
   {
-    slug: "kdu-academic-advisor", number: "06", title: "KDU Academic Advisor", shortTitle: "Academic Advisor",
-    category: "Group work", type: "Course recommendation / Educational prototype",
-    summary: "A group-built prototype that combines course rules, weighted scoring and student interests to explain possible academic pathways.",
-    stack: ["Python", "FastAPI", "React", "Weighted scoring"],
-    image: "/images/advisor/dashboard.png", imageWidth: 1023, imageHeight: 966,
-    imageAlt: "KDU Academic Advisor group prototype showing a student profile flow",
-    imageNote: "Group prototype / educational use",
-    href: "https://github.com/sachiyacodes/kdu-academic-advisor", hrefLabel: "View group project on GitHub",
-    caveat: "Group project by IT3182 Essentials of AI, Group 22. Recommendations are educational guidance, not official degree advice.",
+    slug: "kdu-academic-advisor",
+    number: "06",
+    title: "KDU Academic Advisor",
+    shortTitle: "Academic Advisor",
+    category: "Group",
+    roleTier: "breadth",
+    accentHex: "#818CF8",
+    type: "Explainable Course & Specialization Prototype",
+    summary: "Collaborative academic advising prototype combining prerequisite rules, renormalized subject-area weights, and 13-dimension cosine interest alignment.",
+    badges: [
+      { label: "Group project", tone: "neutral" },
+      { label: "Synthetic data", tone: "warn" },
+    ],
+    stats: [
+      { value: "70 / 30", label: "Academic fit / interest split", sourceRef: "docs/ai_methodology.md:150" },
+      { value: "13 dims", label: "Subject-area taxonomy", sourceRef: "docs/ai_methodology.md:117" },
+    ],
+    stack: ["Python", "FastAPI", "React", "SQLite"],
+    skillTags: ["Python", "FastAPI", "React", "SQL", "scikit-learn"],
+    image: "/images/advisor/dashboard.png",
+    imageWidth: 1023,
+    imageHeight: 966,
+    imageAlt: "KDU Academic Advisor dark-mode academic profile step showing degree selection and student archetypes",
+    imageNote: "Deployed prototype · demonstration student archetypes",
+    repoUrl: "https://github.com/sachiyacodes/kdu-academic-advisor",
+    demoUrl: "https://magical-carson-gamma.vercel.app",
+    href: "https://github.com/sachiyacodes/kdu-academic-advisor",
+    hrefLabel: "View group project on GitHub",
+    featured: true,
+    caveat: "Group project by KDU IT3182 Essentials of AI, Group 22. Curriculum rules are illustrative; no open-source license has been selected yet.",
   },
 ];
 
-export const categories: ProjectCategory[] = ["Analytics", "Software", "Research", "Group work"];
+export const categories: ProjectCategory[] = ["ML", "Analytics", "Software", "Group"];

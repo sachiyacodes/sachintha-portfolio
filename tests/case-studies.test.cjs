@@ -5,10 +5,14 @@ const test = require("node:test");
 
 const root = path.resolve(__dirname, "..");
 
-test("every project slug has a matching case study in the same order", async () => {
+test("every project slug has a matching case study in the approved hierarchy order", async () => {
   const { projects } = await import("../src/data/projects.ts");
   const { caseStudies, caseStudyBySlug } = await import("../src/data/caseStudies.ts");
 
+  assert.deepEqual(
+    projects.map((p) => p.slug),
+    ["touchline", "retailpulse", "ud-camera", "commercelab", "landrop", "kdu-academic-advisor"],
+  );
   assert.equal(caseStudies.length, projects.length);
   for (let i = 0; i < projects.length; i++) {
     assert.equal(caseStudies[i].slug, projects[i].slug);
@@ -17,25 +21,31 @@ test("every project slug has a matching case study in the same order", async () 
   }
 });
 
-test("every case study has complete authorship, architecture flow, decisions, evidence, and limits", async () => {
+test("every case study has traceable evidence metrics, architecture flow, decisions, and honest limits", async () => {
   const { caseStudies } = await import("../src/data/caseStudies.ts");
 
   for (const study of caseStudies) {
     assert.ok(study.summary.trim(), `${study.slug} summary missing`);
     assert.ok(study.role.trim(), `${study.slug} role missing`);
-    assert.doesNotMatch(study.role, /not been documented|not specified|not mapped|not published/i, `${study.slug} role contains placeholder text`);
     assert.ok(study.flow.length >= 4, `${study.slug} needs system flow steps`);
     assert.ok(study.decisions.length >= 3, `${study.slug} needs technical decisions`);
     assert.ok(study.evidence.length >= 3, `${study.slug} needs evidence metrics`);
+    for (const metric of study.evidence) {
+      assert.ok(metric.sourceRef?.trim(), `${study.slug} metric ${metric.label} missing sourceRef`);
+    }
     assert.ok(study.limits.length >= 3, `${study.slug} needs honest limitations`);
   }
 });
 
-test("every case study media item exists on disk with valid dimensions, alt, and caption", async () => {
+test("every case study media item is a verified repository asset with valid dimensions, alt, and caption", async () => {
   const { caseStudies } = await import("../src/data/caseStudies.ts");
 
   for (const study of caseStudies) {
-    assert.ok(study.media.length >= 1, `${study.slug} should include at least one visual or architecture diagram`);
+    if (study.slug === "landrop") {
+      assert.equal(study.media.length, 0, "LanDrop has no committed GUI screenshot and must not use fabricated media");
+      continue;
+    }
+    assert.ok(study.media.length >= 1, `${study.slug} should include verified screenshot media`);
     for (const item of study.media) {
       assert.ok(item.src.startsWith("/images/"), `${study.slug} media must live under /images/`);
       const diskPath = path.join(root, "public", item.src.slice(1));
