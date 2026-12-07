@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="min-h-screen bg-bg text-text">
-      <SiteHeader />
+    <div className="page-theme-shell u-theme-dark min-h-screen bg-bg text-text">
+      <SiteHeader forceDark />
       <main id="main-content" className="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
         <header className="mb-10 max-w-2xl">
           <p className="inline-flex items-center gap-2 font-mono text-sm tracking-wider text-amber-300 uppercase">

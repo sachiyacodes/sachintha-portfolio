@@ -188,8 +188,8 @@ export default async function CaseStudyPage({
     study.slug === "touchline" || study.slug === "retailpulse";
 
   return (
-    <div className="min-h-screen bg-bg text-text">
-      <SiteHeader />
+    <div className="page-theme-shell u-theme-dark min-h-screen bg-bg text-text">
+      <SiteHeader forceDark />
 
       <main
         id="main-content"
