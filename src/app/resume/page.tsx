@@ -1,10 +1,11 @@
-import { ArrowUpRight, Download, FileText, Lock, Mail } from "lucide-react";
+import { ArrowUpRight, Download, FileText, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyCodeButton } from "@/components/CaseStudyInteractive";
+import { PolarityMotionShell } from "@/components/motion/MotionEngine";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { Badge, ButtonLink, Card, Chip } from "@/components/ui/primitives";
+import { Badge, Card, Chip } from "@/components/ui/primitives";
 import { RESUME_PDF_PATH, resumeData } from "@/data/resume";
 
 const hasSiteUrl = Boolean(process.env.SITE_URL);
@@ -12,12 +13,12 @@ const hasSiteUrl = Boolean(process.env.SITE_URL);
 export const metadata: Metadata = {
   title: "Résumé — Sachintha Wijekoon",
   description:
-    "One-page technical résumé for Sachintha Wijekoon — Data Science, Analytics & Software Engineering undergraduate at KDU.",
+    "Résumé for Sachintha Wijekoon — Data Science & Business Analytics undergraduate at KDU and Founder of 94X.",
   alternates: hasSiteUrl ? { canonical: "/resume" } : undefined,
   openGraph: {
     title: "Résumé — Sachintha Wijekoon",
     description:
-      "Data Science, Analytics & Software Engineering — Python, SQL, scikit-learn, PostgreSQL, BigQuery, Next.js, and C#/.NET.",
+      "Data Science & Business Analytics undergraduate at KDU and Founder of 94X.",
     url: hasSiteUrl ? "/resume" : undefined,
     type: "profile",
   },
@@ -25,299 +26,328 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <div className="min-h-screen bg-bg text-text">
+    <PolarityMotionShell>
       <SiteHeader />
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[1040px] px-4 py-10 sm:px-6 md:py-14"
+        className="overflow-x-clip px-3 pt-4 pb-16 sm:px-6 sm:pt-5"
       >
-        {/* Top Action & Download Bar */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-400/20 bg-surface p-5 sm:p-6">
-          <div>
-            <p className="font-mono text-sm tracking-wider text-emerald-400 uppercase">
-              Résumé · Single-Column ATS PDF &amp; Web View
-            </p>
-            <p className="mt-1 text-sm text-text-muted">
-              Verified across GitHub repositories, commit-pinned evaluation artifacts, and academic records.
-            </p>
-          </div>
+        <div className="mx-auto w-full max-w-[1280px]">
+          {/* Minimal Warm Moving-Gradient Header — Just Name, Links & 1-Page PDF */}
+          <header
+            data-reveal-scope
+            data-reveal-hero
+            className="relative mb-10 overflow-hidden rounded-[26px] border border-black/[0.08] p-6 shadow-[0_24px_60px_-30px_rgba(124,45,18,0.24)] sm:p-10 lg:p-12"
+            style={{
+              background:
+                "linear-gradient(125deg, #FBF4EA 0%, #FCE0C1 40%, #F8B76A 76%, #F38226 100%)",
+            }}
+          >
+            <div
+              aria-hidden="true"
+              className="warm-light-orb pointer-events-none absolute -top-24 -right-16 h-[400px] w-[460px] rounded-full opacity-85 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(234,88,12,0.72) 0%, rgba(251,176,82,0.38) 56%, rgba(251,176,82,0) 80%)",
+              }}
+            />
 
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={RESUME_PDF_PATH}
-              download="Sachintha-Wijekoon-Resume.pdf"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-text px-4 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-zinc-200"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download 1-Page PDF</span>
-            </a>
-            <a
-              href={RESUME_PDF_PATH}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/14 bg-surface-2/90 px-4 py-2.5 text-sm font-medium text-text transition-colors hover:border-white/28 hover:bg-zinc-800/90"
-            >
-              <FileText className="h-4 w-4 text-text-muted" aria-hidden="true" />
-              <span>Open PDF</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-text-muted" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
+            <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div>
+                <span
+                  data-reveal-block
+                  className="id-tag-clipped inline-flex items-center border border-[#09090B]/30 bg-white/45 px-3 py-1 font-mono text-xs font-medium tracking-[0.12em] text-[#09090B] uppercase backdrop-blur-xs"
+                >
+                  RÉSUMÉ · {resumeData.location.toUpperCase()}
+                </span>
 
-        {/* Résumé Document Sheet */}
-        <Card className="p-6 sm:p-8 md:p-10">
-          {/* Header */}
-          <header className="border-b border-white/[0.08] pb-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h1 className="text-3xl font-bold tracking-tight text-text sm:text-4xl">
-                {resumeData.name}
-              </h1>
-              <p className="font-mono text-sm font-medium text-emerald-400 sm:text-base">
-                {resumeData.headline}
-              </p>
+                <h1
+                  data-reveal-lines
+                  className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-[#09090B] sm:text-5xl"
+                >
+                  {resumeData.name}
+                </h1>
+                <p
+                  data-reveal-lines
+                  className="mt-2 text-base font-medium text-[#241E1C] sm:text-lg"
+                >
+                  BSc (Hons) Data Science &amp; Business Analytics at KDU (entering 3rd year)
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+                  <a
+                    href={`mailto:${resumeData.email}`}
+                    className="ed-btn-secondary !min-h-9 !border-black/15 !bg-white/70 !px-3 !text-xs !font-semibold !text-[#09090B] hover:!bg-white"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{resumeData.email}</span>
+                  </a>
+                  <CopyCodeButton code={resumeData.email} label="Copy" />
+                  <a
+                    href={resumeData.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ed-btn-secondary !min-h-9 !border-black/15 !bg-white/70 !px-3 !text-xs !font-medium !text-[#09090B] hover:!bg-white"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={resumeData.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ed-btn-secondary !min-h-9 !border-black/15 !bg-white/70 !px-3 !text-xs !font-medium !text-[#09090B] hover:!bg-white"
+                  >
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://94x-site.94xglobal.workers.dev"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ed-btn-secondary !min-h-9 !border-black/15 !bg-white/70 !px-3 !text-xs !font-semibold !text-[#09090B] hover:!bg-white"
+                  >
+                    <span>94X Site</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={RESUME_PDF_PATH}
+                  download="Sachintha-Wijekoon-Resume.pdf"
+                  className="ed-btn-primary !min-h-11 !bg-[#09090B] !px-5 !text-white hover:!bg-[#262626]"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>Download PDF</span>
+                </a>
+                <a
+                  href={RESUME_PDF_PATH}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ed-btn-secondary !min-h-11 !border-black/20 !bg-white/80 !px-4 !font-semibold !text-[#09090B] hover:!bg-white"
+                >
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  <span>Full 1-Page PDF</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
-
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-sm text-text-muted">
-              <span>{resumeData.location}</span>
-              <span className="text-white/20" aria-hidden="true">
-                ·
-              </span>
-              <a
-                href={`mailto:${resumeData.email}`}
-                className="inline-flex items-center gap-1.5 text-zinc-200 underline decoration-white/25 underline-offset-4 hover:text-emerald-300"
-              >
-                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{resumeData.email}</span>
-              </a>
-              <CopyCodeButton code={resumeData.email} label="Copy email" />
-              <span className="text-white/20" aria-hidden="true">
-                ·
-              </span>
-              <a
-                href={resumeData.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-zinc-200 underline decoration-white/25 underline-offset-4 hover:text-emerald-300"
-              >
-                <span>{resumeData.githubLabel}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-              <span className="text-white/20" aria-hidden="true">
-                ·
-              </span>
-              <a
-                href={resumeData.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-zinc-200 underline decoration-white/25 underline-offset-4 hover:text-emerald-300"
-              >
-                <span>{resumeData.linkedinLabel}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-zinc-200">
-              {resumeData.summary}
-            </p>
           </header>
 
-          {/* Technical Skills */}
-          <section aria-labelledby="resume-skills-heading" className="border-b border-white/[0.08] py-7">
-            <h2
-              id="resume-skills-heading"
-              className="font-mono text-sm font-semibold tracking-wider text-emerald-400 uppercase"
+          {/* Clean, Airy Snapshot — Zero Paragraph Walls */}
+          <div className="mx-auto max-w-[1240px] space-y-10">
+            {/* 1. Experience + Education Side-by-Side */}
+            <section
+              data-reveal-scope
+              aria-label="Experience and Education"
+              className="grid grid-cols-1 gap-4 lg:grid-cols-2"
             >
-              Technical Skills
-            </h2>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {resumeData.skillGroups.map((group) => (
-                <div
-                  key={group.category}
-                  className="rounded-xl border border-white/[0.07] bg-surface-2/50 p-4"
+              {resumeData.experience.map((exp) => (
+                <Card
+                  key={exp.organization}
+                  interactive
+                  className="flex flex-col justify-between p-6"
                 >
-                  <h3 className="text-sm font-semibold text-text">{group.category}</h3>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {group.items.map((skill) => (
-                      <Chip key={skill}>{skill}</Chip>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Selected Technical Projects */}
-          <section aria-labelledby="resume-projects-heading" className="border-b border-white/[0.08] py-7">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2
-                id="resume-projects-heading"
-                className="font-mono text-sm font-semibold tracking-wider text-emerald-400 uppercase"
-              >
-                Selected Engineering &amp; Data Projects
-              </h2>
-              <Link
-                href="/work"
-                className="font-mono text-sm text-text-muted underline decoration-white/25 underline-offset-4 hover:text-text"
-              >
-                View all 6 interactive case studies →
-              </Link>
-            </div>
-
-            <div className="mt-5 grid gap-5">
-              {resumeData.projects.map((project) => (
-                <article
-                  key={project.name}
-                  className="rounded-xl border border-white/[0.08] bg-surface-2/40 p-5"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-lg font-bold text-text">
-                        <Link
-                          href={project.caseStudyHref}
-                          className="hover:text-emerald-300"
-                        >
-                          {project.name}
-                        </Link>
-                        <span className="font-normal text-zinc-300">
-                          {" "}
-                          — {project.subtitle}
-                        </span>
-                      </h3>
-                      <p className="mt-1 font-mono text-sm text-sky-300">
-                        {project.stack}
-                      </p>
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold tracking-[0.1em] text-[#C2410C] uppercase">
+                        EXPERIENCE
+                      </span>
+                      <span className="font-mono text-xs text-[#6B6260]">
+                        {exp.period}
+                      </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
-                      <ButtonLink
-                        href={project.caseStudyHref}
-                        variant="secondary"
-                        className="!min-h-9 !px-3 !py-1.5"
-                      >
-                        <span>Case study</span>
-                      </ButtonLink>
-                      {project.repoUrl ? (
+                    <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                      <h2 className="text-2xl font-semibold tracking-tight text-[#09090B]">
+                        {exp.organization}
+                      </h2>
+                      <Badge tone="success">{exp.role}</Badge>
+                    </div>
+
+                    <p className="mt-2 text-sm text-[#524B4B]">
+                      94X Tech · 94X Live · 94X Social — AI-assisted web, CRM &amp; media builds.
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.07] pt-4">
+                    <span className="font-mono text-xs text-[#6B6260]">
+                      {exp.stack}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      {exp.liveUrl && (
                         <a
-                          href={project.repoUrl}
+                          href={exp.liveUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex min-h-9 items-center gap-1 rounded-xl border border-white/12 bg-bg px-3 py-1.5 font-mono text-sm text-zinc-200 transition-colors hover:border-white/30 hover:text-text"
+                          className="ed-btn-secondary !min-h-8 !px-3 !text-xs"
                         >
-                          <span>GitHub</span>
+                          <span>Live Site</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
-                      ) : (
-                        <Badge tone="warn">
-                          <Lock className="mr-1 inline h-3 w-3" aria-hidden="true" />
-                          {project.repoLabel}
-                        </Badge>
                       )}
+                      <Link
+                        href={exp.caseStudyHref}
+                        className="ed-btn-primary !min-h-8 !px-3 !text-xs"
+                      >
+                        <span>Details →</span>
+                      </Link>
                     </div>
                   </div>
-
-                  <ul className="mt-3.5 grid list-disc gap-2 pl-5 text-sm leading-relaxed text-zinc-200 sm:text-base">
-                    {project.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                </article>
+                </Card>
               ))}
-            </div>
-          </section>
 
-          {/* Education */}
-          <section aria-labelledby="resume-education-heading" className="border-b border-white/[0.08] py-7">
-            <h2
-              id="resume-education-heading"
-              className="font-mono text-sm font-semibold tracking-wider text-emerald-400 uppercase"
-            >
-              Education
-            </h2>
-            <div className="mt-4 grid gap-4">
-              {resumeData.education.map((edu) => (
-                <div
-                  key={edu.institution}
-                  className="rounded-xl border border-white/[0.07] bg-surface-2/40 p-4"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-base font-bold text-text">{edu.degree}</h3>
-                    <span className="font-mono text-sm text-text-muted">
-                      {edu.period}
+              <Card className="flex flex-col justify-between p-6">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-semibold tracking-[0.1em] text-[#C2410C] uppercase">
+                      EDUCATION
+                    </span>
+                    <span className="font-mono text-xs text-[#6B6260]">
+                      {resumeData.education[0].period}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-sm font-medium text-zinc-300">
-                    {edu.institution} · {edu.location}
-                  </p>
-                  <p className="mt-2 text-sm text-text-muted">{edu.detail}</p>
-                </div>
-              ))}
-            </div>
-          </section>
 
-          {/* Certifications */}
-          <section aria-labelledby="resume-certs-heading" className="border-b border-white/[0.08] py-7">
-            <h2
-              id="resume-certs-heading"
-              className="font-mono text-sm font-semibold tracking-wider text-emerald-400 uppercase"
-            >
-              Certifications
-            </h2>
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {resumeData.certifications.map((cert) => (
-                <div
-                  key={cert.credentialId}
-                  className="rounded-xl border border-white/[0.07] bg-surface-2/40 p-4"
-                >
-                  <h3 className="text-sm font-semibold text-text">{cert.name}</h3>
-                  <p className="mt-1 text-sm text-zinc-300">
-                    {cert.issuer} · {cert.issued}
+                  <h2 className="mt-3 text-xl font-semibold tracking-tight text-[#09090B] sm:text-2xl">
+                    {resumeData.education[0].degree}
+                  </h2>
+                  <p className="mt-1 text-sm text-[#524B4B]">
+                    {resumeData.education[0].institution}
                   </p>
-                  <p className="mt-1 font-mono text-sm text-text-muted">
-                    Credential ID: {cert.credentialId}
+                  <p className="mt-1.5 font-mono text-xs text-[#6B6260]">
+                    {resumeData.education[0].detail}
                   </p>
                 </div>
-              ))}
-            </div>
-          </section>
 
-          {/* Leadership & Languages */}
-          <section aria-labelledby="resume-leadership-heading" className="pt-7">
-            <h2
-              id="resume-leadership-heading"
-              className="font-mono text-sm font-semibold tracking-wider text-emerald-400 uppercase"
-            >
-              Leadership &amp; Professional Affiliations
-            </h2>
-            <div className="mt-4 grid gap-3.5">
-              {resumeData.leadership.map((item) => (
-                <div
-                  key={item.organization}
-                  className="rounded-xl border border-white/[0.07] bg-surface-2/40 p-4"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-base font-semibold text-text">
-                      {item.organization}
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.07] pt-4 font-mono text-xs text-[#524B4B]">
+                  <span>St. Sylvester&apos;s College, Kandy (A/L Maths · ICT)</span>
+                  <span>2023</span>
+                </div>
+              </Card>
+            </section>
+
+            {/* 2. Core Skills & AI-Assisted Workflow */}
+            <section data-reveal-scope aria-labelledby="resume-skills-heading">
+              <h2
+                id="resume-skills-heading"
+                className="mb-4 text-lg font-semibold tracking-[-0.015em] text-[#09090B]"
+              >
+                Skills &amp; Tools
+              </h2>
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+                {resumeData.skillGroups.map((group) => (
+                  <Card key={group.category} data-reveal-card className="p-4">
+                    <h3 className="font-mono text-xs font-semibold tracking-[0.1em] text-[#C2410C] uppercase">
+                      {group.category}
                     </h3>
-                    <span className="font-mono text-sm text-text-muted">
-                      {item.period}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 font-mono text-sm text-sky-300">{item.role}</p>
-                  <p className="mt-1.5 text-sm text-zinc-300">{item.detail}</p>
-                </div>
-              ))}
-            </div>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {group.items.map((skill) => (
+                        <Chip key={skill}>{skill}</Chip>
+                      ))}
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </section>
 
-            <p className="mt-5 font-mono text-sm text-text-muted">
-              <strong className="text-zinc-200">Languages:</strong>{" "}
-              {resumeData.languages}
-            </p>
-          </section>
-        </Card>
+            {/* 3. Projects — One-Line Links to Separate Full-Detail Case Study Pages */}
+            <section data-reveal-scope aria-labelledby="resume-projects-heading">
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <h2
+                  id="resume-projects-heading"
+                  className="text-lg font-semibold tracking-[-0.015em] text-[#09090B]"
+                >
+                  Selected Projects
+                </h2>
+                <Link href="/work" className="ed-btn-secondary !min-h-9 !px-3.5 !text-xs">
+                  <span>All 7 Projects →</span>
+                </Link>
+              </div>
+
+              <div className="divide-y divide-black/[0.07] rounded-[22px] border border-black/[0.09] bg-white">
+                {resumeData.projects.map((proj) => (
+                  <Link
+                    key={proj.name}
+                    href={proj.caseStudyHref}
+                    className="group flex flex-wrap items-center justify-between gap-3 px-5 py-4 transition-colors duration-200 first:rounded-t-[22px] last:rounded-b-[22px] hover:bg-[#FAF8F7]"
+                  >
+                    <div className="flex flex-wrap items-baseline gap-2.5">
+                      <span className="text-base font-semibold text-[#09090B]">
+                        {proj.name}
+                      </span>
+                      <span className="text-sm text-[#524B4B]">
+                        {proj.subtitle}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <span className="hidden font-mono text-xs text-[#6B6260] sm:inline">
+                        {proj.stack}
+                      </span>
+                      {!proj.repoUrl && <Badge tone="warn">Private</Badge>}
+                      <span className="font-sans text-xs font-semibold text-[#09090B] transition-transform duration-200 group-hover:translate-x-0.5">
+                        Full details →
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            {/* 4. Compact Leadership & Certifications Strip */}
+            <section
+              data-reveal-scope
+              aria-label="Certifications and Leadership"
+              className="grid grid-cols-1 gap-4 lg:grid-cols-2"
+            >
+              <Card className="p-5">
+                <h2 className="font-mono text-xs font-semibold tracking-[0.1em] text-[#C2410C] uppercase">
+                  Certifications
+                </h2>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {resumeData.certifications.map((c) => (
+                    <li
+                      key={c.credentialId}
+                      className="flex flex-wrap items-baseline justify-between gap-2"
+                    >
+                      <span className="font-medium text-[#09090B]">{c.name}</span>
+                      <span className="font-mono text-xs text-[#6B6260]">
+                        {c.issuer} · {c.issued}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+
+              <Card className="p-5">
+                <h2 className="font-mono text-xs font-semibold tracking-[0.1em] text-[#C2410C] uppercase">
+                  Leadership &amp; Clubs
+                </h2>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {resumeData.leadership.map((l) => (
+                    <li
+                      key={l.organization}
+                      className="flex flex-wrap items-baseline justify-between gap-2"
+                    >
+                      <span className="font-medium text-[#09090B]">
+                        {l.organization}
+                      </span>
+                      <span className="font-mono text-xs text-[#6B6260]">
+                        {l.role}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </section>
+          </div>
+        </div>
       </main>
 
       <SiteFooter />
-    </div>
+    </PolarityMotionShell>
   );
 }
