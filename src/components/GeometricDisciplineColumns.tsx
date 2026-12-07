@@ -22,41 +22,36 @@ const COLUMNS: DisciplineColumn[] = [
   {
     id: "col-audit",
     number: "01",
-    title: "Immutable Source Auditing",
-    description:
-      "SHA-256 raw file checksums, 66 documented EPL date repairs, and sequential exclusion logs before modelling begins.",
+    title: "Source Auditing",
+    description: "SHA-256 raw checksums and logged row exclusions before modelling.",
     kind: "hexagons",
   },
   {
     id: "col-chron",
     number: "02",
-    title: "Chronological Validation",
-    description:
-      "Strictly earlier-date feature cutoffs, monthly walk-forward refits, and untouched holdout windows free of future leakage.",
+    title: "Walk-Forward Splits",
+    description: "Strict T-1 cutoffs and untouched temporal holdouts.",
     kind: "bars",
   },
   {
     id: "col-sql",
     number: "03",
-    title: "Star-Schema Reconciliation",
-    description:
-      "Single cleaned batch contracts shared across Python, 14 PostgreSQL analytical views, and BigQuery SQL queries.",
+    title: "SQL Reconciliation",
+    description: "Shared batch contracts across Python, PostgreSQL, and BigQuery.",
     kind: "arcs",
   },
   {
     id: "col-tx",
     number: "04",
-    title: "Transactional Integrity",
-    description:
-      "Sorted FOR UPDATE row locks, FIFO cost-batch depletion, and PL/pgSQL database triggers blocking silent financial edits.",
+    title: "Transactional Locks",
+    description: "Sorted FOR UPDATE locks and immutable PL/pgSQL triggers.",
     kind: "cubes",
   },
   {
     id: "col-ci",
     number: "05",
-    title: "Automated CI & Gate Checks",
-    description:
-      "Pre-registered bootstrap promotion gates, disposable PostgreSQL 16 Docker health runs, and loopback socket regression suites.",
+    title: "Automated CI Gates",
+    description: "Bootstrap promotion checks, Docker Postgres CI, and socket tests.",
     kind: "pentagon",
   },
 ];

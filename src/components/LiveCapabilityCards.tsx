@@ -65,15 +65,15 @@ export function LiveCapabilityCards() {
 
           <Link
             href="/work"
-            className="inline-flex h-10 w-fit items-center gap-2 rounded-xl border px-4 text-sm font-medium transition-opacity duration-200 hover:opacity-80"
-            style={{
-              borderColor: "var(--theme-border)",
-              backgroundColor: "var(--theme-btn-sec-bg)",
-              color: "var(--theme-btn-sec-text)",
-            }}
+            className="ed-btn-secondary group w-fit"
           >
-            <span>Browse All 6 Case Studies</span>
-            <span aria-hidden="true">→</span>
+            <span>All 7 Projects</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            >
+              →
+            </span>
           </Link>
         </div>
 
@@ -154,9 +154,8 @@ export function LiveCapabilityCards() {
               <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-white">
                 Out-of-Time Model Evaluation
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-                Monthly walk-forward refits across 6,080 EPL fixtures with frozen
-                prior-season calibration and pre-registered confirmation gates.
+              <p className="mt-1.5 text-sm leading-snug text-[#A1A1AA]">
+                Walk-forward refits across 6,080 EPL matches with frozen calibration.
               </p>
             </div>
           </Link>
@@ -228,9 +227,8 @@ export function LiveCapabilityCards() {
               <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-white">
                 Reproducible SQL &amp; Analytics
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-                Single-contract Python &amp; PostgreSQL pipelines with SHA-256 manifests,
-                exact Decimal reconciliation, and untouched temporal holdouts.
+              <p className="mt-1.5 text-sm leading-snug text-[#A1A1AA]">
+                Python &amp; PostgreSQL star schemas with untouched 14-day holdouts.
               </p>
             </div>
           </Link>
@@ -301,9 +299,8 @@ export function LiveCapabilityCards() {
               <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-white">
                 Deadlock-Safe Web &amp; Desktop Apps
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-                Sorted row-lock retail POS checkouts, append-only PL/pgSQL audit triggers,
-                and bounded-memory C# / .NET 10 LAN file streaming.
+              <p className="mt-1.5 text-sm leading-snug text-[#A1A1AA]">
+                Row-locked retail POS invoicing and bounded-memory C# LAN streaming.
               </p>
             </div>
           </Link>

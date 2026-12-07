@@ -283,6 +283,72 @@ html.anim-ready [data-reveal-scope]:not([data-reveal-done]) [data-reveal-pop] {
   margin-left: -2px;
 }
 
+/* Unified Editorial Button Design System (Matches Résumé / Contact / Filter & Search Index across light & dark) */
+.ed-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  border-radius: 0.75rem;
+  padding: 0.5rem 1.125rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  background-color: var(--theme-btn-bg);
+  color: var(--theme-btn-text);
+  border: 1px solid transparent;
+  transition:
+    background-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 200ms ease;
+}
+
+.ed-btn-primary:hover {
+  background-color: var(--theme-btn-hover);
+}
+
+.ed-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.ed-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  border-radius: 0.75rem;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  background-color: var(--theme-btn-sec-bg);
+  color: var(--theme-btn-sec-text);
+  border: 1px solid var(--theme-border);
+  transition:
+    background-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ed-btn-secondary:hover {
+  background-color: rgba(9, 9, 11, 0.1);
+  border-color: rgba(9, 9, 11, 0.26);
+}
+
+.u-theme-dark .ed-btn-secondary:hover,
+.ed-btn-secondary.is-dark-surface:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ed-btn-secondary:active {
+  transform: scale(0.985);
+}
+
 /* Organic continuously shifting warm hero & pre-footer gradients (GPU transform drift, paused off-screen) */
 @keyframes warm-gradient-drift {
   0% {
@@ -607,22 +673,33 @@ html.anim-ready [data-reveal-scope]:not([data-reveal-done]) [data-reveal-pop] {
   }
 }
 
-/* Legacy dark case-study & resume cards */
+/* Editorial Light Cards (Replaces legacy dark .tech-card across Case Studies, Work, Résumé & 404) */
 .tech-card {
   position: relative;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
+  background-color: #FFFFFF;
+  color: #09090B;
+  border: 1px solid rgba(9, 9, 11, 0.09);
+  border-radius: 22px;
+  box-shadow: 0 12px 32px -20px rgba(9, 9, 11, 0.08);
   transition:
-    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 350ms ease,
-    background-color 350ms ease;
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    background-color 280ms ease,
+    box-shadow 320ms ease;
+}
+
+.u-theme-dark .tech-card {
+  background-color: #111116;
+  color: #FAFAFA;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tech-card--interactive:hover {
     transform: translateY(-4px);
-    border-color: var(--border-hover);
+    border-color: rgba(234, 88, 12, 0.42);
+    box-shadow: 0 22px 44px -22px rgba(124, 45, 18, 0.18);
   }
 }
 

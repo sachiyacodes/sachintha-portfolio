@@ -75,7 +75,7 @@ const html = `<!doctype html>
 
     @page {
       size: A4 portrait;
-      margin: 10mm 12mm;
+      margin: 8.8mm 11.5mm;
     }
 
     * {
@@ -88,8 +88,8 @@ const html = `<!doctype html>
       background: #ffffff;
       color: #111114;
       font-family: "GeistSans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 9.1pt;
-      line-height: 1.36;
+      font-size: 8.8pt;
+      line-height: 1.33;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -159,24 +159,24 @@ const html = `<!doctype html>
 
     /* Sections */
     section {
-      margin-top: 8px;
+      margin-top: 6.5px;
     }
 
     h2 {
-      font-size: 8.2pt;
+      font-size: 8pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: #09090b;
       border-bottom: 1px solid #d4d4d8;
       padding-bottom: 1.5px;
-      margin-bottom: 4px;
+      margin-bottom: 3.5px;
     }
 
     .summary {
       color: #27272a;
-      font-size: 8.95pt;
-      line-height: 1.38;
+      font-size: 8.75pt;
+      line-height: 1.34;
     }
 
     /* Skills */
@@ -307,6 +307,33 @@ const html = `<!doctype html>
     <section>
       <h2>Summary</h2>
       <p class="summary">${esc(resumeData.summary)}</p>
+    </section>
+
+    <section>
+      <h2>Founder &amp; Engineering Experience</h2>
+      <div class="entries">
+        ${resumeData.experience
+          .map(
+            (exp) => `<div class="entry">
+          <div class="entry-head">
+            <div>
+              <span class="entry-title">${esc(exp.organization)}</span>
+              <span class="entry-sub"> — ${esc(exp.role)}</span>
+            </div>
+            <span class="entry-meta">${esc(exp.period)} · ${
+              exp.liveUrl
+                ? `<a href="${esc(exp.liveUrl)}">${esc(exp.liveLabel ?? "Live ↗")}</a>`
+                : esc(exp.location)
+            }</span>
+          </div>
+          <p class="entry-stack">${esc(exp.stack)}</p>
+          <ul class="bullets">
+            ${exp.bullets.map((b) => `<li>${esc(b)}</li>`).join("\n            ")}
+          </ul>
+        </div>`,
+          )
+          .join("\n        ")}
+      </div>
     </section>
 
     <section>

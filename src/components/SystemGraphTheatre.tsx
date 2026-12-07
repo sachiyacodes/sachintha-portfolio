@@ -381,40 +381,36 @@ export function SystemGraphTheatre() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setUserPaused((p) => !p)}
                 aria-pressed={userPaused}
-                className="inline-flex h-9 items-center gap-2 rounded-xl border px-3.5 font-mono text-xs font-medium tracking-wider uppercase transition-opacity duration-180 hover:opacity-80"
-                style={{
-                  borderColor: "var(--theme-border)",
-                  backgroundColor: "var(--theme-btn-sec-bg)",
-                  color: "var(--theme-btn-sec-text)",
-                }}
+                className="ed-btn-secondary cursor-pointer"
               >
                 {userPaused ? (
                   <>
-                    <Play className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Resume</span>
                   </>
                 ) : (
                   <>
-                    <Pause className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                    <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Pause</span>
                   </>
                 )}
               </button>
               <Link
                 href="/work/touchline#interactive-demo"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold transition-opacity duration-180 hover:opacity-85"
-                style={{
-                  backgroundColor: "var(--theme-btn-bg)",
-                  color: "var(--theme-btn-text)",
-                }}
+                className="ed-btn-primary group"
               >
                 <span>Inspect 380 Matches</span>
-                <span aria-hidden="true">→</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                >
+                  →
+                </span>
               </Link>
             </div>
           </div>
