@@ -90,12 +90,12 @@ export function CapabilityRows() {
           data-reveal-scope
           className="mb-12 flex flex-col justify-between gap-5 md:mb-14 md:flex-row md:items-end"
         >
-          <div className="max-w-2xl">
+          <div className="max-w-xl">
             <p
               data-reveal-block
               className="font-mono text-xs font-medium tracking-[0.14em] text-[#C2410C] uppercase"
             >
-              CASE STUDIES &amp; PROVENANCE
+              SELECTED WORK
             </p>
             <h2
               id="case-study-rows-heading"
@@ -103,9 +103,9 @@ export function CapabilityRows() {
               className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] sm:text-[2.65rem] sm:leading-[1.08]"
               style={{ color: "var(--theme-text)" }}
             >
-              Seven systems with explicit scope.{" "}
+              Seven projects.{" "}
               <span style={{ color: "var(--theme-heading-accent)" }}>
-                Inspect every dataset, commit, and honest boundary.
+                Open any row for full details.
               </span>
             </h2>
           </div>
@@ -178,22 +178,14 @@ export function CapabilityRows() {
                 </div>
               </div>
 
-              {/* Concise Summary + Primary Verified Stat */}
-              <div className="max-w-xl">
+              {/* Minimal 1-Line Role / Type — Full Details Live Inside /work/[slug] */}
+              <div className="max-w-lg">
                 <p
                   className="text-sm font-medium"
-                  style={{ color: "var(--theme-text)" }}
+                  style={{ color: "var(--theme-muted)" }}
                 >
                   {project.type}
                 </p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-[#241E1C]">
-                  {project.stats.slice(0, 2).map((st) => (
-                    <span key={st.label}>
-                      <strong className="font-semibold">{st.value}</strong>{" "}
-                      <span style={{ color: "var(--theme-muted)" }}>{st.label}</span>
-                    </span>
-                  ))}
-                </div>
               </div>
 
               {/* Right Paired Merged [->][Open] Action Control (Ref 60s–66s, zero height shift) */}

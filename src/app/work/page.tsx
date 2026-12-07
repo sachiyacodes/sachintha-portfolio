@@ -46,25 +46,24 @@ export default function WorkPage() {
               }}
             />
 
-            <div className="relative z-10 max-w-2xl">
+            <div className="relative z-10 max-w-xl">
               <span
                 data-reveal-block
                 className="id-tag-clipped inline-flex items-center border border-[#09090B]/30 bg-white/45 px-3 py-1 font-mono text-xs font-medium tracking-[0.12em] text-[#09090B] uppercase backdrop-blur-xs"
               >
-                PROJECT INDEX · 07 SYSTEMS
+                PROJECTS · 07
               </span>
               <h1
                 data-reveal-lines
                 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-[#09090B] sm:text-5xl"
               >
-                Selected work at a glance.
+                Selected work.
               </h1>
               <p
                 data-reveal-lines
-                className="mt-3 max-w-xl text-base text-[#241E1C]"
+                className="mt-2.5 text-base text-[#241E1C]"
               >
-                Scan key metrics and tools below, or open any project for its full
-                methodology, SQL/code excerpts, and interactive evaluation data.
+                Open any project for its full breakdown, code, and evaluation data.
               </p>
             </div>
           </header>
