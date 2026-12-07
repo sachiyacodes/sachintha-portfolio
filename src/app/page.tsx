@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { BentoWorkGrid } from "@/components/BentoWorkGrid";
 import { CapabilityRows } from "@/components/CapabilityRows";
+import { GeometricDisciplineColumns } from "@/components/GeometricDisciplineColumns";
 import { HeroVoronoiStage } from "@/components/HeroVoronoiStage";
-import { Reveal, SpotlightCard } from "@/components/Reveal";
+import { IgniteProjectTiles } from "@/components/IgniteProjectTiles";
+import { LiveCapabilityCards } from "@/components/LiveCapabilityCards";
+import { PolarityMotionShell } from "@/components/motion/MotionEngine";
+import { SessionPreloader } from "@/components/motion/SessionPreloader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SystemGraphTheatre } from "@/components/SystemGraphTheatre";
-import { TechStackMatrix } from "@/components/TechStackMatrix";
-import { ButtonLink, Section } from "@/components/ui/primitives";
-import { projects } from "@/data/projects";
 
 const siteUrl = process.env.SITE_URL;
 
@@ -70,75 +70,44 @@ const credibilityFacts = [
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-bg text-text">
+    <PolarityMotionShell>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
+
+      {/* 1. Session-gated warm alabaster preloader (RESOLVING / EVIDENCE + 3-fragment mark) */}
+      <SessionPreloader />
+
+      {/* 2. Adaptive Header + Gliding Flip Pad + 3-Card Mega-Menu */}
       <SiteHeader />
 
       <main id="main-content">
-        {/* 1. Living Voronoi & Warm-Amber Backlit Hero + Hairline Animated Counters */}
+        {/* 3. Warm Atmospheric Hero + Sachintha's Portrait + Progressive White Voronoi Polygons + Hairline Metrics */}
         <HeroVoronoiStage facts={credibilityFacts} />
 
-        {/* 2. Identia-Inspired Sticky 4-Chapter Hexagonal Pipeline Graph Theatre */}
-        <SystemGraphTheatre />
+        {/* 4. Dark Polarity Zone (0.55s whole-page @property cross-fade to pure #000000 black) */}
+        <div data-theme-dark>
+          {/* 4a. Exact 14.800s Delta-Timed Progressive Out-of-Time Verification Graph */}
+          <SystemGraphTheatre />
 
-        {/* 3. High-Contrast Snap-Illuminating Discipline Rows */}
+          {/* 4b. Three Live-Animated Capability Preview Cards */}
+          <LiveCapabilityCards />
+
+          {/* 4c. Five Two-Layer Blur-Ignite Voronoi Project Tiles */}
+          <IgniteProjectTiles />
+        </div>
+
+        {/* 5. Light Polarity Return (0.55s cross-fade back to warm alabaster #F5F3F2) */}
+        {/* 5a. Six Interactive Case-Study Rows with Provenance Badges & Merged [->][Open] Hover */}
         <CapabilityRows />
 
-        {/* 4. Featured Work Bento with Cursor Spotlight & Hover De-Zoom */}
-        <Section
-          id="featured-work"
-          eyebrow="Featured Work"
-          title="Proof across machine learning, analytics, and shipping software"
-          description="Ordered by evidence depth: walk-forward ML evaluation first, SQL + holdout forecasting second, and transactional full-stack engineering third."
-          className="border-t border-white/[0.08]"
-        >
-          <BentoWorkGrid projects={projects} />
-
-          <div className="mt-8 flex justify-end">
-            <ButtonLink href="/work" variant="secondary">
-              <span>Filter &amp; search all 6 case studies →</span>
-            </ButtonLink>
-          </div>
-        </Section>
-
-        {/* 5. Tech Stack Matrix */}
-        <Section
-          id="stack"
-          eyebrow="Technical Stack"
-          title="Tools linked directly to verified repositories"
-          description="Ordered with Data Science & SQL tools first, followed by application engineering. Select any skill to highlight the projects that use it."
-          className="border-t border-white/[0.08]"
-        >
-          <Reveal>
-            <TechStackMatrix projects={projects} />
-          </Reveal>
-        </Section>
-
-        {/* 6. Concise About Section */}
-        <Section
-          id="about"
-          eyebrow="About"
-          title="End-to-end from raw data to working product"
-          className="border-t border-white/[0.08]"
-        >
-          <Reveal>
-            <SpotlightCard interactive={false} className="p-6 sm:p-8">
-              <p className="max-w-3xl text-base leading-relaxed text-zinc-200 sm:text-lg">
-                I&apos;m a Data Science &amp; Business Analytics undergraduate at General
-                Sir John Kotelawala Defence University (KDU) in Sri Lanka. I take messy
-                records, enforce leakage-safe chronological validation on models and SQL
-                pipelines, and ship the surrounding web or desktop software so results can
-                actually be inspected and used.
-              </p>
-            </SpotlightCard>
-          </Reveal>
-        </Section>
+        {/* 5b. Five Self-Drawing 1px Geometric SVG Line-Art Methodology Columns */}
+        <GeometricDisciplineColumns />
       </main>
 
+      {/* 6. Moving Warm Red-Orange-Yellow-Cream Atmospheric Pre-Footer & Sculpted White Panels */}
       <SiteFooter home />
-    </div>
+    </PolarityMotionShell>
   );
 }

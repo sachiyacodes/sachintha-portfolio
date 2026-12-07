@@ -1,304 +1,508 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { type PointerEvent, useState } from "react";
-import { AnimatedCounter } from "@/components/Reveal";
-import { ButtonLink } from "@/components/ui/primitives";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ensureLoaderPromise } from "@/components/motion/SessionPreloader";
 
-interface CredibilityFact {
+export type CredibilityFact = {
   value: string;
   label: string;
   source: string;
+};
+
+const STACK_ITEMS = [
+  "PYTHON",
+  "POSTGRESQL 16",
+  "BIGQUERY SQL",
+  "SCIKIT-LEARN",
+  "SCIPY / NUMPY",
+  "TIME-SPLIT VALIDATION",
+  "FASTAPI",
+  "NEXT.JS 16",
+  "TYPESCRIPT",
+  "PRISMA 7",
+  "DOCKER CI",
+  "C# / .NET 10",
+];
+
+/*
+ * Progressive white SVG Voronoi polygon rays (viewBox 0 0 1240 680).
+ * Portrait sits right-of-centre (~x: 560..1190, head x: 755..1005, y: 115..445).
+ * Rays fork around Sachintha's head & shoulders silhouette — NEVER slicing across his face!
+ */
+const VORONOI_RAYS: Array<{
+  id: string;
+  d: string;
+  delayMs: number;
+  durationMs: number;
+}> = [
+  // 1. Primary top vertical ray drops from top edge toward upper-centre fork
+  {
+    id: "ray-top-stem",
+    d: "M 770 0 L 760 92",
+    delayMs: 780,
+    durationMs: 720,
+  },
+  // 2. Forks left and right around top of head crown
+  {
+    id: "ray-crown-left",
+    d: "M 760 92 L 642 188 L 610 342",
+    delayMs: 1220,
+    durationMs: 860,
+  },
+  {
+    id: "ray-crown-right",
+    d: "M 760 92 L 1048 146 L 1132 308",
+    delayMs: 1280,
+    durationMs: 880,
+  },
+  // 3. Upper-right cell closure to top & right frame edges
+  {
+    id: "ray-top-right",
+    d: "M 1048 146 L 1146 0",
+    delayMs: 1650,
+    durationMs: 740,
+  },
+  {
+    id: "ray-right-mid",
+    d: "M 1132 308 L 1240 264",
+    delayMs: 1850,
+    durationMs: 720,
+  },
+  // 4. Mid-left editorial diagonal framing left of portrait shoulder
+  {
+    id: "ray-mid-left",
+    d: "M 642 188 L 492 142 L 430 0",
+    delayMs: 1720,
+    durationMs: 860,
+  },
+  {
+    id: "ray-shoulder-left",
+    d: "M 610 342 L 498 418 L 540 680",
+    delayMs: 1960,
+    durationMs: 920,
+  },
+  // 5. Lower-left polygon cell closure
+  {
+    id: "ray-left-bridge",
+    d: "M 492 142 L 388 302 L 498 418",
+    delayMs: 2220,
+    durationMs: 900,
+  },
+  // 6. Right-shoulder cell closure to bottom-right edge
+  {
+    id: "ray-shoulder-right",
+    d: "M 1132 308 L 1184 472 L 1240 520",
+    delayMs: 2280,
+    durationMs: 860,
+  },
+];
+
+/* Clipped dark-outlined transparent identification tags anchored inside surrounding polygon cells */
+const HERO_POLYGON_TAGS: Array<{
+  id: string;
+  label: string;
+  leftPct: string;
+  topPct: string;
+  delayMs: number;
+}> = [
+  {
+    id: "tag-fixtures",
+    label: "6,080 EPL FIXTURES",
+    leftPct: "51.5%",
+    topPct: "9.8%",
+    delayMs: 2050,
+  },
+  {
+    id: "tag-kdu",
+    label: "BSc DS & BA · KDU",
+    leftPct: "85.2%",
+    topPct: "10.8%",
+    delayMs: 2180,
+  },
+  {
+    id: "tag-rows",
+    label: "522,504 UCI ROWS",
+    leftPct: "44.5%",
+    topPct: "52.5%",
+    delayMs: 2520,
+  },
+  {
+    id: "tag-loc",
+    label: "KANDY · SRI LANKA",
+    leftPct: "86.5%",
+    topPct: "52.5%",
+    delayMs: 2660,
+  },
+];
+
+function AnimatedFactValue({ raw, active }: { raw: string; active: boolean }) {
+  const numericTarget = Number.parseInt(raw.replace(/[^0-9]/g, ""), 10);
+  const [display, setDisplay] = useState(raw);
+
+  useEffect(() => {
+    if (!active || Number.isNaN(numericTarget)) {
+      setDisplay(raw);
+      return;
+    }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setDisplay(raw);
+      return;
+    }
+
+    let raf = 0;
+    const duration = 1250;
+    const t0 = performance.now();
+
+    const step = (now: number) => {
+      const p = Math.min(1, (now - t0) / duration);
+      const eased = 1 - (1 - p) ** 4;
+      const current = Math.round(numericTarget * eased);
+      setDisplay(current.toLocaleString("en-US"));
+      if (p < 1) {
+        raf = window.requestAnimationFrame(step);
+      } else {
+        setDisplay(raw);
+      }
+    };
+
+    raf = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(raf);
+  }, [active, numericTarget, raw]);
+
+  return <>{display}</>;
 }
 
-/* Voronoi polygonal cells for the ambient right-side & background telemetry field */
-const VORONOI_CELLS = [
-  {
-    id: "c1",
-    d: "M680,40 L845,25 L905,145 L775,205 L655,135 Z",
-    dur: "5.2s",
-    delay: "0s",
-    highlight: false,
-  },
-  {
-    id: "c2",
-    d: "M845,25 L1035,55 L1060,185 L905,145 Z",
-    dur: "6.4s",
-    delay: "0.9s",
-    highlight: true,
-  },
-  {
-    id: "c3",
-    d: "M775,205 L905,145 L975,280 L830,335 L730,275 Z",
-    dur: "4.8s",
-    delay: "1.5s",
-    highlight: true,
-  },
-  {
-    id: "c4",
-    d: "M905,145 L1060,185 L1120,315 L975,280 Z",
-    dur: "6.8s",
-    delay: "0.4s",
-    highlight: false,
-  },
-  {
-    id: "c5",
-    d: "M655,135 L775,205 L730,275 L590,260 L575,165 Z",
-    dur: "5.9s",
-    delay: "2.1s",
-    highlight: false,
-  },
-  {
-    id: "c6",
-    d: "M730,275 L830,335 L790,455 L645,420 L615,320 Z",
-    dur: "5.5s",
-    delay: "1.1s",
-    highlight: true,
-  },
-  {
-    id: "c7",
-    d: "M830,335 L975,280 L1055,410 L915,485 L790,455 Z",
-    dur: "6.1s",
-    delay: "1.8s",
-    highlight: false,
-  },
-];
-
-/* Verified chamfered hexagonal telemetry tags floating on the Voronoi mesh */
-const TELEMETRY_TAGS = [
-  { id: "t1", x: "61%", y: "14%", text: "KANDY · SRI LANKA", accent: false, delay: 0.15 },
-  { id: "t2", x: "79%", y: "26%", text: "6,080 EPL FIXTURES", accent: true, delay: 0.28 },
-  { id: "t3", x: "66%", y: "51%", text: "522,504 UCI ROWS", accent: false, delay: 0.4 },
-  { id: "t4", x: "81%", y: "66%", text: "14 POSTGRES VIEWS", accent: true, delay: 0.52 },
-];
-
 export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
-  const shouldReduceMotion = useReducedMotion();
-  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const stageRef = useRef<HTMLElement | null>(null);
+  const statsRef = useRef<HTMLDivElement | null>(null);
+  const [voronoiReady, setVoronoiReady] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [statsActive, setStatsActive] = useState(false);
 
-  function handlePointerMove(e: PointerEvent<HTMLElement>) {
-    if (shouldReduceMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: nx * 16, y: ny * 12 });
-  }
+  // Trigger progressive Voronoi rays cleanly after SessionPreloader releases
+  useEffect(() => {
+    let alive = true;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setVoronoiReady(true);
+      setStatsActive(true);
+      return;
+    }
+
+    ensureLoaderPromise().then(() => {
+      if (!alive) return;
+      window.requestAnimationFrame(() => {
+        if (alive) setVoronoiReady(true);
+      });
+    });
+
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // Pause-in-place contract: freeze warm gradient, portrait drift, and stack marquee off-screen
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setIsPaused(!entry.isIntersecting);
+      },
+      { threshold: 0.04 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Trigger 4-column hairline stat roll-up once visible
+  useEffect(() => {
+    const el = statsRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStatsActive(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <section
+      ref={stageRef}
       aria-labelledby="hero-heading"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={() => setParallax({ x: 0, y: 0 })}
-      className="relative px-3 pt-4 pb-10 sm:px-5 md:pt-6 md:pb-14"
+      className={`px-3 pt-3 pb-10 sm:px-6 sm:pt-4 sm:pb-14 ${isPaused ? "is-paused" : ""}`}
     >
-      {/* Full-bleed Identia-inspired rounded obsidian hero card */}
-      <div className="relative mx-auto w-full max-w-[1220px] overflow-hidden rounded-[28px] border border-white/[0.11] bg-[#050507] px-5 pt-12 pb-10 shadow-[0_30px_90px_-30px_rgba(245,158,11,0.18)] sm:px-10 md:pt-16 md:pb-14">
-        {/* Warm Backlit Amber-Gold Horizon Glow */}
+      <div className="mx-auto w-full max-w-[1280px]">
+        {/* Full-Width Rounded Warm Atmospheric Hero Canvas */}
         <div
-          className="amber-halo-breathe pointer-events-none absolute -top-24 right-[-10%] h-[440px] w-[560px] rounded-full opacity-75 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(245,158,11,0.24) 0%, rgba(234,88,12,0.12) 45%, rgba(0,0,0,0) 74%)",
-          }}
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-32 left-[12%] h-[300px] w-[520px] rounded-full opacity-55 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(251,191,36,0.12) 0%, rgba(0,0,0,0) 72%)",
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Animated Polygonal Voronoi SVG Network */}
-        <div
-          className="pointer-events-none absolute inset-0 transition-transform duration-500 ease-out"
-          style={{
-            transform: shouldReduceMotion
-              ? undefined
-              : `translate3d(${parallax.x}px, ${parallax.y}px, 0)`,
-          }}
-          aria-hidden="true"
+          data-reveal-scope
+          data-reveal-hero
+          className="relative min-h-[600px] overflow-hidden rounded-[26px] border border-black/[0.08] bg-[#F7DEC2] shadow-[0_28px_72px_-32px_rgba(124,45,18,0.28)] sm:min-h-[660px] lg:min-h-[690px]"
         >
-          <svg
-            viewBox="0 0 1160 520"
-            preserveAspectRatio="xMidYMid slice"
+          {/* Multi-Stop Continuously Shifting Cream / Peach / Golden-Amber / Orange Light Layers */}
+          <div
             aria-hidden="true"
-            className="h-full w-full opacity-80"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+            style={{
+              background:
+                "linear-gradient(122deg, #FBF4EA 0%, #FCE1C4 34%, #F9BC72 68%, #F48024 100%)",
+            }}
           >
-            <defs>
-              <linearGradient id="voronoi-amber" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="rgba(253, 224, 71, 0.38)" />
-                <stop offset="55%" stopColor="rgba(245, 158, 11, 0.22)" />
-                <stop offset="100%" stopColor="rgba(255, 255, 255, 0.05)" />
-              </linearGradient>
-              <radialGradient id="voronoi-mask" cx="76%" cy="44%" r="54%">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-                <stop offset="68%" stopColor="#ffffff" stopOpacity="0.38" />
-                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-              </radialGradient>
-              <mask id="hero-mesh-fade">
-                <rect width="1160" height="520" fill="url(#voronoi-mask)" />
-              </mask>
-            </defs>
+            <div
+              className="warm-light-orb absolute -top-24 -right-16 h-[560px] w-[620px] rounded-full opacity-90 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(244,114,22,0.78) 0%, rgba(251,176,82,0.42) 52%, rgba(251,214,174,0) 76%)",
+              }}
+            />
+            <div
+              className="warm-light-orb absolute top-1/4 left-[28%] h-[460px] w-[520px] rounded-full opacity-80 blur-3xl"
+              style={{
+                animationDelay: "-3.6s",
+                animationDuration: "10.4s",
+                background:
+                  "radial-gradient(circle, rgba(254,243,226,0.92) 0%, rgba(253,215,172,0.48) 54%, rgba(253,215,172,0) 78%)",
+              }}
+            />
+            <div
+              className="warm-light-orb absolute -bottom-28 right-[8%] h-[420px] w-[580px] rounded-full opacity-85 blur-3xl"
+              style={{
+                animationDelay: "-5.2s",
+                animationDuration: "9.6s",
+                background:
+                  "radial-gradient(circle, rgba(234,88,12,0.72) 0%, rgba(249,158,64,0.36) 56%, rgba(249,158,64,0) 80%)",
+              }}
+            />
+          </div>
 
-            <g mask="url(#hero-mesh-fade)">
-              {VORONOI_CELLS.map((cell) => (
-                <path
-                  key={cell.id}
-                  d={cell.d}
-                  fill={cell.highlight ? "rgba(245, 158, 11, 0.045)" : "transparent"}
-                  stroke={
-                    cell.highlight
-                      ? "url(#voronoi-amber)"
-                      : "rgba(255, 255, 255, 0.14)"
-                  }
-                  strokeWidth={cell.highlight ? "1.35" : "1"}
-                  className="voronoi-cell-breathe"
-                  style={
-                    {
-                      "--breathe-dur": cell.dur,
-                      "--breathe-delay": cell.delay,
-                    } as React.CSSProperties
-                  }
-                />
-              ))}
-
-              {/* Vertex anchor nodes */}
-              {[
-                [845, 25],
-                [905, 145],
-                [775, 205],
-                [975, 280],
-                [830, 335],
-                [730, 275],
-              ].map(([cx, cy]) => (
-                <circle
-                  key={`${cx}-${cy}`}
-                  cx={cx}
-                  cy={cy}
-                  r="3"
-                  fill="#FBBF24"
-                  opacity="0.75"
-                />
-              ))}
-            </g>
+          {/* Progressive Thin Crisp White Voronoi SVG Polygon Lines */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1240 680"
+            preserveAspectRatio="xMidYMid slice"
+            className="pointer-events-none absolute inset-0 z-10 hidden h-full w-full md:block"
+          >
+            {VORONOI_RAYS.map((ray) => (
+              <path
+                key={ray.id}
+                d={ray.d}
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.88)"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                pathLength={1}
+                style={{
+                  strokeDasharray: 1,
+                  strokeDashoffset: voronoiReady ? 0 : 1,
+                  transition: `stroke-dashoffset ${ray.durationMs}ms cubic-bezier(0.22, 1, 0.36, 1) ${ray.delayMs}ms`,
+                }}
+              />
+            ))}
+            {/* Crisp white polygon vertex nodes */}
+            {[
+              [760, 92, 1300],
+              [642, 188, 1750],
+              [1048, 146, 1820],
+              [610, 342, 2050],
+              [1132, 308, 2120],
+              [492, 142, 2240],
+              [498, 418, 2450],
+            ].map(([cx, cy, delay]) => (
+              <circle
+                key={`${cx}-${cy}`}
+                cx={cx}
+                cy={cy}
+                r={2.5}
+                fill="#FFFFFF"
+                style={{
+                  opacity: voronoiReady ? 0.95 : 0,
+                  transition: `opacity 420ms ease ${delay}ms`,
+                }}
+              />
+            ))}
           </svg>
 
-          {/* Floating Chamfered Hexagonal Monospace Data Badges (Desktop) */}
-          <div className="hidden lg:block">
-            {TELEMETRY_TAGS.map((tag) => (
-              <motion.div
+          {/* Clipped Transparent Monospace Identification Tags Inside Polygon Cells (Desktop) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 hidden lg:block"
+          >
+            {HERO_POLYGON_TAGS.map((tag) => (
+              <div
                 key={tag.id}
-                initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{
-                  duration: 0.65,
-                  delay: tag.delay,
-                  ease: [0.22, 1, 0.36, 1],
+                style={{
+                  left: tag.leftPct,
+                  top: tag.topPct,
+                  opacity: voronoiReady ? 1 : 0,
+                  transform: voronoiReady
+                    ? "translate3d(-50%, -50%, 0) scale(1)"
+                    : "translate3d(-50%, calc(-50% + 6px), 0) scale(0.96)",
+                  transition: `opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) ${tag.delayMs}ms, transform 540ms cubic-bezier(0.22, 1, 0.36, 1) ${tag.delayMs}ms`,
                 }}
-                style={{ left: tag.x, top: tag.y }}
-                className=" absolute flex items-center gap-1.5"
+                className="absolute"
               >
-                <span
-                  className={`h-2 w-2 rotate-45 ${
-                    tag.accent ? "bg-amber-400 shadow-[0_0_10px_#FBBF24]" : "bg-white/70"
-                  }`}
-                />
-                <span
-                  className={`chamfer-pill px-3.5 py-1 font-mono text-sm tracking-wider uppercase ${
-                    tag.accent
-                      ? "bg-amber-400/20 text-amber-200 ring-1 ring-amber-400/40"
-                      : "bg-white/[0.08] text-zinc-200"
-                  }`}
-                >
-                  {tag.text}
+                <span className="id-tag-clipped inline-flex items-center border border-[#09090B]/35 bg-white/30 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.12em] text-[#09090B] uppercase backdrop-blur-[2px]">
+                  {tag.label}
                 </span>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </div>
 
-        {/* Main Hero Typography & CTAs (SSR-visible immediately for <1s LCP!) */}
-        <div className="relative z-10 max-w-3xl">
-          <div className="inline-flex items-center gap-2.5">
-            <span className="chamfer-pill bg-amber-400 px-3 py-0.5 font-mono text-sm font-bold text-black uppercase">
-              DS · ML · SWE
-            </span>
-            <span className="font-mono text-sm tracking-wider text-zinc-300 uppercase">
-              Sachintha Wijekoon · KDU
-            </span>
+          {/* Right-of-Centre Personal Studio Portrait (Zero Distortion, Warm Rim Integration) */}
+          <div className="pointer-events-none relative z-15 mx-auto mt-6 flex w-full max-w-[440px] justify-center px-4 md:absolute md:right-[-1%] md:bottom-0 md:mt-0 md:w-[56%] md:max-w-[700px] md:px-0 lg:right-[1.5%] lg:w-[54%]">
+            {/* Warm golden atmospheric rim halo behind shoulders and head */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-8 bottom-0 h-[86%] rounded-full opacity-85 blur-2xl"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 52% 46%, rgba(255,244,224,0.82) 0%, rgba(251,158,58,0.45) 54%, rgba(244,128,36,0) 78%)",
+              }}
+            />
+            <div className="portrait-cinema-motion relative w-full">
+              <Image
+                src="/images/sachintha-portrait-cutout.png"
+                alt="Portrait of Sachintha Wijekoon"
+                width={1024}
+                height={764}
+                priority
+                sizes="(max-width: 768px) 90vw, 680px"
+                className="h-auto w-full object-contain object-bottom drop-shadow-[0_22px_42px_rgba(120,42,12,0.22)]"
+                style={{
+                  filter: "sepia(0.11) saturate(1.08) contrast(1.03)",
+                }}
+              />
+            </div>
           </div>
 
-          {/* Two-tone display headline inspired by Identia (opacity stays 1 for instant LCP while transform glides) */}
-          <motion.h1
-            id="hero-heading"
-            initial={shouldReduceMotion ? false : { y: 18 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 font-sans text-[clamp(2.35rem,5.6vw,4.65rem)] leading-[1.04] font-bold tracking-[-0.038em] text-white"
-          >
-            I build models that survive out-of-time tests —{" "}
-            <span className="bg-gradient-to-r from-amber-200 via-amber-400 to-orange-400 bg-clip-text text-transparent">
-              and the software to use them.
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={shouldReduceMotion ? false : { y: 14 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.68, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg"
-          >
-            From walk-forward Premier League probability models across 6,080 matches to
-            PostgreSQL retail forecasting pipelines and transactional Next.js systems.
-          </motion.p>
-
-          <motion.div
-            initial={shouldReduceMotion ? false : { y: 14 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.68, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-wrap items-center gap-3"
-          >
-            <ButtonLink href="#pipeline" variant="primary">
-              <span>Explore pipeline graph</span>
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-            <ButtonLink href="#featured-work" variant="secondary">
-              <span>Featured projects</span>
-            </ButtonLink>
-            <ButtonLink href="/resume" variant="secondary">
-              <span>Résumé</span>
-            </ButtonLink>
-            <ButtonLink
-              href="https://github.com/sachiyacodes"
-              variant="secondary"
-              external
-            >
-              <span>GitHub</span>
-              <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
-            </ButtonLink>
-          </motion.div>
-        </div>
-
-        {/* Identia-Style 4-Column Hairline Stats Grid with Animated Roll-Up Counters */}
-        <div className="relative z-10 mt-12 border-t border-white/[0.1] pt-7 md:mt-16">
-          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/[0.1]">
-            {facts.map((fact, idx) => (
-              <li
-                key={fact.label}
-                className={idx === 0 ? "lg:pr-6" : "lg:px-6"}
+          {/* Foreground Editorial Grid: Left Headline + Lower-Left Copy & CTA */}
+          <div className="relative z-30 flex min-h-[380px] flex-col justify-between p-6 sm:p-10 md:min-h-[660px] lg:min-h-[690px] lg:p-14">
+            <div className="max-w-[590px]">
+              <div
+                data-reveal-block
+                className="mb-5 inline-flex items-center gap-2"
               >
-                <p className="font-mono text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  <AnimatedCounter value={fact.value} />
+                <span className="id-tag-clipped inline-flex items-center border border-[#09090B]/30 bg-white/45 px-3 py-1 font-mono text-xs font-medium tracking-[0.12em] text-[#09090B] uppercase backdrop-blur-xs">
+                  DATA SCIENCE · ML · SOFTWARE
+                </span>
+              </div>
+
+              <h1
+                id="hero-heading"
+                data-reveal-lines
+                className="text-[2.25rem] leading-[1.04] font-semibold tracking-[-0.035em] text-[#09090B] sm:text-[3.1rem] lg:text-[3.85rem]"
+              >
+                Models audited out of time. Software built to hold up.
+              </h1>
+            </div>
+
+            <div className="mt-8 max-w-[470px] md:mt-16">
+              <p
+                data-reveal-lines
+                className="text-base leading-relaxed font-normal text-[#241E1C] sm:text-[1.0625rem]"
+              >
+                I&apos;m Sachintha Wijekoon — a Data Science &amp; Business Analytics
+                undergraduate at KDU building leakage-safe ML evaluations, reproducible
+                PostgreSQL &amp; BigQuery pipelines, and transactional software.
+              </p>
+
+              <div
+                data-reveal-pop
+                className="mt-6 flex flex-wrap items-center gap-2.5"
+              >
+                <Link
+                  href="/contact"
+                  className="group inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#09090B] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#262626] active:scale-[0.985]"
+                >
+                  <span>Contact Us</span>
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  >
+                    →
+                  </span>
+                </Link>
+                <Link
+                  href="/work"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#09090B]/20 bg-white/60 px-4 py-2.5 text-sm font-semibold text-[#09090B] backdrop-blur-xs transition-all duration-200 hover:border-[#09090B]/40 hover:bg-white/85 active:scale-[0.985]"
+                >
+                  <span>Explore 6 Case Studies</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Technical Stack Continuous Editorial Strip (Ref 30s–33s) */}
+        <div className="mt-7 overflow-hidden border-y py-3.5" style={{ borderColor: "var(--theme-border)" }}>
+          <div className="flex w-max items-center">
+            <div className="marquee-track flex items-center gap-8 pr-8">
+              {[...STACK_ITEMS, ...STACK_ITEMS].map((item, idx) => (
+                <span
+                  key={`${item}-${idx}`}
+                  className="inline-flex items-center gap-3 font-mono text-xs font-medium tracking-[0.14em] uppercase"
+                  style={{ color: "var(--theme-muted)" }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-1.5 w-1.5 rotate-45 bg-[#EA580C]"
+                  />
+                  <span>{item}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 4-Column Vertical-Hairline Metrics Grid (Ref 32s–35s) */}
+        <div
+          ref={statsRef}
+          data-reveal-scope
+          className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-0"
+        >
+          {facts.map((fact, idx) => (
+            <div
+              key={fact.label}
+              data-reveal-block
+              className={`flex flex-col justify-between ${
+                idx > 0 ? "lg:border-l lg:pl-8" : ""
+              } ${idx < facts.length - 1 ? "lg:pr-8" : ""}`}
+              style={{ borderColor: "var(--theme-border)" }}
+            >
+              <div>
+                <p
+                  className="font-sans text-4xl font-semibold tracking-[-0.035em] sm:text-5xl"
+                  style={{ color: "var(--theme-text)" }}
+                >
+                  <AnimatedFactValue raw={fact.value} active={statsActive} />
                 </p>
-                <p className="mt-1.5 text-sm font-medium text-zinc-200">{fact.label}</p>
-                <p className="mt-1 font-mono text-sm text-text-muted">{fact.source}</p>
-              </li>
-            ))}
-          </ul>
+                <p
+                  className="mt-2.5 text-base font-medium"
+                  style={{ color: "var(--theme-text)" }}
+                >
+                  {fact.label}
+                </p>
+              </div>
+              <p
+                className="mt-2 font-mono text-xs tracking-[0.04em]"
+                style={{ color: "var(--theme-muted)" }}
+              >
+                {fact.source}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

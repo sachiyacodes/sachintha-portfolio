@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col bg-bg text-text">
-      <SiteHeader />
+    <div className="page-theme-shell u-theme-dark flex min-h-screen flex-col bg-bg text-text">
+      <SiteHeader forceDark />
       <main
         id="main-content"
         className="mx-auto flex w-full max-w-[1200px] flex-1 items-center px-4 py-16 sm:px-6"

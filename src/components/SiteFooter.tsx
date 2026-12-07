@@ -1,119 +1,320 @@
-import { ArrowUpRight, Download, Mail } from "lucide-react";
+"use client";
+
+import { ArrowUpRight, Download } from "lucide-react";
 import Link from "next/link";
-import { CopyCodeButton } from "@/components/CaseStudyInteractive";
+import { useEffect, useRef, useState } from "react";
 import { RESUME_PDF_PATH } from "@/data/resume";
 
+/*
+ * [SRC-VERIFIED] Warm Moving Red-Orange-Yellow-Cream Atmospheric Pre-Footer & Interlocking White Footer Panels
+ * (Ref 70.0s–75.0s):
+ * - Seamless warm atmospheric background canvas with slow GPU .warm-light-orb drift (paused off-screen)
+ * - Left black display heading + right supporting paragraph + paired merged black Contact & Résumé PDF buttons
+ * - Two large interlocking sculpted white panels (.footer-brand-panel & .footer-legal-panel with clip-path: shape(...)
+ *   progressive enhancement and clean rounded-3xl fallback)
+ */
+
 export function SiteFooter({ home = false }: { home?: boolean }) {
+  const footerRef = useRef<HTMLElement | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setIsPaused(!entry.isIntersecting);
+      },
+      { threshold: 0.05 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <footer
-      id={home ? "contact" : undefined}
-      className="relative overflow-hidden border-t border-white/[0.08] bg-black"
+      ref={footerRef}
+      id={home ? "contact-cta" : undefined}
+      className={`relative overflow-hidden px-3 pt-4 pb-6 sm:px-6 sm:pb-8 ${
+        isPaused ? "is-paused" : ""
+      }`}
     >
-      {/* Identia-inspired warm amber-to-crimson horizon glow */}
-      {home && (
+      <div className="mx-auto w-full max-w-[1280px]">
+        {/* Large Rounded Warm Atmospheric Gradient Stage */}
         <div
-          className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-[360px] max-w-[980px] rounded-full opacity-75 blur-3xl"
+          className="relative overflow-hidden rounded-[28px] border border-black/[0.08] p-5 shadow-[0_28px_80px_-32px_rgba(124,45,18,0.3)] sm:p-8 lg:p-10"
           style={{
             background:
-              "radial-gradient(ellipse at 50% 0%, rgba(245,158,11,0.25) 0%, rgba(220,38,38,0.12) 48%, rgba(0,0,0,0) 76%)",
+              "linear-gradient(128deg, #DC4C18 0%, #F2741F 34%, #F9B861 70%, #FBF1E3 100%)",
           }}
-          aria-hidden="true"
-        />
-      )}
+        >
+          {/* Slow Moving GPU Atmospheric Gradient Orbs */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <div
+              className="warm-light-orb absolute -top-28 -left-20 h-[520px] w-[580px] rounded-full opacity-85 blur-3xl"
+              style={{
+                animationDuration: "9.8s",
+                background:
+                  "radial-gradient(circle, rgba(220,58,18,0.82) 0%, rgba(244,114,22,0.4) 55%, rgba(244,114,22,0) 78%)",
+              }}
+            />
+            <div
+              className="warm-light-orb absolute top-10 right-[-8%] h-[480px] w-[560px] rounded-full opacity-90 blur-3xl"
+              style={{
+                animationDelay: "-4.1s",
+                animationDuration: "10.6s",
+                background:
+                  "radial-gradient(circle, rgba(254,244,226,0.94) 0%, rgba(252,198,124,0.52) 54%, rgba(252,198,124,0) 80%)",
+              }}
+            />
+          </div>
 
-      <div className="relative mx-auto w-full max-w-[1200px] px-4 py-14 sm:px-6 md:py-20">
-        {home && (
-          <div className="mb-12 rounded-[26px] border border-white/[0.12] bg-[#09090C]/90 p-6 shadow-[0_28px_80px_-28px_rgba(245,158,11,0.22)] backdrop-blur-md sm:p-8 md:p-12">
-            <p className="inline-flex items-center gap-2 font-mono text-sm tracking-wider text-amber-300 uppercase">
-              <span className="inline-block h-1.5 w-1.5 rotate-45 bg-amber-400" aria-hidden="true" />
-              <span>Contact</span>
-            </p>
-            <h2 className="mt-2.5 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Proof that holds up.{" "}
-              <span className="text-zinc-400">
-                Let&apos;s talk through a project, dataset, or role.
+          {/* Pre-Footer Editorial CTA Header */}
+          <div
+            data-reveal-scope
+            className="relative z-10 mb-8 grid grid-cols-1 gap-6 px-2 pt-4 pb-4 lg:mb-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:px-4 lg:pt-8"
+          >
+            <div>
+              <span className="id-tag-clipped inline-flex items-center border border-[#09090B]/30 bg-white/45 px-3 py-1 font-mono text-xs font-medium tracking-[0.12em] text-[#09090B] uppercase backdrop-blur-xs">
+                AVAILABLE FOR ROLES &amp; PROJECTS
               </span>
-            </h2>
-            <p className="mt-3 max-w-xl text-base text-text-muted">
-              Reach out directly by email, grab the 1-page ATS résumé PDF, or inspect my
-              source repositories and evaluation reports on GitHub.
-            </p>
+              <h2
+                data-reveal-lines
+                className="mt-4 max-w-xl text-3xl font-semibold tracking-[-0.035em] text-[#09090B] sm:text-4xl lg:text-[3.1rem] lg:leading-[1.05]"
+              >
+                Proof that persists. Built, tested, and traceable end to end.
+              </h2>
+            </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href="mailto:sachiyaonyt@gmail.com"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black shadow-[0_0_24px_-6px_rgba(255,255,255,0.45)] transition-all hover:bg-amber-200"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>sachiyaonyt@gmail.com</span>
-              </a>
-              <CopyCodeButton code="sachiyaonyt@gmail.com" label="Copy email" />
-              <a
-                href={RESUME_PDF_PATH}
-                download="Sachintha-Wijekoon-Resume.pdf"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-400/10 px-4 py-2.5 text-sm font-medium text-amber-200 transition-colors hover:border-amber-300 hover:bg-amber-400/20"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Résumé PDF</span>
-              </a>
-              <a
-                href="https://github.com/sachiyacodes"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-white/14 bg-surface-2 px-4 py-2.5 text-sm font-medium text-text transition-colors hover:border-white/28"
-              >
-                <span>GitHub</span>
-                <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/sachinthawijekoon/"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-white/14 bg-surface-2 px-4 py-2.5 text-sm font-medium text-text transition-colors hover:border-white/28"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
-              </a>
+            <div className="lg:pl-8">
+              <p className="max-w-md text-base leading-relaxed text-[#1E1917]">
+                Looking for an intern or junior engineer across Data Science,
+                Analytics Engineering, or Full-Stack Software? Send a note or grab
+                the 1-page ATS résumé.
+              </p>
+
+              {/* Paired Slanted Merge Buttons */}
+              <div className="mt-6 flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center">
+                  <Link
+                    href="/contact"
+                    className="merge-btn-left group inline-flex min-h-11 items-center gap-2 bg-[#09090B] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#262626] active:scale-[0.985]"
+                  >
+                    <span>Contact Us</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
+                  </Link>
+                  <a
+                    href={RESUME_PDF_PATH}
+                    download="Sachintha-Wijekoon-Resume.pdf"
+                    className="merge-btn-right inline-flex min-h-11 items-center gap-1.5 bg-white/90 px-4 py-2.5 text-sm font-semibold text-[#09090B] transition-colors duration-200 hover:bg-white active:scale-[0.985]"
+                  >
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    <span>Résumé PDF</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-        )}
 
-        <div className="flex flex-col justify-between gap-4 border-t border-white/[0.08] pt-6 text-sm text-text-muted sm:flex-row sm:items-center">
-          <p>© 2026 Sachintha Wijekoon · Kandy, Sri Lanka</p>
-          <div className="flex flex-wrap items-center gap-5">
-            {!home && (
-              <Link href="/" className="transition-colors hover:text-text">
-                Home
-              </Link>
-            )}
-            <Link href="/work" className="transition-colors hover:text-text">
-              All projects
-            </Link>
-            <Link href="/resume" className="transition-colors hover:text-text">
-              Résumé
-            </Link>
-            <a
-              href="https://github.com/sachiyacodes"
-              target="_blank"
-              rel="noreferrer"
-              className="transition-colors hover:text-text"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/sachinthawijekoon/"
-              target="_blank"
-              rel="noreferrer"
-              className="transition-colors hover:text-text"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="mailto:sachiyaonyt@gmail.com"
-              className="transition-colors hover:text-text"
-            >
-              Email
-            </a>
+          {/* Two Large Interlocking Sculpted White Footer Panels */}
+          <div className="relative z-10 grid grid-cols-1 gap-4 lg:grid-cols-[0.92fr_1.08fr]">
+            {/* Left Sculpted White Brand Panel */}
+            <div className="footer-brand-panel flex flex-col justify-between bg-white p-6 text-[#09090B] shadow-xs sm:p-8">
+              <div>
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-2.5 font-sans text-base font-semibold tracking-tight text-[#09090B]"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 36 28" className="h-5 w-auto">
+                    <path d="M3 3 H10 L8 9 H1 Z" fill="#EA580C" />
+                    <path d="M2 12 H9 L11 25 H4 Z" fill="#09090B" />
+                    <path
+                      d="M14 3 H23.5 C30 3 34 7.5 34 14 C34 20.5 30 25 23.5 25 H14 Z"
+                      fill="#09090B"
+                    />
+                  </svg>
+                  <span className="tracking-[-0.02em] uppercase">
+                    Sachintha Wijekoon
+                  </span>
+                </Link>
+
+                <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#524B4B]">
+                  BSc (Hons) Data Science &amp; Business Analytics undergraduate at
+                  General Sir John Kotelawala Defence University (KDU), Sri Lanka.
+                </p>
+              </div>
+
+              <div className="mt-8 border-t border-black/[0.08] pt-5">
+                <p className="font-mono text-xs tracking-[0.08em] text-[#524B4B] uppercase">
+                  DIRECT EMAIL
+                </p>
+                <a
+                  href="mailto:sachiyaonyt@gmail.com"
+                  className="mt-1 inline-block font-mono text-sm font-semibold text-[#09090B] transition-opacity duration-180 hover:opacity-70"
+                >
+                  sachiyaonyt@gmail.com
+                </a>
+                <p className="mt-3 text-xs text-[#6B6260]">
+                  © 2026 Sachintha Wijekoon · Kandy, Sri Lanka
+                </p>
+              </div>
+            </div>
+
+            {/* Right Sculpted White Navigation & Case-Study Index Panel */}
+            <div className="footer-legal-panel flex flex-col justify-between bg-white p-6 text-[#09090B] shadow-xs sm:p-8">
+              <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
+                <div>
+                  <p className="font-mono text-xs font-semibold tracking-[0.1em] text-[#6B6260] uppercase">
+                    Case Studies
+                  </p>
+                  <ul className="mt-3 space-y-2 text-sm font-medium">
+                    <li>
+                      <Link
+                        href="/work/touchline"
+                        className="transition-opacity duration-180 hover:opacity-65"
+                      >
+                        Touchline (ML)
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/work/retailpulse"
+                        className="transition-opacity duration-180 hover:opacity-65"
+                      >
+                        RetailPulse (SQL)
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/work/ud-camera"
+                        className="transition-opacity duration-180 hover:opacity-65"
+                      >
+                        UD Camera (POS)
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/work/commercelab"
+                        className="transition-opacity duration-180 hover:opacity-65"
+                      >
+                        CommerceLab (GA4)
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/work/landrop"
+                        className="transition-opacity duration-180 hover:opacity-65"
+                      >
+                        LanDrop (C# LAN)
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/work/kdu-academic-advisor"
+                        className="transition-opacity duration-180 hover:opacity-65"
+                      >
+                        Academic Advisor
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p className="font-mono text-xs font-semibold tracking-[0.1em] text-[#6B6260] uppercase">
+                    Navigation
+                  </p>
+                  <ul className="mt-3 space-y-2 text-sm font-medium">
+                    <li>
+                      <Link
+                        href="/"
+                        className="transition-opacity duration-180 hover:opacity-65"
+                      >
+                        Overview
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/work"
+                        className="transition-opacity duration-180 hover:opacity-65"
+                      >
+                        Project Index
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/resume"
+                        className="transition-opacity duration-180 hover:opacity-65"
+                      >
+                        1-Page Résumé
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/contact"
+                        className="transition-opacity duration-180 hover:opacity-65"
+                      >
+                        Contact Form
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p className="font-mono text-xs font-semibold tracking-[0.1em] text-[#6B6260] uppercase">
+                    Profiles
+                  </p>
+                  <ul className="mt-3 space-y-2 text-sm font-medium">
+                    <li>
+                      <a
+                        href="https://github.com/sachiyacodes"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 transition-opacity duration-180 hover:opacity-65"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.linkedin.com/in/sachinthawijekoon/"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 transition-opacity duration-180 hover:opacity-65"
+                      >
+                        <span>LinkedIn</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href={RESUME_PDF_PATH}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 transition-opacity duration-180 hover:opacity-65"
+                      >
+                        <span>ATS PDF</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.08] pt-5 font-mono text-xs text-[#6B6260]">
+                <span>COMMIT-PINNED EVIDENCE</span>
+                <span>ZERO FABRICATED METRICS</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
