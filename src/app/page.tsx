@@ -21,7 +21,7 @@ const personJsonLd = {
   "@type": "Person",
   name: "Sachintha Wijekoon",
   ...(siteUrl ? { url: siteUrl } : {}),
-  jobTitle: "Founder @ 94X · Data Science & Business Analytics Undergraduate",
+  jobTitle: "Data Science & Business Analytics Undergraduate · Founder of 94X",
   affiliation: {
     "@type": "CollegeOrUniversity",
     name: "General Sir John Kotelawala Defence University",

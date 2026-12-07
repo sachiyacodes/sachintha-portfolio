@@ -6,7 +6,7 @@ import { ArrowUpRight, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Badge, Card, Chip } from "@/components/ui/primitives";
+import { Badge, Card } from "@/components/ui/primitives";
 import { categories, type ProjectCategory, projects } from "@/data/projects";
 
 type Filter = "All" | ProjectCategory;
@@ -61,7 +61,6 @@ export function ProjectIndex() {
       const haystack = [
         project.title,
         project.type,
-        project.summary,
         ...project.stack,
         ...project.badges.map((b) => b.label),
       ]
@@ -119,14 +118,14 @@ export function ProjectIndex() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by tool or project..."
-            aria-label="Search projects by title, stack, or domain"
+            placeholder="Search projects..."
+            aria-label="Search projects by title or stack"
             className="h-11 w-full rounded-xl border border-black/12 bg-white px-3.5 pl-10 text-sm text-[#09090B] placeholder:text-[#786E6E] transition-colors focus:border-[#09090B] focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Clean, Low-Density Editorial Project Cards */}
+      {/* Minimal Visual Project Cards — Title, 1-Line Type, Visual, and Direct Link to Full Details Page */}
       {visible.length > 0 ? (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {visible.map((project) => (
@@ -154,26 +153,9 @@ export function ProjectIndex() {
                     {project.title}
                   </Link>
                 </h2>
-                <p className="mt-1 text-sm font-medium text-[#524B4B]">
-                  {project.type}
-                </p>
+                <p className="mt-1 text-sm text-[#524B4B]">{project.type}</p>
 
-                {/* Key Headline Metrics (No Wall of Text — Details Live Inside /work/[slug]) */}
-                <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                  {project.stats.map((st) => (
-                    <div
-                      key={st.label}
-                      className="rounded-xl border border-black/[0.07] bg-[#FAF8F7] px-3 py-2.5"
-                    >
-                      <p className="font-sans text-base font-semibold tracking-tight text-[#09090B]">
-                        {st.value}
-                      </p>
-                      <p className="mt-0.5 text-xs text-[#575050]">{st.label}</p>
-                    </div>
-                  ))}
-                </div>
-
-                {project.image && (
+                {project.image ? (
                   <Link
                     href={`/work/${project.slug}`}
                     tabIndex={-1}
@@ -186,57 +168,46 @@ export function ProjectIndex() {
                       width={project.imageWidth ?? 1440}
                       height={project.imageHeight ?? 1000}
                       sizes="(max-width: 768px) 94vw, 540px"
-                      className="block h-48 w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                      className="block h-52 w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                     />
+                  </Link>
+                ) : (
+                  <Link
+                    href={`/work/${project.slug}`}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="mt-4 flex h-52 items-center justify-center rounded-2xl border border-black/[0.08] bg-[#FAF8F7] px-6"
+                  >
+                    <span className="font-mono text-xs tracking-[0.12em] text-[#524B4B] uppercase">
+                      {project.stack.join(" · ")}
+                    </span>
                   </Link>
                 )}
               </div>
 
-              <div className="mt-5 border-t border-black/[0.08] pt-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.stack.slice(0, 5).map((item) => (
-                    <Chip key={item}>{item}</Chip>
-                  ))}
-                </div>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span className="font-mono text-xs text-[#6B6260]">
+                  {project.stack.slice(0, 3).join(" · ")}
+                </span>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                  {/* Paired Slanted Merged [->][Full case study] Button */}
+                <div className="flex items-center gap-2">
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="ed-btn-secondary !min-h-9 !px-3 !text-xs"
+                    >
+                      <span>Live</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                   <Link
                     href={`/work/${project.slug}`}
-                    className="inline-flex items-center"
+                    className="ed-btn-primary !min-h-9 !px-4 !text-xs"
                   >
-                    <span className="merge-btn-left inline-flex h-10 items-center bg-[#09090B] px-4 text-sm font-semibold text-white transition-colors duration-200 group-hover:bg-[#262626]">
-                      Full case study
-                    </span>
-                    <span className="merge-btn-right inline-flex h-10 items-center bg-[#ECE8E6] px-3.5 text-sm font-semibold text-[#09090B] transition-colors duration-200 group-hover:bg-[#DFD9D7]">
-                      →
-                    </span>
+                    <span>Open Case Study →</span>
                   </Link>
-
-                  <div className="flex items-center gap-2">
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="ed-btn-secondary !min-h-9 !px-3 !text-xs"
-                      >
-                        <span>Demo</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    )}
-                    {project.repoUrl && (
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="ed-btn-secondary !min-h-9 !px-3 !text-xs"
-                      >
-                        <span>GitHub</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
                 </div>
               </div>
             </Card>
@@ -244,15 +215,9 @@ export function ProjectIndex() {
         </div>
       ) : (
         <Card className="p-8 text-center">
-          <p className="text-base text-[#524B4B]">
-            No projects matched that filter or search query.
-          </p>
+          <p className="text-base text-[#524B4B]">No matching projects.</p>
         </Card>
       )}
-
-      <p className="mt-6 font-mono text-xs tracking-[0.1em] text-[#6B6260] uppercase">
-        {visible.length} OF {projects.length} PROJECTS SHOWN
-      </p>
     </div>
   );
 }

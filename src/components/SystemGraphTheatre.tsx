@@ -366,7 +366,7 @@ export function SystemGraphTheatre() {
                 data-reveal-block
                 className="font-mono text-xs font-medium tracking-[0.14em] text-[#C2410C] uppercase [.u-theme-dark_&]:text-[#FB923C]"
               >
-                OUT-OF-TIME VERIFICATION GRAPH · TOUCHLINE PROTOCOL
+                TOUCHLINE · MODEL VERIFICATION
               </p>
               <h2
                 id="graph-theatre-heading"
@@ -374,9 +374,9 @@ export function SystemGraphTheatre() {
                 className="mt-2 text-2xl font-semibold tracking-[-0.03em] sm:text-4xl"
                 style={{ color: "var(--theme-text)" }}
               >
-                Every prediction traced through chronological gates.{" "}
+                Tested on unseen matches.{" "}
                 <span style={{ color: "var(--theme-heading-accent)" }}>
-                  When a challenger misses promotion, the baseline stays active.
+                  No future leakage.
                 </span>
               </h2>
             </div>

@@ -56,9 +56,9 @@ export function LiveCapabilityCards() {
               className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] sm:text-[2.65rem] sm:leading-[1.08]"
               style={{ color: "var(--theme-text)" }}
             >
-              Three disciplines.{" "}
+              Three areas I build in.{" "}
               <span style={{ color: "var(--theme-heading-accent)" }}>
-                One auditable workflow from raw data to software.
+                Data, models, and web apps.
               </span>
             </h2>
           </div>
@@ -152,10 +152,10 @@ export function LiveCapabilityCards() {
                 01 · PROBABILISTIC ML
               </p>
               <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-white">
-                Out-of-Time Model Evaluation
+                Machine Learning
               </h3>
-              <p className="mt-1.5 text-sm leading-snug text-[#A1A1AA]">
-                Walk-forward refits across 6,080 EPL matches with frozen calibration.
+              <p className="mt-1 text-sm text-[#A1A1AA]">
+                Predictions tested on unseen seasons.
               </p>
             </div>
           </Link>
@@ -225,10 +225,10 @@ export function LiveCapabilityCards() {
                 02 · WAREHOUSE &amp; FORECASTING
               </p>
               <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-white">
-                Reproducible SQL &amp; Analytics
+                SQL &amp; Data Pipelines
               </h3>
-              <p className="mt-1.5 text-sm leading-snug text-[#A1A1AA]">
-                Python &amp; PostgreSQL star schemas with untouched 14-day holdouts.
+              <p className="mt-1 text-sm text-[#A1A1AA]">
+                Cleaned datasets and PostgreSQL views.
               </p>
             </div>
           </Link>
@@ -297,10 +297,10 @@ export function LiveCapabilityCards() {
                 03 · TRANSACTIONAL SYSTEMS
               </p>
               <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-white">
-                Deadlock-Safe Web &amp; Desktop Apps
+                Web &amp; Desktop Apps
               </h3>
-              <p className="mt-1.5 text-sm leading-snug text-[#A1A1AA]">
-                Row-locked retail POS invoicing and bounded-memory C# LAN streaming.
+              <p className="mt-1 text-sm text-[#A1A1AA]">
+                AI-assisted Next.js, Postgres &amp; C# builds.
               </p>
             </div>
           </Link>
