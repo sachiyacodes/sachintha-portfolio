@@ -77,12 +77,17 @@ test("external repository, commit snapshot, and documentation URLs use HTTPS and
   }
 });
 
-test("essential App Router files exist including custom 404, sitemap, robots, and Open Graph image", () => {
+test("essential App Router files exist including custom 404, loading, error, sitemap, robots, and per-page/project Open Graph images", async () => {
+  const { caseStudies } = await import("../src/data/caseStudies.ts");
   const requiredFiles = [
     "src/app/layout.tsx",
     "src/app/page.tsx",
+    "src/app/loading.tsx",
+    "src/app/error.tsx",
     "src/app/work/page.tsx",
+    "src/app/work/opengraph-image.tsx",
     "src/app/work/[slug]/page.tsx",
+    "src/app/work/[slug]/opengraph-image.tsx",
     "src/app/not-found.tsx",
     "src/app/sitemap.ts",
     "src/app/robots.ts",
@@ -90,5 +95,12 @@ test("essential App Router files exist including custom 404, sitemap, robots, an
   ];
   for (const rel of requiredFiles) {
     assert.ok(fs.existsSync(path.join(root, rel)), `Missing required route file: ${rel}`);
+  }
+  for (const study of caseStudies) {
+    assert.equal(study.flowNodes.length, study.flow.length, `${study.slug} flowNodes must match flow steps`);
+    if (study.templateTier === "data-ml-flagship") {
+      assert.ok(study.evaluationTable, `${study.slug} flagship must include an evaluationTable`);
+      assert.ok(study.querySample, `${study.slug} flagship must include a verified code/SQL excerpt`);
+    }
   }
 });
