@@ -128,6 +128,12 @@ function splitElementLines(el: HTMLElement): {
     for (const br of frag.querySelectorAll("br")) {
       br.remove();
     }
+    // Strip empty interactive wrappers (e.g. <a>) left at line-split boundaries so axe link-name never sees an empty tab stop
+    for (const emptyLink of frag.querySelectorAll("a")) {
+      if (!emptyLink.textContent?.trim()) {
+        emptyLink.remove();
+      }
+    }
     const line = document.createElement("div");
     line.className = "reveal_line";
     line.appendChild(frag);
