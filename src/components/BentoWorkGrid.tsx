@@ -1,8 +1,8 @@
 import { ArrowRight, ArrowUpRight, Lock, Network } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/Reveal";
-import { Badge, Card, Chip } from "@/components/ui/primitives";
+import { Reveal, SpotlightCard } from "@/components/Reveal";
+import { Badge, Chip } from "@/components/ui/primitives";
 import type { PortfolioProject } from "@/data/projects";
 
 function ProjectMedia({
@@ -24,7 +24,7 @@ function ProjectMedia({
           height={project.imageHeight ?? 1000}
           priority={priority}
           sizes={sizes}
-          className="block h-auto w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
+          className="media-dezoom block h-auto w-full object-cover object-top"
         />
         {project.imageNote && (
           <div className="border-t border-white/[0.08] bg-black/50 px-3.5 py-2 font-mono text-sm text-text-muted">
@@ -80,7 +80,7 @@ export function BentoWorkGrid({ projects }: { projects: PortfolioProject[] }) {
         { project: retailpulse, span: "lg:col-span-5", priority: false, sizes: "(max-width: 1024px) 94vw, 480px" },
       ].map(({ project, span, priority, sizes }, idx) => (
         <Reveal key={project.slug} delay={idx * 0.06} className={span}>
-          <Card interactive className="group flex h-full flex-col justify-between p-5 sm:p-6">
+          <SpotlightCard interactive className="group flex h-full flex-col justify-between p-5 sm:p-6">
             <div>
               {/* Top metadata + status badges */}
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -156,10 +156,10 @@ export function BentoWorkGrid({ projects }: { projects: PortfolioProject[] }) {
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <Link
                   href={`/work/${project.slug}`}
-                  className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-text transition-colors hover:text-emerald-300"
+                  className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-text transition-colors group-hover:text-amber-300"
                 >
                   <span>View case study</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
                 {project.repoUrl && (
                   <a
@@ -174,13 +174,13 @@ export function BentoWorkGrid({ projects }: { projects: PortfolioProject[] }) {
                 )}
               </div>
             </div>
-          </Card>
+          </SpotlightCard>
         </Reveal>
       ))}
 
       {/* Row 2: UD Camera — Supporting Software Engineering Proof (full 12-col horizontal split bento) */}
       <Reveal delay={0.1} className="lg:col-span-12">
-        <Card interactive className="group grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-12 lg:items-center">
+        <SpotlightCard interactive className="group grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span
@@ -262,13 +262,13 @@ export function BentoWorkGrid({ projects }: { projects: PortfolioProject[] }) {
               />
             </Link>
           </div>
-        </Card>
+        </SpotlightCard>
       </Reveal>
 
       {/* Row 3: Breadth Tier — CommerceLab, LanDrop, KDU Academic Advisor (3 x 4 cols) */}
       {breadth.map((project, idx) => (
         <Reveal key={project.slug} delay={0.05 * (idx + 1)} className="lg:col-span-4">
-          <Card interactive className="group flex h-full flex-col justify-between p-5">
+          <SpotlightCard interactive className="group flex h-full flex-col justify-between p-5">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span
@@ -345,7 +345,7 @@ export function BentoWorkGrid({ projects }: { projects: PortfolioProject[] }) {
                 </div>
               </div>
             </div>
-          </Card>
+          </SpotlightCard>
         </Reveal>
       ))}
     </div>
