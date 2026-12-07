@@ -1,9 +1,11 @@
-# SACHINTHA WIJEKOON — PORTFOLIO BUILD MASTERPLAN
+# SACHINTHA WIJEKOON - PORTFOLIO BUILD MASTERPLAN
 
-> **Codex handoff / source of truth**  
-> Version: 1.0 · 17 November 2026 · Status: implementation specification, **not an already-built site**  
+> **Historical design handoff.** The active implementation sequence, evidence rules, approval boundaries and current completion status are maintained in [docs/RECRUITER_REVIEW_IMPLEMENTATION_PLAN.md](docs/RECRUITER_REVIEW_IMPLEMENTATION_PLAN.md). Use this file as a design and motion reference; its original phase order and stop points have been superseded.
+
+> **Historical Codex handoff (design reference only)**
+> Version: 1.0 | Historical design and motion reference | Updated 18 November 2026
 > Priority: **recruiter-impactful work → evidence → strong design & motion → polish**  
-> This file is intentionally self-contained. Put it at the root of the new portfolio repository and tell Codex to read it **before writing application code**.
+> Retained as visual-language and motion reference; do not treat its original first-task checkpoint as the current implementation instruction.
 
 ---
 

@@ -16,15 +16,9 @@ export function HeroScrollEffects() {
         const start = hero.getBoundingClientRect().top + window.scrollY;
         const distance = Math.max(1, hero.offsetHeight * 0.82);
         const progress = clamp((window.scrollY - start) / distance, 0, 1);
-        const reveal = clamp((progress - 0.04) / 0.34, 0, 1);
-
         hero.dataset.motionReady = "true";
         hero.style.setProperty("--hero-lift", `${-progress * 42}px`);
         hero.style.setProperty("--hero-fade", `${1 - progress * 0.72}`);
-        hero.style.setProperty("--peek-y", `${(1 - reveal) * 26}px`);
-        hero.style.setProperty("--peek-mask", `${(1 - reveal) * 100}%`);
-        hero.style.setProperty("--peek-opacity", `${reveal}`);
-        hero.style.setProperty("--peek-visibility", reveal > 0.02 ? "visible" : "hidden");
       });
     };
 

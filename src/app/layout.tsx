@@ -1,20 +1,43 @@
 import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Mono, Instrument_Serif, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-serif",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-sans",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-mono",
+});
 
 const siteUrl = process.env.SITE_URL;
 const siteOrigin = siteUrl ? new URL(siteUrl) : undefined;
 
 export const metadata: Metadata = {
   metadataBase: siteOrigin,
-  alternates: siteOrigin ? { canonical: "/" } : undefined,
-  title: "Sachintha Wijekoon — Data, Analytics & Software",
+  title: "Sachintha Wijekoon | Software, Data & Analytics",
   description:
-    "Selected work by Sachintha Wijekoon, a data science and business analytics undergraduate building practical software and analytics products.",
+    "Data Science & Business Analytics undergraduate building retail software, reproducible analytics and historical prediction tools with TypeScript, Python and SQL.",
   openGraph: {
-    title: "Sachintha Wijekoon — Data, Analytics & Software",
-    description: "A field journal of data, analytics and software projects.",
+    title: "Sachintha Wijekoon | Software, Data & Analytics",
+    description: "Full-stack retail systems, reproducible analytics and historical prediction projects.",
     type: "website",
+    siteName: "Sachintha Wijekoon",
   },
   twitter: { card: "summary_large_image" },
 };
@@ -38,11 +61,13 @@ const themeBootstrap = `(() => {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${instrumentSerif.variable} ${manrope.variable} ${ibmPlexMono.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>
       <body>{children}</body>

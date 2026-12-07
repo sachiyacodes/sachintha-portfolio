@@ -124,7 +124,7 @@ export function PaletteLab() {
                 {selected === palette.id ? "Selected" : "Choose"}
               </button>
             </div>
-            <div className="palette-option__swatches" aria-label={`${palette.name} color swatches`}>
+            <div className="palette-option__swatches" role="img" aria-label={`${palette.name} color swatches`}>
               {palette.swatches.map((color) => <span key={color} title={color} style={{ backgroundColor: color }} />)}
             </div>
             <div className="palette-option__themes">

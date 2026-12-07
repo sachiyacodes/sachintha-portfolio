@@ -6,10 +6,10 @@ const test = require("node:test");
 const root = path.resolve(__dirname, "..");
 const source = fs.readFileSync(path.join(root, "src/data/projects.ts"), "utf8");
 const projects = source
-  .split(/\n  \{\n    slug:/)
+  .split(/\n {2}\{\n {4}slug:/)
   .slice(1)
   .map((block) => {
-    const section = block.split(/\n  \},/)[0];
+    const section = block.split(/\n {2}\},/)[0];
     const field = (name) => section.match(new RegExp(`\\b${name}:\\s*"([^"]*)"`))?.[1];
     return {
       slug: section.match(/^\s*"([^"]+)"/)?.[1],

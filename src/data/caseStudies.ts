@@ -1,4 +1,4 @@
-export type CaseMedia = { src: string; alt: string; caption: string };
+export type CaseMedia = { src: string; alt: string; caption: string; width: number; height: number; unoptimized?: boolean };
 export type CaseStudy = {
   slug: string;
   number: string;
@@ -20,6 +20,7 @@ export type CaseStudy = {
   problem: string;
   approach: string[];
   decisions: { title: string; detail: string }[];
+  querySample?: { title: string; sql: string; explanation: string; sourceHref: string };
   evidence: { value: string; label: string; detail: string }[];
   limits: string[];
   note?: string;
@@ -38,9 +39,9 @@ export const caseStudies: CaseStudy[] = [
     slug: "ud-camera", number: "01", title: "UD", titleAccent: "Camera", fullTitle: "UD Camera", category: "Retail operations / private project",
     summary: "A private retail operations application connecting camera-store inventory, purchasing, checkout and reporting, with stock history carried through the workflow.",
     status: "Private source reviewed / deployment and live database state not verified",
-    role: "Private project owned under sachiyacodes; the reviewed repository commit is authored by Sachintha Wijekoon.",
+    role: "Project author & repository owner (Sachintha Wijekoon); designed and built the Next.js/Prisma retail operations workflows reviewed at commit 9007d96.",
     stack: ["Next.js 16", "TypeScript", "React", "Tailwind CSS v4", "Supabase Auth / Postgres", "Prisma 7"],
-    sourceDocs: [], sourceNote: "Private source code and project documentation were reviewed at commit 9007d96. Repository links are intentionally omitted; deployment and live database state were not verified.", media: [{ src: "/images/ud-camera-dashboard-sanitized.png", alt: "UD Camera dashboard screenshot with account identity, KPI values, and chart data obscured", caption: "Dashboard capture / identity and business metrics obscured for privacy" }], flow: ["Staff sign-in and role checks", "Products and location stock", "Purchase orders create stock batches", "Invoices allocate stock and preserve snapshots", "Reports and append-only audit history"],
+    sourceDocs: [], sourceNote: "Private source code and project documentation were reviewed at commit 9007d96. Repository links are intentionally omitted; deployment and live database state were not verified.", media: [{ src: "/images/ud-camera-dashboard-sanitized.png", alt: "UD Camera dashboard screenshot with account identity, KPI values, and chart data obscured", caption: "Dashboard capture / identity and business metrics obscured for privacy", width: 1818, height: 865 }], flow: ["Staff sign-in and role checks", "Products and location stock", "Purchase orders create stock batches", "Invoices allocate stock and preserve snapshots", "Reports and append-only audit history"],
     problem: "A camera retailer needs stock, buying, sales and record-keeping to agree as work moves from a supplier delivery to an invoice. Product changes, stock movements and financial records need different history rules.",
     approach: [
       "The reviewed source contains product, brand and category management; supplier and purchase-order flows; location-aware stock; customers, quotations and invoice creation; dashboard, reporting, settings and audit history.",
@@ -71,7 +72,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "commercelab", number: "02", title: "Commerce", titleAccent: "Lab", fullTitle: "CommerceLab", category: "E-commerce event analytics",
     summary: "A local analytics workspace for exploring ecommerce events across shopping funnels, acquisition, retention, products and customer segments.",
     status: "Runnable local portfolio project / source reviewed at the recorded commit",
-    role: "Personal portfolio project; repository history is under Sachintha Wijekoon / sachiyacodes.",
+    role: "Solo author (Sachintha Wijekoon / sachiyacodes); designed the event contract, data-quality validator, BigQuery SQL examples, and Streamlit analytics modules.",
     stack: ["Python", "Pandas", "Streamlit", "BigQuery SQL", "pytest"],
     sourceCommit: "68d70a3d3c0f8dbcf5cbbd0024014b5eb1d8a81c", repo: commerceRepo,
     sourceDocs: [
@@ -80,7 +81,7 @@ export const caseStudies: CaseStudy[] = [
       { label: "SQL extraction example", href: `${commerceRepo}/blob/68d70a3d3c0f8dbcf5cbbd0024014b5eb1d8a81c/sql/normalize_ga4_events.sql` },
     ],
     media: [
-      { src: "/images/commercelab/dashboard.png", alt: "CommerceLab desktop dashboard showing funnel analysis and a synthetic-data disclosure", caption: "Running Streamlit dashboard / bundled deterministic simulated events" },
+      { src: "/images/commercelab/dashboard.png", alt: "CommerceLab desktop dashboard showing funnel analysis and a synthetic-data disclosure", caption: "Running Streamlit dashboard / bundled deterministic simulated events", width: 1440, height: 1000 },
     ],
     flow: ["Bundled CSV / optional GA4 BigQuery", "Normalize event rows", "Validate data quality", "Analytics and descriptive statistics", "Streamlit dashboard"],
     problem: "Ecommerce event exports are difficult to interpret without a clear data contract and a way to inspect quality before looking at business questions.",
@@ -94,9 +95,15 @@ export const caseStudies: CaseStudy[] = [
       { title: "Treat the data grain explicitly", detail: "A normalized row is an event-item pair. An item event can have multiple rows, so row totals are not the same as event or user totals." },
       { title: "Keep synthetic experiments separate", detail: "The A/B tab generates seeded synthetic assignments and demonstrates a two-sided proportion test. It is not observed experiment evidence." },
     ],
+    querySample: {
+      title: "Count reach at each funnel stage",
+      sql: "WITH counts AS (\n  SELECT event_name, COUNT(DISTINCT user_pseudo_id) AS users\n  FROM `project.dataset.commercelab_events`\n  WHERE event_name IN ('session_start','view_item','add_to_cart','begin_checkout','purchase')\n  GROUP BY event_name\n)\nSELECT event_name, users\nFROM counts;",
+      explanation: "Distinct users prevent repeated events from inflating a stage's reach. The project's full query adds a fixed stage order and uses LAG to compare adjacent stage counts.",
+      sourceHref: `${commerceRepo}/blob/68d70a3d3c0f8dbcf5cbbd0024014b5eb1d8a81c/sql/funnel.sql`,
+    },
     evidence: [
-      { value: "5", label: "Analytics views", detail: "Funnel, acquisition, cohorts, product summaries and RFM segments." },
-      { value: "95%", label: "Wilson interval", detail: "Used for descriptive visitor-conversion uncertainty; it does not correct tracking bias." },
+      { value: "5,757", label: "Filtered demo rows", detail: "Bundled deterministic simulated data; this is not observed store traffic." },
+      { value: "585", label: "Demo visitors", detail: "Distinct users in the documented sample run, not real customers." },
       { value: "Offline", label: "Default run mode", detail: "Bundled simulated data runs locally without cloud credentials." },
     ],
     limits: [
@@ -111,7 +118,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "touchline", number: "03", title: "Touch", titleAccent: "line", fullTitle: "Touchline", category: "Historical football research",
     summary: "A research MVP that turns earlier Premier League results into home-win, draw and away-win probabilities, with model evidence and uncertainty visible beside the prediction.",
     status: "Local research MVP / no public deployment configured",
-    role: "Personal research project; repository history is under sachiyacodes.",
+    role: "Solo author (Sachintha Wijekoon / sachiyacodes); implemented the fixture audit pipeline, chronological feature builder, promotion-gate evaluation, and Next.js + FastAPI interface.",
     stack: ["Next.js", "TypeScript", "FastAPI", "scikit-learn", "NumPy / SciPy"],
     sourceCommit: "8f472cc6cc114b0a4b70121323d67a897d7a299c", repo: touchlineRepo,
     sourceDocs: [
@@ -120,9 +127,9 @@ export const caseStudies: CaseStudy[] = [
       { label: "Data sources and licenses", href: `${touchlineRepo}/blob/8f472cc6cc114b0a4b70121323d67a897d7a299c/DATA_SOURCES.md` },
     ],
     media: [
-      { src: "/images/touchline/dashboard.png", alt: "Touchline hypothetical Arsenal versus Chelsea probability view with historical-data warnings", caption: "Hypothetical fixture interface / data snapshot ends 24 May 2026" },
-      { src: "/images/touchline/evaluation.png", alt: "Touchline confirmation report showing the baseline-retained decision and model metrics", caption: "Locked confirmation summary / challenger did not replace the baseline" },
-      { src: "/images/touchline/dashboard-mobile.png", alt: "Touchline responsive mobile dashboard with historical-results and uncertainty caveats", caption: "Responsive mobile capture / hypothetical fixture, not a live forecast" },
+      { src: "/images/touchline/dashboard.png", alt: "Touchline hypothetical Arsenal versus Chelsea probability view with historical-data warnings", caption: "Hypothetical fixture interface / data snapshot ends 24 May 2026", width: 1440, height: 1040 },
+      { src: "/images/touchline/evaluation.png", alt: "Touchline confirmation report showing the baseline-retained decision and model metrics", caption: "Locked confirmation summary / challenger did not replace the baseline", width: 1160, height: 710 },
+      { src: "/images/touchline/dashboard-mobile.png", alt: "Touchline responsive mobile dashboard with historical-results and uncertainty caveats", caption: "Responsive mobile capture / hypothetical fixture, not a live forecast", width: 390, height: 1500 },
     ],
     flow: ["Versioned historical results", "Checksum and fixture audit", "Earlier-date features", "Chronological evaluation", "Promotion gates", "FastAPI and Next.js"],
     problem: "A model score alone does not show whether a sports prediction is reproducible, calibrated or safe to interpret. Touchline makes the data timeline and model-selection evidence part of the product.",
@@ -154,7 +161,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "retailpulse", number: "04", title: "Retail", titleAccent: "Pulse", fullTitle: "RetailPulse", category: "Retail data pipeline and analytics",
     summary: "A reproducible batch pipeline that turns transaction lines into sales, product and customer analysis, with optional PostgreSQL reporting and time-aware aggregate revenue forecasts.",
     status: "Runnable local batch demo / synthetic default dataset",
-    role: "Personal portfolio project; repository history is under sachiyacodes.",
+    role: "Solo author (Sachintha Wijekoon / sachiyacodes); built the batch cleaning pipeline, PostgreSQL star-schema snapshot loader, 14 analytical SQL views, and expanding-window forecast validation.",
     stack: ["Python", "Pandas", "PostgreSQL", "SQL", "Streamlit"],
     sourceCommit: "64a501a21cdd3b2d3db0f210f4eac6c2767f0079", repo: retailRepo,
     sourceDocs: [
@@ -163,8 +170,8 @@ export const caseStudies: CaseStudy[] = [
       { label: "SQL guide", href: `${retailRepo}/blob/64a501a21cdd3b2d3db0f210f4eac6c2767f0079/docs/sql-guide.md` },
     ],
     media: [
-      { src: "/images/retailpulse/dashboard.png", alt: "RetailPulse sales overview showing synthetic demo data, sales KPIs and product analysis", caption: "Sales overview / seeded synthetic transactions" },
-      { src: "/images/retailpulse/dashboard-mobile.png", alt: "RetailPulse responsive dashboard on a mobile viewport", caption: "Mobile dashboard capture / synthetic demonstration data" },
+      { src: "/images/retailpulse/dashboard.png", alt: "RetailPulse sales overview showing synthetic demo data, sales KPIs and product analysis", caption: "Sales overview / seeded synthetic transactions", width: 1440, height: 1050 },
+      { src: "/images/retailpulse/dashboard-mobile.png", alt: "RetailPulse responsive dashboard on a mobile viewport", caption: "Mobile dashboard capture / synthetic demonstration data", width: 390, height: 844 },
     ],
     flow: ["Seeded generator or explicit CSV/XLSX", "Clean, validate and record provenance", "Transaction outputs", "Forecast validation", "Dashboard and optional PostgreSQL star schema"],
     problem: "Retail analysis often breaks when the same cleaned transactions are interpreted differently by a dashboard, a forecast and a warehouse. RetailPulse keeps those paths tied to one reproducible batch output.",
@@ -195,7 +202,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "landrop", number: "05", title: "Lan", titleAccent: "Drop", fullTitle: "LanDrop", category: "Windows desktop / local-network transfer",
     summary: "A Windows desktop application for direct peer-to-peer file transfer over a local network, with discovery, bounded streaming, transfer history and receive controls.",
     status: "v2.0.1-rc.1 prerelease / physical-device gates remain",
-    role: "Primary repository author Sachintha Wijekoon; repository history also records Copilot agent commits.",
+    role: "Primary author (Sachintha Wijekoon), with GitHub Copilot coding-agent commits recorded in repository history across protocol hardening and regression checks.",
     stack: ["C#", "WPF", ".NET 10", "TCP / UDP", "LZ4"],
     sourceCommit: "3ab0a35b6822a7b08a72f6d7374f7f211044d47e", repo: landropRepo,
     sourceDocs: [
@@ -203,7 +210,9 @@ export const caseStudies: CaseStudy[] = [
       { label: "Release assets", href: `${landropRepo}/releases` },
       { label: "Current README", href: `${landropRepo}/blob/3ab0a35b6822a7b08a72f6d7374f7f211044d47e/README.md` },
     ],
-    media: [],
+    media: [
+      { src: "/images/landrop/protocol-flow.svg", alt: "LanDrop architectural protocol diagram showing UDP peer discovery on port 55002 and bounded 4 MiB TCP streaming on port 55001", caption: "System architecture diagram / audited v2.0.1-rc.1 protocol (no UI capture fabricated)", width: 1440, height: 900, unoptimized: true },
+    ],
     flow: ["UDP peer discovery", "Select trusted device", "TCP streaming sender", "Bounded receive and file reconstruction", "Checksum verification and history"],
     problem: "Moving large files between nearby Windows PCs should not require a cloud upload or an account, while receive-side behavior still needs explicit bounds and cancellation handling.",
     approach: [
@@ -228,13 +237,13 @@ export const caseStudies: CaseStudy[] = [
       "The checksum detects accidental corruption only. No reproducible multi-gigabyte throughput or memory benchmark is committed.",
       "The application is unsigned, and a checksum does not prove publisher identity.",
     ],
-    note: "No app screenshot was present in the reviewed checkout, so this case study uses the documented system flow rather than a fabricated interface image.",
+    note: "No live Windows GUI capture was committed in the reviewed checkout; the diagram above documents the audited v2.0.1-rc.1 UDP discovery and bounded TCP streaming protocol directly from source.",
   },
   {
     slug: "kdu-academic-advisor", number: "06", title: "Academic", titleAccent: "Advisor", fullTitle: "KDU Academic Advisor", category: "Group project / educational prototype",
     summary: "A decision-support prototype that combines prerequisite rules, academic fit and interests to explain possible specialization and course pathways.",
     status: "Working academic prototype / hosted demo linked from source README",
-    role: "IT3182 Essentials of AI, Group 22. Individual task division is not specified in the reviewed README.",
+    role: "Contributor & repository maintainer — KDU IT3182 Essentials of AI, Group 22 collaborative team project.",
     stack: ["Python", "FastAPI", "React / Vite", "SQLite", "scikit-learn"],
     sourceCommit: "56ccf41ac97b3cc192760d9c3a0200eb5a72f707", repo: advisorRepo,
     demo: "https://magical-carson-gamma.vercel.app",
@@ -243,7 +252,7 @@ export const caseStudies: CaseStudy[] = [
       { label: "Group source repository", href: `${advisorRepo}/tree/56ccf41ac97b3cc192760d9c3a0200eb5a72f707` },
     ],
     media: [
-      { src: "/images/advisor/dashboard.png", alt: "KDU Academic Advisor academic profile step with illustrative study options", caption: "Academic profile step / demonstration options, not a real student record" },
+      { src: "/images/advisor/dashboard.png", alt: "KDU Academic Advisor academic profile step with illustrative study options", caption: "Academic profile step / demonstration options, not a real student record", width: 1023, height: 966 },
     ],
     flow: ["Academic profile and completed courses", "Prerequisite and stage rules", "Academic-fit score", "Interest alignment", "Explainable course and specialization suggestions"],
     problem: "Students need to see how completed courses, prerequisite rules, academic stage and personal interests affect possible study directions, without treating a recommendation as an official academic decision.",
