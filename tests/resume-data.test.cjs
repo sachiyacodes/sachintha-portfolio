@@ -47,6 +47,9 @@ test("resumeData enforces privacy boundaries, excludes music/grade filler, and l
   }
 
   assert.equal(resumeData.education[0].period, "2025 – Present");
+  assert.ok(resumeData.experience.length >= 1, "resumeData must highlight 94X founder experience");
+  assert.match(resumeData.experience[0].organization, /94X/);
+  assert.equal(resumeData.experience[0].caseStudyHref, "/work/94x");
   assert.ok(resumeData.projects.length >= 4);
 
   for (const proj of resumeData.projects) {

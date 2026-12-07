@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import type { ProjectBadge } from "@/data/projects";
 
-/* ---------- Badge ---------- */
+/* ---------- Badge (Crisp Single-Line Architectural Tag — No Clip-Path Border Slicing!) ---------- */
 export function Badge({
   tone = "neutral",
   children,
@@ -10,26 +10,20 @@ export function Badge({
   tone?: ProjectBadge["tone"];
   children: ReactNode;
 }) {
-  const styles =
+  const diamond =
     tone === "success"
-      ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-300"
+      ? "bg-emerald-600 [.u-theme-dark_&]:bg-emerald-400"
       : tone === "warn"
-        ? "border-amber-400/25 bg-amber-400/10 text-amber-300"
-        : "border-white/12 bg-white/[0.04] text-zinc-300";
-
-  const dot =
-    tone === "success"
-      ? "bg-emerald-400"
-      : tone === "warn"
-        ? "bg-amber-400"
-        : "bg-zinc-400";
+        ? "bg-[#EA580C] [.u-theme-dark_&]:bg-[#FB923C]"
+        : "bg-[#6B6260] [.u-theme-dark_&]:bg-zinc-400";
 
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-sm leading-5 font-medium ${styles}`}
-    >
-      <span className={`h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden="true" />
-      {children}
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-black/12 bg-[#FAF8F7] px-2 py-0.5 font-mono text-[10.5px] leading-4 font-medium tracking-[0.08em] whitespace-nowrap text-[#272220] uppercase [.u-theme-dark_&]:border-white/15 [.u-theme-dark_&]:bg-white/[0.06] [.u-theme-dark_&]:text-zinc-200">
+      <span
+        className={`inline-block h-1.5 w-1.5 shrink-0 rotate-45 ${diamond}`}
+        aria-hidden="true"
+      />
+      <span className="inline-flex items-center gap-1">{children}</span>
     </span>
   );
 }
@@ -44,10 +38,10 @@ export function Chip({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-sm leading-none transition-colors ${
+      className={`inline-flex items-center rounded-lg border px-2.5 py-1 font-mono text-xs leading-none font-medium transition-colors ${
         active
-          ? "border-emerald-400/50 bg-emerald-400/12 text-emerald-200"
-          : "border-white/10 bg-surface-2/80 text-text-muted"
+          ? "border-[#EA580C]/55 bg-[#EA580C]/12 text-[#9A3412] [.u-theme-dark_&]:text-amber-200"
+          : "border-black/10 bg-[#F5F3F2] text-[#453F3D] [.u-theme-dark_&]:border-white/12 [.u-theme-dark_&]:bg-white/[0.06] [.u-theme-dark_&]:text-zinc-300"
       }`}
     >
       {children}
@@ -74,7 +68,7 @@ export function Card({
   );
 }
 
-/* ---------- Button / Action Link ---------- */
+/* ---------- Unified Editorial Button / Action Link ---------- */
 export function ButtonLink({
   href,
   variant = "primary",
@@ -89,22 +83,18 @@ export function ButtonLink({
   className?: string;
   children: ReactNode;
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
-  const base =
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors";
-  const variants = {
-    primary:
-      "bg-text text-bg hover:bg-zinc-200",
-    secondary:
-      "border border-white/14 bg-surface-2/90 text-text hover:border-white/28 hover:bg-zinc-800/90",
-    ghost:
-      "text-text-muted hover:bg-white/[0.05] hover:text-text",
-  };
+  const variantClass =
+    variant === "primary"
+      ? "ed-btn-primary"
+      : variant === "secondary"
+        ? "ed-btn-secondary"
+        : "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors hover:bg-black/[0.06] [.u-theme-dark_&]:hover:bg-white/[0.08]";
 
   if (external || href.startsWith("http") || href.startsWith("mailto:")) {
     return (
       <a
         href={href}
-        className={`${base} ${variants[variant]} ${className}`}
+        className={`${variantClass} ${className}`}
         {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
         {...rest}
       >
@@ -114,7 +104,7 @@ export function ButtonLink({
   }
 
   return (
-    <Link href={href} className={`${base} ${variants[variant]} ${className}`} {...rest}>
+    <Link href={href} className={`${variantClass} ${className}`} {...rest}>
       {children}
     </Link>
   );
@@ -141,25 +131,27 @@ export function Section({
     <section
       id={id}
       aria-labelledby={title && headingId ? headingId : undefined}
-      className={`mx-auto w-full max-w-[1200px] px-4 py-14 sm:px-6 md:py-20 ${className}`}
+      className={`mx-auto w-full max-w-[1240px] px-4 py-14 sm:px-6 md:py-20 ${className}`}
     >
       {(eyebrow || title || description) && (
         <div className="mb-8 max-w-2xl md:mb-10">
           {eyebrow && (
-            <p className="mb-2 font-mono text-sm tracking-wider text-emerald-400 uppercase">
-              {eyebrow}
+            <p className="mb-2.5 inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.14em] text-[#C2410C] uppercase">
+              <span className="inline-block h-1.5 w-1.5 rotate-45 bg-[#EA580C]" aria-hidden="true" />
+              <span>{eyebrow}</span>
             </p>
           )}
           {title && (
             <h2
               id={headingId}
-              className="text-2xl font-bold tracking-tight text-text sm:text-3xl"
+              className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl"
+              style={{ color: "var(--theme-text)" }}
             >
               {title}
             </h2>
           )}
           {description && (
-            <p className="mt-2.5 text-base text-text-muted">
+            <p className="mt-2.5 text-base" style={{ color: "var(--theme-muted)" }}>
               {description}
             </p>
           )}

@@ -72,8 +72,145 @@ const advisorRepo = "https://github.com/sachiyacodes/kdu-academic-advisor";
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "touchline",
+    slug: "94x",
     number: "01",
+    title: "94",
+    titleAccent: "X",
+    fullTitle: "94X",
+    category: "Founder · Independent Multi-Division Agency",
+    templateTier: "software-flagship",
+    accentHex: "#EA580C",
+    badges: [
+      { label: "Founder", tone: "success" },
+      { label: "Private", tone: "warn" },
+    ],
+    summary:
+      "Founded 94X — an independent Sri Lankan agency uniting software builds (94X Tech), live events (94X Live), and digital media (94X Social) — and built its full-stack agency website, client enquiry CRM, and PostgreSQL content system using AI-assisted development workflows.",
+    status: "Private source reviewed at commit 43cf22a · deployed on Cloudflare Workers",
+    role: "Founder of 94X; built and verified using AI-assisted coding workflows under sachiyacodes.",
+    stack: [
+      "Next.js 16",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Drizzle ORM",
+      "PostgreSQL 16 / PGlite",
+      "Auth.js",
+      "Cloudflare Workers + Hyperdrive",
+    ],
+    demo: "https://94x-site.94xglobal.workers.dev",
+    sourceDocs: [],
+    sourceNote:
+      "Private production codebase (sachiyacodes/94x-agency) reviewed at commit 43cf22a. Client records, environment secrets, and internal staff routes remain private.",
+    media: [
+      {
+        src: "/images/94x/homepage-hero-light.webp",
+        alt: "94X independent Sri Lankan agency homepage featuring Good things multiply headline and 94X Tech, 94X Live, and 94X Social division plates",
+        caption: "94X public agency site · 94X Tech, 94X Live & 94X Social under one brand",
+        width: 1012,
+        height: 640,
+      },
+      {
+        src: "/images/94x/technology-workflow-demo.webp",
+        alt: "94X interactive enquiry-to-organised-lead workflow demonstration component",
+        caption: "Interactive client enquiry → organised lead → next action workflow preview",
+        width: 1012,
+        height: 640,
+      },
+    ],
+    flow: [
+      "Multi-division public site (94X Tech · Live · Social)",
+      "Zod-validated idempotent lead capture & DB rate limit",
+      "Role-gated staff CRM, status state machine & CSV export",
+      "Draft / publish PostgreSQL CMS with slug-redirect preservation",
+      "Cloudflare Workers + Hyperdrive edge deployment & 454+ CI checks",
+    ],
+    flowNodes: [
+      {
+        step: "Multi-division public site (94X Tech · Live · Social)",
+        detail:
+          "Unites software engineering, live event production, and digital campaigns under a centralized TypeScript brand configuration with strict pre-launch placeholder gates.",
+      },
+      {
+        step: "Zod-validated idempotent lead capture & DB rate limit",
+        detail:
+          "Normalizes enquiries server-side, enforces atomic database rate limiting and unique lead_idempotency keys under concurrent bursts, and decouples lead persistence from email notification retries.",
+      },
+      {
+        step: "Role-gated staff CRM, status state machine & CSV export",
+        detail:
+          "Enforces Auth.js Google allow-list roles (owner/admin/editor), validates all 49 lead status transitions server-side, logs sanitized audit trails, and mitigates spreadsheet formula injection on CSV exports.",
+      },
+      {
+        step: "Draft / publish PostgreSQL CMS with slug-redirect preservation",
+        detail:
+          "Supports local embedded PGlite offline and PostgreSQL 16 in production via Drizzle ORM; editors save private drafts while owners publish atomic revisions and automatic HTTP 308 slug redirects.",
+      },
+      {
+        step: "Cloudflare Workers + Hyperdrive edge deployment & 454+ CI checks",
+        detail:
+          "Compiled via OpenNext for Cloudflare Workers with Hyperdrive connection pooling, backed by 454 Vitest tests, 83 PostgreSQL integration tests, and 48 Playwright + axe WCAG 2.2 AA checks.",
+      },
+    ],
+    problem:
+      "Running a multi-disciplinary creative and technology agency across software builds, live events, and social campaigns requires more than a static brochure: client enquiries must never be lost or duplicated under load, content updates need safe draft/publish workflows, and client portals require strict session isolation.",
+    approach: [
+      "Founded 94X (+94 Sri Lanka × collaboration) across three divisions — 94X Tech, 94X Live, and 94X Social — and engineered the entire web platform in Next.js 16, TypeScript, Drizzle ORM, and PostgreSQL (with zero-setup local PGlite parity).",
+      "Built an idempotent lead-capture and staff CRM pipeline featuring atomic DB rate limiting, sanitized audit logging (zero PII in audit metadata), formula-safe CSV exports verified against headless LibreOffice, and feature-flagged booking, waitlist, customer portal (24h single-use codes), and test billing modules.",
+      "Deployed to the Cloudflare Workers edge runtime using OpenNext and Hyperdrive PostgreSQL pooling, enforcing CSP nonces, HSTS, and automated WCAG 2.2 AA contrast and accessibility gates across 26 routes.",
+    ],
+    decisions: [
+      {
+        title: "Database-enforced lead idempotency & notification decoupling",
+        detail:
+          "Unique lead_idempotency constraints guarantee concurrent identical submissions persist exactly one lead, while email delivery failures are recorded separately for authorized staff retry without losing enquiries.",
+      },
+      {
+        title: "Dual PGlite + PostgreSQL 16 Drizzle architecture",
+        detail:
+          "Running identical Drizzle migrations against embedded PGlite locally and PostgreSQL 16 in CI/Hyperdrive lets 454 unit/integration tests run offline in seconds while proving real parallel transaction safety on Postgres.",
+      },
+      {
+        title: "Strict feature flags & pre-launch verification script",
+        detail:
+          "Optional modules (booking, first-party analytics, product waitlist, customer portal, billing) default to off and return clean 404s until explicitly enabled and cleared by npm run prelaunch.",
+      },
+    ],
+    evidence: [
+      {
+        value: "454",
+        label: "Vitest unit & PGlite tests",
+        detail: "Covers config, contrast tokens, crypto tokens, lead idempotency, and CMS migrations.",
+        sourceRef: "docs/94X_REBRAND.md:40",
+      },
+      {
+        value: "83",
+        label: "PostgreSQL 16 integration tests",
+        detail: "Authoritative concurrent transaction, portal isolation, and CSV safety checks.",
+        sourceRef: "docs/94X_REBRAND.md:41",
+      },
+      {
+        value: "48",
+        label: "Playwright + axe E2E suites",
+        detail: "0 WCAG 2.2 AA violations across 26 routes × light/dark × 6 viewports.",
+        sourceRef: "docs/94X_REBRAND.md:43-44",
+      },
+      {
+        value: "Edge",
+        label: "Cloudflare Workers + Hyperdrive",
+        detail: "Live OpenNext Worker deployment with CSP nonces and first-party observability.",
+        sourceRef: "wrangler.jsonc:4-35",
+      },
+    ],
+    limits: [
+      "94X is an independent working brand; formal company/trademark registration and custom .lk/.com domain cutover remain in progress.",
+      "Feature-flagged modules (booking, customer portal, product waitlist, and billing) default to off on the public Worker until production transactional email and legal notices are finalized.",
+      "The sachiyacodes/94x-agency source repository is private to protect client work and internal agency operations.",
+    ],
+    note: "Live agency platform preview is deployed on Cloudflare Workers at 94x-site.94xglobal.workers.dev.",
+  },
+  {
+    slug: "touchline",
+    number: "02",
     title: "Touch",
     titleAccent: "line",
     fullTitle: "Touchline",
@@ -221,7 +358,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "retailpulse",
-    number: "02",
+    number: "03",
     title: "Retail",
     titleAccent: "Pulse",
     fullTitle: "RetailPulse",
@@ -357,7 +494,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ud-camera",
-    number: "03",
+    number: "04",
     title: "UD",
     titleAccent: "Camera",
     fullTitle: "UD Camera",
@@ -455,7 +592,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "commercelab",
-    number: "04",
+    number: "05",
     title: "Commerce",
     titleAccent: "Lab",
     fullTitle: "CommerceLab",
@@ -566,7 +703,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "landrop",
-    number: "05",
+    number: "06",
     title: "Lan",
     titleAccent: "Drop",
     fullTitle: "LanDrop",
@@ -655,7 +792,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "kdu-academic-advisor",
-    number: "06",
+    number: "07",
     title: "Academic",
     titleAccent: "Advisor",
     fullTitle: "KDU Academic Advisor",

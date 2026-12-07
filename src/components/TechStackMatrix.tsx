@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Card } from "@/components/ui/primitives";
+import { SpotlightCard } from "@/components/Reveal";
 import type { PortfolioProject } from "@/data/projects";
 
 type SkillGroup = {
@@ -62,7 +62,7 @@ export function TechStackMatrix({ projects }: { projects: PortfolioProject[] }) 
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       <div className="grid grid-cols-1 gap-4 lg:col-span-8">
         {skillGroups.map((group) => (
-          <Card key={group.title} className="p-5 sm:p-6">
+          <SpotlightCard interactive={false} key={group.title} className="p-5 sm:p-6">
             <h3 className="text-lg font-semibold text-text">{group.title}</h3>
             <p className="mt-1 text-sm text-text-muted">{group.subtitle}</p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -78,7 +78,7 @@ export function TechStackMatrix({ projects }: { projects: PortfolioProject[] }) 
                     onMouseEnter={() => setSelectedSkill(skill)}
                     className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-sm transition-colors ${
                       isSelected
-                        ? "border-emerald-400/60 bg-emerald-400/14 text-emerald-200"
+                        ? "border-amber-400/60 bg-amber-400/14 text-amber-200"
                         : "border-white/10 bg-surface-2 text-zinc-200 hover:border-white/25"
                     }`}
                   >
@@ -90,15 +90,15 @@ export function TechStackMatrix({ projects }: { projects: PortfolioProject[] }) 
                 );
               })}
             </div>
-          </Card>
+          </SpotlightCard>
         ))}
       </div>
 
       {/* Linked project evidence rail */}
-      <Card className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-4">
+      <SpotlightCard interactive={false} className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-4">
         <div>
           <div className="flex items-center justify-between gap-2">
-            <p className="font-mono text-sm text-emerald-400 uppercase">
+            <p className="font-mono text-sm text-amber-300 uppercase">
               {selectedSkill ? `Evidence: ${selectedSkill}` : "Verified in projects"}
             </p>
             {selectedSkill && (
@@ -140,7 +140,7 @@ export function TechStackMatrix({ projects }: { projects: PortfolioProject[] }) 
             })}
           </ul>
         </div>
-      </Card>
+      </SpotlightCard>
     </div>
   );
 }

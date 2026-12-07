@@ -11,7 +11,15 @@ test("every project slug has a matching case study in the approved hierarchy ord
 
   assert.deepEqual(
     projects.map((p) => p.slug),
-    ["touchline", "retailpulse", "ud-camera", "commercelab", "landrop", "kdu-academic-advisor"],
+    [
+      "94x",
+      "touchline",
+      "retailpulse",
+      "ud-camera",
+      "commercelab",
+      "landrop",
+      "kdu-academic-advisor",
+    ],
   );
   assert.equal(caseStudies.length, projects.length);
   for (let i = 0; i < projects.length; i++) {
@@ -62,8 +70,8 @@ test("external repository, commit snapshot, and documentation URLs use HTTPS and
   const { caseStudies, sourceCommitUrl } = await import("../src/data/caseStudies.ts");
 
   for (const study of caseStudies) {
-    if (study.slug === "ud-camera") {
-      assert.equal(study.repo, undefined, "UD Camera private repository must remain unlinked");
+    if (study.slug === "ud-camera" || study.slug === "94x") {
+      assert.equal(study.repo, undefined, `${study.slug} private repository must remain unlinked`);
       continue;
     }
     assert.match(study.repo, /^https:\/\/github\.com\/sachiyacodes\//);
