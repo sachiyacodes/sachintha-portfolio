@@ -3,6 +3,7 @@
 import { ArrowUpRight, Download } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { BrandSignature } from "@/components/BrandSignature";
 import { RESUME_PDF_PATH } from "@/data/resume";
 
 /*
@@ -92,9 +93,8 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
 
             <div className="lg:pl-8">
               <p className="max-w-md text-base leading-relaxed text-[#1E1917]">
-                Looking for an intern or junior engineer across Data Science,
-                Analytics Engineering, or Full-Stack Software? Send a note or grab
-                the 1-page ATS résumé.
+                Hiring across Data Science, Analytics, or Software Engineering?
+                Send a quick note or download the 1-page ATS résumé.
               </p>
 
               {/* Paired Slanted Merge Buttons */}
@@ -104,7 +104,7 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
                     href="/contact"
                     className="merge-btn-left group inline-flex min-h-11 items-center gap-2 bg-[#09090B] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#262626] active:scale-[0.985]"
                   >
-                    <span>Contact Us</span>
+                    <span>Contact Me</span>
                     <span
                       aria-hidden="true"
                       className="transition-transform duration-200 group-hover:translate-x-0.5"
@@ -132,24 +132,14 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
               <div>
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-2.5 font-sans text-base font-semibold tracking-tight text-[#09090B]"
+                  className="inline-flex items-center text-[#09090B]"
                 >
-                  <svg aria-hidden="true" viewBox="0 0 36 28" className="h-5 w-auto">
-                    <path d="M3 3 H10 L8 9 H1 Z" fill="#EA580C" />
-                    <path d="M2 12 H9 L11 25 H4 Z" fill="#09090B" />
-                    <path
-                      d="M14 3 H23.5 C30 3 34 7.5 34 14 C34 20.5 30 25 23.5 25 H14 Z"
-                      fill="#09090B"
-                    />
-                  </svg>
-                  <span className="tracking-[-0.02em] uppercase">
-                    Sachintha Wijekoon
-                  </span>
+                  <BrandSignature />
                 </Link>
 
                 <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#524B4B]">
-                  BSc (Hons) Data Science &amp; Business Analytics undergraduate at
-                  General Sir John Kotelawala Defence University (KDU), Sri Lanka.
+                  Founder of 94X and BSc (Hons) Data Science &amp; Business Analytics
+                  undergraduate at KDU, Sri Lanka.
                 </p>
               </div>
 
@@ -177,6 +167,14 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
                     Case Studies
                   </p>
                   <ul className="mt-3 space-y-2 text-sm font-medium">
+                    <li>
+                      <Link
+                        href="/work/94x"
+                        className="transition-opacity duration-180 hover:opacity-65"
+                      >
+                        94X (Founder)
+                      </Link>
+                    </li>
                     <li>
                       <Link
                         href="/work/touchline"
@@ -215,14 +213,6 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
                         className="transition-opacity duration-180 hover:opacity-65"
                       >
                         LanDrop (C# LAN)
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href="/work/kdu-academic-advisor"
-                        className="transition-opacity duration-180 hover:opacity-65"
-                      >
-                        Academic Advisor
                       </Link>
                     </li>
                   </ul>

@@ -1,6 +1,7 @@
 /*
  * Résumé content — written in clear, interview-friendly language while every
  * fact and number traces to:
+ *   [94X] sachiyacodes/94x-agency (commit 43cf22a, docs/94X_REBRAND.md & docs/VERIFICATION.md)
  *   [CS]  src/data/caseStudies.ts (Phase 0 verified, commit-pinned repo evidence)
  *   [PDF] previous résumé (SachinthaWijekoonResume_(1).pdf)
  *   [LI]  linkedin.com/in/sachinthawijekoon (read 2026-12-07)
@@ -9,6 +10,19 @@
 export interface ResumeSkillGroup {
   category: string;
   items: string[];
+}
+
+export interface ResumeExperience {
+  organization: string;
+  role: string;
+  period: string;
+  location: string;
+  stack: string;
+  caseStudyHref: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  highlights: { value: string; label: string }[];
+  bullets: string[];
 }
 
 export interface ResumeProject {
@@ -47,7 +61,7 @@ export const RESUME_PDF_PATH = "/Sachintha-Wijekoon-Resume.pdf";
 
 export const resumeData = {
   name: "Sachintha Wijekoon",
-  headline: "Data Science, Analytics & Software Engineering",
+  headline: "Founder @ 94X · Data Science, Analytics & Software Engineering",
   location: "Kandy, Sri Lanka",
   email: "sachiyaonyt@gmail.com",
   portfolioUrl: "https://sachinthawijekoon.vercel.app",
@@ -57,40 +71,61 @@ export const resumeData = {
   linkedinUrl: "https://www.linkedin.com/in/sachinthawijekoon/",
   linkedinLabel: "linkedin.com/in/sachinthawijekoon",
   summary:
-    "BSc (Hons) Data Science & Business Analytics undergraduate at KDU building practical data analysis, machine learning, and software projects. Experienced cleaning real datasets, writing SQL queries, testing predictive models on unseen data, and building working web and desktop applications with Python, SQL, TypeScript/Next.js, and C#/.NET.",
+    "Founder of 94X and BSc (Hons) Data Science & Business Analytics undergraduate at KDU. Experienced building full-stack agency and retail software, cleaning large real-world datasets, writing PostgreSQL and BigQuery SQL pipelines, and evaluating predictive models out of time with Python, TypeScript/Next.js, Drizzle/Prisma, Cloudflare Workers, and C#/.NET.",
+  experience: [
+    {
+      organization: "94X (94X Global)",
+      role: "Founder & Lead Platform Engineer",
+      period: "2026 – Present",
+      location: "Sri Lanka",
+      stack: "Next.js 16, TypeScript, Drizzle ORM, PostgreSQL, Auth.js, Cloudflare Workers",
+      caseStudyHref: "/work/94x",
+      liveUrl: "https://94x-site.94xglobal.workers.dev",
+      liveLabel: "94x-site.94xglobal.workers.dev",
+      highlights: [
+        { value: "3 Divisions", label: "94X Tech · Live · Social" },
+        { value: "454 + 83", label: "Unit & Postgres 16 tests" },
+        { value: "48 E2E", label: "Playwright + WCAG 2.2 AA" },
+      ],
+      bullets: [
+        "Founded 94X uniting software delivery (94X Tech), live event production (94X Live), and digital campaigns (94X Social), and architected the agency's full-stack web platform deployed on Cloudflare Workers + Hyperdrive PostgreSQL.",
+        "Engineered idempotent client lead capture with atomic DB rate limiting, a role-gated staff CRM (49 validated status transitions & formula-safe CSV exports), a draft/publish PostgreSQL CMS, and single-use-code customer portal modules.",
+        "Verified platform reliability across 454 Vitest unit/PGlite tests, 83 PostgreSQL 16 integration tests, and 48 Playwright + axe WCAG 2.2 AA end-to-end checks.",
+      ],
+    },
+  ] satisfies ResumeExperience[],
   skillGroups: [
     {
       category: "Languages",
       items: ["Python", "SQL (PostgreSQL, BigQuery)", "TypeScript", "JavaScript", "C#", "HTML / CSS"],
     },
     {
-      category: "Data & Analytics",
+      category: "Data & ML",
       items: [
         "pandas",
         "NumPy",
         "scikit-learn",
-        "Data Cleaning & Validation",
-        "Sales Forecasting",
-        "Model Evaluation",
-        "SQL Reporting",
+        "Out-of-Time Validation",
+        "Time-Series Forecasting",
+        "SQL Warehousing",
         "Streamlit",
       ],
     },
     {
-      category: "Software Development",
+      category: "Software & Cloud",
       items: [
-        "Next.js",
-        "React",
+        "Next.js 16",
+        "React 19",
         "FastAPI",
-        "Prisma",
-        "Supabase / PostgreSQL",
+        "Drizzle ORM & Prisma",
+        "PostgreSQL / Supabase",
+        "Cloudflare Workers",
         ".NET / WPF",
-        "Local Network (TCP/UDP)",
       ],
     },
     {
-      category: "Tools & Workflow",
-      items: ["Git & GitHub", "GitHub Actions CI", "Automated Testing (pytest)", "IT Support & Networking"],
+      category: "Testing & Ops",
+      items: ["Vitest & Playwright", "pytest", "GitHub Actions CI", "Docker", "Git & GitHub"],
     },
   ] satisfies ResumeSkillGroup[],
   projects: [
@@ -102,8 +137,7 @@ export const resumeData = {
       repoUrl: "https://github.com/sachiyacodes/epl-match-outcome-predictor",
       repoLabel: "github.com/sachiyacodes/epl-match-outcome-predictor",
       bullets: [
-        "Cleaned and checked 6,080 Premier League match records (2010/11–2025/26) and trained match-outcome probability models using only past match history so future scores never leaked into training.",
-        "Compared 5 modeling approaches across 7 seasons (2,660 predictions), evaluated the final logistic regression model on 380 unseen 2025/26 matches (47.63% accuracy), and built a FastAPI + Next.js web interface.",
+        "Audited 6,080 Premier League fixtures (2010/11–2025/26), compared 5 model families across 2,660 walk-forward predictions without future score leakage, and evaluated on 380 unseen 2025/26 matches (47.63% accuracy, 0.0237 ECE).",
       ],
     },
     {
@@ -114,41 +148,28 @@ export const resumeData = {
       repoUrl: "https://github.com/sachiyacodes/retailpulse",
       repoLabel: "github.com/sachiyacodes/retailpulse",
       bullets: [
-        "Cleaned 541,909 raw UCI Online Retail transaction rows into 522,504 valid sales records (removing duplicates, cancellations, and invalid prices) and matched £10.25M in total sales between Python and PostgreSQL.",
-        "Wrote 14 PostgreSQL reporting views (customer retention, repeat buyers, top products, monthly growth) and built a 14-day daily sales forecast that improved on a 7-day baseline on held-out test data (32.07% vs 35.13% error).",
+        "Reconciled 522,504 cleaned UCI Online Retail rows (£10.25M exact Decimal match) across Python and 14 PostgreSQL star-schema views, beating a 7-day seasonal baseline on a 14-day untouched holdout (32.07% vs 35.13% WAPE).",
       ],
     },
     {
       name: "UD Camera",
-      subtitle: "Store Inventory & Point-of-Sale System",
+      subtitle: "Multi-Branch Store Inventory & POS System",
       stack: "Next.js, TypeScript, Prisma, PostgreSQL",
       caseStudyHref: "/work/ud-camera",
       repoLabel: "Private repository",
       bullets: [
-        "Built a full-stack web application for a multi-branch camera store covering product stock, supplier purchase orders, stock-batch cost tracking, point-of-sale billing, and role-based staff permissions.",
-        "Used database transactions and row locking so simultaneous checkouts cannot oversell stock, and added database rules that prevent saved invoices and activity logs from being edited or deleted.",
+        "Built a retail operations system handling multi-branch stock, FIFO cost-batch tracking, deadlock-safe FOR UPDATE checkout locking, and PL/pgSQL triggers enforcing immutable invoices and append-only audit logs.",
       ],
     },
     {
-      name: "CommerceLab",
-      subtitle: "E-Commerce Funnel & Customer Analytics",
-      stack: "Python, BigQuery SQL, Streamlit",
+      name: "CommerceLab & LanDrop",
+      subtitle: "GA4 Funnel Analytics (BigQuery) & Windows LAN Streamer (C#/.NET)",
+      stack: "Python, BigQuery SQL, C#, WPF, TCP/UDP",
       caseStudyHref: "/work/commercelab",
       repoUrl: "https://github.com/sachiyacodes/CommerceLab",
       repoLabel: "github.com/sachiyacodes/CommerceLab",
       bullets: [
-        "Built BigQuery SQL queries and a 7-tab Streamlit dashboard analyzing customer shopping funnels, acquisition channels, retention, and spending patterns, backed by input validation checks and 9 pytest tests.",
-      ],
-    },
-    {
-      name: "LanDrop",
-      subtitle: "Windows Local-Network File Sharing App",
-      stack: "C#, WPF, .NET 10, TCP/UDP",
-      caseStudyHref: "/work/landrop",
-      repoUrl: "https://github.com/sachiyacodes/LanDrop",
-      repoLabel: "github.com/sachiyacodes/LanDrop",
-      bullets: [
-        "Built a Windows desktop app that automatically discovers nearby PCs on the same Wi-Fi/LAN and transfers large files directly without cloud uploads, including pause/resume controls, file compression, and automated tests.",
+        "Built CommerceLab (BigQuery SQL + 7-tab Streamlit ecommerce funnel/RFM workspace) and LanDrop (C#/.NET 10 peer-to-peer LAN file transfer with UDP discovery, 4 MiB pooled chunks, and LZ4 compression).",
       ],
     },
   ] satisfies ResumeProject[],
@@ -172,7 +193,7 @@ export const resumeData = {
   certifications: [
     { name: "Google IT Support Specialization", issuer: "Google", issued: "Feb 2024", credentialId: "U226NUBMSF68" },
     {
-      name: "Introduction to Web Development with HTML, CSS, JavaScript",
+      name: "Intro to Web Development (HTML, CSS, JS)",
       issuer: "IBM (Coursera)",
       issued: "Feb 2024",
       credentialId: "U5LMZFNNG9KD",
@@ -192,7 +213,7 @@ export const resumeData = {
       role: "President (2022–23) · Vice President (2021–22)",
       period: "2021 – 2023",
       detail:
-        "As president, led the club to Most Outstanding School-Based Leo Club in District 306 C1 (18th Annual District Conference); Gold Star Award nominee.",
+        "Led the club to Most Outstanding School-Based Leo Club in District 306 C1 (18th Annual District Conference); Gold Star Award nominee.",
     },
     {
       organization: "Interact Club of St. Sylvester's College",

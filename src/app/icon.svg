@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="icon-title">
-  <title id="icon-title">Sachintha Wijekoon monogram</title>
-  <rect width="64" height="64" rx="16" fill="#131515"/>
-  <path d="M18 17h29v7H36v24h-8V24h-10z" fill="#fffafb"/>
-  <circle cx="47" cy="46" r="4" fill="#7de2d1"/>
+  <title id="icon-title">Sachintha Wijekoon SW monogram</title>
+  <rect width="64" height="64" rx="16" fill="#09090B"/>
+  <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <polygon points="32,6 43,12.5 32,19 21,12.5" fill="#EA580C"/>
+  <path d="M27 25 H20 C17.8 25 16.5 26.4 16.5 28.2 C16.5 30 17.8 31 20.2 31.6 L24 32.5 C26.8 33.2 28.2 34.6 28.2 36.9 C28.2 39.5 26 41 22.6 41 H16" fill="none" stroke="#FAFAFA" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.8 25.2 L35.8 40.8 L40.2 30.8 L44.6 40.8 L47.8 25.2" fill="none" stroke="#FAFAFA" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
