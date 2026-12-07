@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import type { ProjectBadge } from "@/data/projects";
 
-/* ---------- Badge (Uniform Editorial Clipped Chamfer Tag with Diamond Pip — No Coloured Rectangular Boxes!) ---------- */
+/* ---------- Badge (Crisp Single-Line Architectural Tag — No Clip-Path Border Slicing!) ---------- */
 export function Badge({
   tone = "neutral",
   children,
@@ -18,12 +18,12 @@ export function Badge({
         : "bg-[#6B6260] [.u-theme-dark_&]:bg-zinc-400";
 
   return (
-    <span className="id-tag-clipped inline-flex items-center gap-1.5 border border-black/14 bg-white/75 px-2.5 py-0.5 font-mono text-[10.5px] leading-4 font-medium tracking-[0.09em] text-[#272220] uppercase backdrop-blur-[2px] [.u-theme-dark_&]:border-white/18 [.u-theme-dark_&]:bg-white/[0.06] [.u-theme-dark_&]:text-zinc-200">
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-black/12 bg-[#FAF8F7] px-2 py-0.5 font-mono text-[10.5px] leading-4 font-medium tracking-[0.08em] whitespace-nowrap text-[#272220] uppercase [.u-theme-dark_&]:border-white/15 [.u-theme-dark_&]:bg-white/[0.06] [.u-theme-dark_&]:text-zinc-200">
       <span
         className={`inline-block h-1.5 w-1.5 shrink-0 rotate-45 ${diamond}`}
         aria-hidden="true"
       />
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-1">{children}</span>
     </span>
   );
 }
