@@ -3,12 +3,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { codeToHtml } from "shiki";
-import { CopyCodeButton, HonestBoundariesPanel } from "@/components/CaseStudyInteractive";
+import {
+  CopyCodeButton,
+  HonestBoundariesPanel,
+  InteractiveFlowDiagram,
+} from "@/components/CaseStudyInteractive";
 import { CaseStudyMedia } from "@/components/CaseStudyMedia";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Badge, ButtonLink, Card, Chip } from "@/components/ui/primitives";
-import { caseStudies, caseStudyBySlug, sourceCommitUrl } from "@/data/caseStudies";
+import {
+  type CaseStudy,
+  caseStudies,
+  caseStudyBySlug,
+  sourceCommitUrl,
+} from "@/data/caseStudies";
 
 export function generateStaticParams() {
   return caseStudies.map(({ slug }) => ({ slug }));
@@ -37,6 +46,114 @@ export async function generateMetadata({
   };
 }
 
+function EvaluationTableSection({ study }: { study: CaseStudy }) {
+  const table = study.evaluationTable;
+  if (!table) return null;
+
+  return (
+    <section aria-labelledby="eval-table-heading" className="mb-12">
+      <Card className="overflow-hidden">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/[0.08] px-5 py-4 sm:px-6">
+          <div>
+            <p className="font-mono text-sm text-emerald-400 uppercase">
+              Evaluation Results
+            </p>
+            <h2 id="eval-table-heading" className="mt-1 text-xl font-bold text-text">
+              {table.caption}
+            </h2>
+          </div>
+          <span className="font-mono text-sm text-text-muted">
+            Source: {table.sourceRef}
+          </span>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-white/[0.08] bg-surface-2/60 font-mono text-sm text-text-muted">
+                {table.columns.map((col) => (
+                  <th key={col} scope="col" className="px-4 py-3 font-medium whitespace-nowrap">
+                    {col}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr
+                  key={row.cells[0]}
+                  className={`border-b border-white/[0.06] ${
+                    row.highlight ? "bg-emerald-400/[0.06] text-text" : "text-zinc-300"
+                  }`}
+                >
+                  {row.cells.map((cell, cellIdx) => (
+                    <td
+                      key={`${row.cells[0]}-${table.columns[cellIdx]}`}
+                      className={`px-4 py-3.5 whitespace-nowrap ${
+                        cellIdx === 0 ? "font-semibold text-text" : "font-mono"
+                      }`}
+                    >
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="px-5 py-3.5 text-sm text-text-muted sm:px-6">
+          {table.footnote}
+        </p>
+      </Card>
+    </section>
+  );
+}
+
+function CodeBlockSection({
+  study,
+  highlightedCode,
+}: {
+  study: CaseStudy;
+  highlightedCode: string | null;
+}) {
+  if (!study.querySample || !highlightedCode) return null;
+
+  return (
+    <section aria-labelledby="code-heading" className="mb-12">
+      <Card className="overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5">
+          <div>
+            <p className="font-mono text-sm text-sky-300 uppercase">
+              Verified Source Excerpt · {study.querySample.lang.toUpperCase()}
+            </p>
+            <h2 id="code-heading" className="text-base font-semibold text-text">
+              {study.querySample.title}
+            </h2>
+          </div>
+          <CopyCodeButton code={study.querySample.sql} />
+        </div>
+        <div
+          className="shiki-wrap"
+          dangerouslySetInnerHTML={{ __html: highlightedCode }}
+        />
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] px-5 py-3.5 text-sm text-text-muted">
+          <p className="max-w-2xl">{study.querySample.explanation}</p>
+          <a
+            href={study.querySample.sourceHref}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 font-mono text-sm text-text underline decoration-white/25 underline-offset-4 hover:text-emerald-300"
+          >
+            <span>Full file at commit</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
+      </Card>
+    </section>
+  );
+}
+
 export default async function CaseStudyPage({
   params,
 }: {
@@ -58,11 +175,17 @@ export default async function CaseStudyPage({
       })
     : null;
 
+  const isDataMlFlagship = study.templateTier === "data-ml-flagship";
+  const isSoftwareFlagship = study.templateTier === "software-flagship";
+
   return (
     <div className="min-h-screen bg-bg text-text">
       <SiteHeader />
 
-      <main id="main-content" className="mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6 md:py-14">
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6 md:py-14"
+      >
         {/* Breadcrumb */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-4 font-mono text-sm text-text-muted">
           <Link
@@ -72,7 +195,14 @@ export default async function CaseStudyPage({
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>All projects</span>
           </Link>
-          <span>CASE STUDY {study.number} / 06</span>
+          <span>
+            CASE STUDY {study.number} / 06 ·{" "}
+            {isDataMlFlagship
+              ? "DATA / ML FLAGSHIP"
+              : isSoftwareFlagship
+                ? "SOFTWARE ENGINEERING"
+                : "PROJECT SUMMARY"}
+          </span>
         </div>
 
         {/* Hero banner */}
@@ -84,7 +214,9 @@ export default async function CaseStudyPage({
             >
               {study.category}
             </span>
-            <span className="text-white/20" aria-hidden="true">·</span>
+            <span className="text-white/20" aria-hidden="true">
+              ·
+            </span>
             {study.badges.map((b) => (
               <Badge key={b.label} tone={b.tone}>
                 {b.label}
@@ -182,86 +314,148 @@ export default async function CaseStudyPage({
           </div>
         </section>
 
-        {/* Real screenshots / lightbox */}
-        <div className="mb-12">
-          <CaseStudyMedia media={study.media} projectTitle={study.fullTitle} />
-          {study.note && (
-            <p className="mt-3 font-mono text-sm text-text-muted">
-              Note: {study.note}
-            </p>
-          )}
-        </div>
-
-        {/* Problem + Data/Method */}
-        <div className="mb-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <Card className="p-6 lg:col-span-5">
-            <p className="font-mono text-sm text-emerald-400 uppercase">01 · Problem</p>
-            <h2 className="mt-2 text-xl font-bold text-text">What needed solving</h2>
-            <p className="mt-3 text-base leading-relaxed text-zinc-200">
-              {study.problem}
-            </p>
-            {study.dataAndAudit && (
-              <div className="mt-5 border-t border-white/[0.08] pt-4">
-                <p className="font-mono text-sm text-sky-300 uppercase">
-                  Data &amp; Audit Scope
+        {/* DATA & ML FLAGSHIPS lead with Problem -> Data -> Method -> Evaluation Table -> Code -> Gallery */}
+        {isDataMlFlagship ? (
+          <>
+            <div className="mb-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
+              <Card className="p-6 lg:col-span-5">
+                <p className="font-mono text-sm text-emerald-400 uppercase">
+                  01 · Problem &amp; Data
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                  {study.dataAndAudit}
+                <h2 className="mt-2 text-xl font-bold text-text">
+                  Question &amp; dataset provenance
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-zinc-200">
+                  {study.problem}
                 </p>
-              </div>
-            )}
-          </Card>
+                {study.dataAndAudit && (
+                  <div className="mt-5 border-t border-white/[0.08] pt-4">
+                    <p className="font-mono text-sm text-sky-300 uppercase">
+                      Audited Dataset Scope
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-200">
+                      {study.dataAndAudit}
+                    </p>
+                  </div>
+                )}
+              </Card>
 
-          <Card className="p-6 lg:col-span-7">
-            <p className="font-mono text-sm text-emerald-400 uppercase">
-              02 · Method &amp; Evaluation
-            </p>
-            <h2 className="mt-2 text-xl font-bold text-text">How it was built and verified</h2>
-            <div className="mt-3 grid gap-3.5 text-base leading-relaxed text-zinc-200">
-              {study.approach.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+              <Card className="p-6 lg:col-span-7">
+                <p className="font-mono text-sm text-emerald-400 uppercase">
+                  02 · Modeling &amp; Validation Protocol
+                </p>
+                <h2 className="mt-2 text-xl font-bold text-text">
+                  Out-of-time method
+                </h2>
+                <div className="mt-3 grid gap-3.5 text-base leading-relaxed text-zinc-200">
+                  {study.approach.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </Card>
             </div>
-          </Card>
-        </div>
 
-        {/* System architecture flow */}
-        <section aria-labelledby="flow-heading" className="mb-12">
-          <Card className="p-6">
-            <p className="font-mono text-sm text-emerald-400 uppercase">
-              03 · System Flow
-            </p>
-            <h2 id="flow-heading" className="mt-1 text-xl font-bold text-text">
-              Pipeline &amp; request sequence
-            </h2>
-            <ol className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {study.flow.map((step, idx) => (
-                <li
-                  key={step}
-                  className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-surface-2/80 p-4"
-                >
-                  <span
-                    className="font-mono text-sm font-bold"
-                    style={{ color: study.accentHex }}
-                  >
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-sm font-medium text-text">{step}</span>
-                </li>
-              ))}
-            </ol>
-          </Card>
-        </section>
+            <EvaluationTableSection study={study} />
+            <CodeBlockSection study={study} highlightedCode={highlightedCode} />
+
+            <div className="mb-12">
+              <CaseStudyMedia media={study.media} projectTitle={study.fullTitle} />
+              {study.note && (
+                <p className="mt-3 font-mono text-sm text-text-muted">
+                  Note: {study.note}
+                </p>
+              )}
+            </div>
+
+            <section aria-labelledby="flow-heading" className="mb-12">
+              <Card className="p-6">
+                <p className="font-mono text-sm text-emerald-400 uppercase">
+                  03 · Interactive Pipeline Stages
+                </p>
+                <h2 id="flow-heading" className="mt-1 mb-4 text-xl font-bold text-text">
+                  Select any stage to inspect verification details
+                </h2>
+                <InteractiveFlowDiagram
+                  nodes={study.flowNodes}
+                  accentHex={study.accentHex}
+                />
+              </Card>
+            </section>
+          </>
+        ) : (
+          /* SOFTWARE FLAGSHIP (UD Camera) & BREADTH TIER */
+          <>
+            <div className="mb-12">
+              <CaseStudyMedia media={study.media} projectTitle={study.fullTitle} />
+              {study.note && (
+                <p className="mt-3 font-mono text-sm text-text-muted">
+                  Note: {study.note}
+                </p>
+              )}
+            </div>
+
+            <div className="mb-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
+              <Card className="p-6 lg:col-span-5">
+                <p className="font-mono text-sm text-emerald-400 uppercase">
+                  01 · Problem
+                </p>
+                <h2 className="mt-2 text-xl font-bold text-text">
+                  What needed solving
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-zinc-200">
+                  {study.problem}
+                </p>
+              </Card>
+
+              <Card className="p-6 lg:col-span-7">
+                <p className="font-mono text-sm text-emerald-400 uppercase">
+                  02 · Architecture &amp; Implementation
+                </p>
+                <h2 className="mt-2 text-xl font-bold text-text">
+                  How it was built
+                </h2>
+                <div className="mt-3 grid gap-3.5 text-base leading-relaxed text-zinc-200">
+                  {study.approach.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </Card>
+            </div>
+
+            <section aria-labelledby="flow-heading" className="mb-12">
+              <Card className="p-6">
+                <p className="font-mono text-sm text-emerald-400 uppercase">
+                  03 · System Architecture Flow
+                </p>
+                <h2 id="flow-heading" className="mt-1 mb-4 text-xl font-bold text-text">
+                  {isSoftwareFlagship
+                    ? "Transactional request & database boundary (click any stage)"
+                    : "End-to-end execution sequence (click any stage)"}
+                </h2>
+                <InteractiveFlowDiagram
+                  nodes={study.flowNodes}
+                  accentHex={study.accentHex}
+                />
+              </Card>
+            </section>
+
+            <CodeBlockSection study={study} highlightedCode={highlightedCode} />
+          </>
+        )}
 
         {/* Key decisions */}
         <section aria-labelledby="decisions-heading" className="mb-12">
           <p className="font-mono text-sm text-emerald-400 uppercase">
-            04 · Engineering &amp; Modeling Decisions
+            04 · Key Decisions &amp; Trade-offs
           </p>
           <h2 id="decisions-heading" className="mt-1 mb-5 text-2xl font-bold text-text">
-            Trade-offs backed by source
+            Why these choices were made
           </h2>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div
+            className={`grid grid-cols-1 gap-4 ${
+              study.decisions.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"
+            }`}
+          >
             {study.decisions.map((d, i) => (
               <Card key={d.title} className="p-5">
                 <span
@@ -281,41 +475,6 @@ export default async function CaseStudyPage({
           </div>
         </section>
 
-        {/* Optional Shiki SQL/code sample */}
-        {study.querySample && highlightedCode && (
-          <section aria-labelledby="code-heading" className="mb-12">
-            <Card className="overflow-hidden">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5">
-                <div>
-                  <p className="font-mono text-sm text-sky-300 uppercase">
-                    Query Excerpt · {study.querySample.lang.toUpperCase()}
-                  </p>
-                  <h2 id="code-heading" className="text-base font-semibold text-text">
-                    {study.querySample.title}
-                  </h2>
-                </div>
-                <CopyCodeButton code={study.querySample.sql} />
-              </div>
-              <div
-                className="shiki-wrap"
-                dangerouslySetInnerHTML={{ __html: highlightedCode }}
-              />
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] px-5 py-3.5 text-sm text-text-muted">
-                <p className="max-w-2xl">{study.querySample.explanation}</p>
-                <a
-                  href={study.querySample.sourceHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-sm text-text underline decoration-white/25 underline-offset-4 hover:text-emerald-300"
-                >
-                  <span>Full file at commit</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </Card>
-          </section>
-        )}
-
         {/* Collapsible Honest Boundaries panel */}
         <div className="mb-12">
           <HonestBoundariesPanel limits={study.limits} />
@@ -328,7 +487,9 @@ export default async function CaseStudyPage({
               Source Documentation
             </p>
             <h2 id="sources-heading" className="mt-1 text-xl font-bold text-text">
-              Traceable repository files
+              {study.sourceDocs.length > 0
+                ? "Traceable repository files"
+                : "Privacy & audit boundary"}
             </h2>
             {study.sourceDocs.length > 0 ? (
               <ul className="mt-4 grid gap-2 sm:grid-cols-3">
@@ -347,7 +508,7 @@ export default async function CaseStudyPage({
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 text-sm text-text-muted">
+              <p className="mt-3 text-sm leading-relaxed text-text-muted">
                 {study.sourceNote}
               </p>
             )}

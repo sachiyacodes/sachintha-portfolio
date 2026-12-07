@@ -3,6 +3,64 @@
 import * as Collapsible from "@radix-ui/react-collapsible";
 import { Check, ChevronDown, Copy } from "lucide-react";
 import { useState } from "react";
+import type { FlowNode } from "@/data/caseStudies";
+
+export function InteractiveFlowDiagram({
+  nodes,
+  accentHex,
+}: {
+  nodes: FlowNode[];
+  accentHex: string;
+}) {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const active = nodes[selectedIndex] ?? nodes[0];
+
+  return (
+    <div>
+      <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        {nodes.map((node, idx) => {
+          const isSelected = idx === selectedIndex;
+          return (
+            <li key={node.step}>
+              <button
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setSelectedIndex(idx)}
+                className={`flex h-full w-full cursor-pointer items-start gap-3 rounded-xl border p-4 text-left transition-colors ${
+                  isSelected
+                    ? "border-white/30 bg-surface-2 text-text"
+                    : "border-white/[0.08] bg-surface-2/45 text-zinc-300 hover:border-white/18 hover:text-text"
+                }`}
+              >
+                <span
+                  className="font-mono text-sm font-bold"
+                  style={{ color: accentHex }}
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="text-sm font-medium">{node.step}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+
+      {active && (
+        <div
+          aria-live="polite"
+          className="mt-4 rounded-xl border border-white/10 bg-[#0C0C0F] px-4 py-3.5"
+        >
+          <p className="font-mono text-sm font-semibold" style={{ color: accentHex }}>
+            STAGE {String(selectedIndex + 1).padStart(2, "0")} · {active.step}
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-zinc-200">
+            {active.detail}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function HonestBoundariesPanel({ limits }: { limits: string[] }) {
   const [open, setOpen] = useState(true);
@@ -53,7 +111,13 @@ export function HonestBoundariesPanel({ limits }: { limits: string[] }) {
   );
 }
 
-export function CopyCodeButton({ code }: { code: string }) {
+export function CopyCodeButton({
+  code,
+  label = "Copy",
+}: {
+  code: string;
+  label?: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -62,7 +126,7 @@ export function CopyCodeButton({ code }: { code: string }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      /* Clipboard API restricted */
+      /* Clipboard API unavailable */
     }
   }
 
@@ -80,7 +144,7 @@ export function CopyCodeButton({ code }: { code: string }) {
       ) : (
         <>
           <Copy className="h-3.5 w-3.5 text-text-muted" aria-hidden="true" />
-          <span>Copy</span>
+          <span>{label}</span>
         </>
       )}
     </button>

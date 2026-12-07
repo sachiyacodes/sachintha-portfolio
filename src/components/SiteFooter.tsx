@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
+import { CopyCodeButton } from "@/components/CaseStudyInteractive";
 
 export function SiteFooter({ home = false }: { home?: boolean }) {
   return (
@@ -28,6 +29,7 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>sachiyaonyt@gmail.com</span>
               </a>
+              <CopyCodeButton code="sachiyaonyt@gmail.com" label="Copy email" />
               <a
                 href="https://github.com/sachiyacodes"
                 target="_blank"

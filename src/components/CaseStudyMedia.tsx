@@ -60,6 +60,7 @@ export function CaseStudyMedia({
                 width={item.width}
                 height={item.height}
                 priority={index === 0}
+                loading={index === 0 ? undefined : "eager"}
                 sizes={
                   spanFull
                     ? "(max-width: 900px) 94vw, 1140px"
