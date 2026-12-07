@@ -1,10 +1,9 @@
 /*
- * Résumé content — every fact traces to one of:
+ * Résumé content — written in clear, interview-friendly language while every
+ * fact and number traces to:
  *   [CS]  src/data/caseStudies.ts (Phase 0 verified, commit-pinned repo evidence)
  *   [PDF] previous résumé (SachinthaWijekoonResume_(1).pdf)
  *   [LI]  linkedin.com/in/sachinthawijekoon (read 2026-12-07)
- * Deliberately excluded: music sections, street address, date of birth, phone,
- * school sports, and digital-marketing certificates (not relevant to target roles).
  */
 
 export interface ResumeSkillGroup {
@@ -58,99 +57,98 @@ export const resumeData = {
   linkedinUrl: "https://www.linkedin.com/in/sachinthawijekoon/",
   linkedinLabel: "linkedin.com/in/sachinthawijekoon",
   summary:
-    "BSc (Hons) Data Science & Business Analytics undergraduate at KDU who builds machine learning, analytics, and software projects end to end — from auditing raw data and running leakage-safe chronological evaluations to shipping tested applications. Works across Python, SQL (PostgreSQL, BigQuery), TypeScript/Next.js, and C#/.NET.",
+    "BSc (Hons) Data Science & Business Analytics undergraduate at KDU building practical data analysis, machine learning, and software projects. Experienced cleaning real datasets, writing SQL queries, testing predictive models on unseen data, and building working web and desktop applications with Python, SQL, TypeScript/Next.js, and C#/.NET.",
   skillGroups: [
     {
       category: "Languages",
       items: ["Python", "SQL (PostgreSQL, BigQuery)", "TypeScript", "JavaScript", "C#", "HTML / CSS"],
     },
     {
-      category: "Data Science & Analytics",
+      category: "Data & Analytics",
       items: [
-        "scikit-learn",
         "pandas",
         "NumPy",
-        "SciPy",
-        "Walk-forward & expanding-window validation",
-        "Probability calibration",
-        "Bootstrap & Wilson confidence intervals",
+        "scikit-learn",
+        "Data Cleaning & Validation",
+        "Sales Forecasting",
+        "Model Evaluation",
+        "SQL Reporting",
         "Streamlit",
       ],
     },
     {
-      category: "Software & Systems",
+      category: "Software Development",
       items: [
         "Next.js",
         "React",
         "FastAPI",
         "Prisma",
         "Supabase / PostgreSQL",
-        "PL/pgSQL triggers",
         ".NET / WPF",
-        "TCP/UDP",
+        "Local Network (TCP/UDP)",
       ],
     },
     {
-      category: "Tools & Practices",
-      items: ["Git", "GitHub Actions CI", "pytest", "Automated testing", "IT support & networking"],
+      category: "Tools & Workflow",
+      items: ["Git & GitHub", "GitHub Actions CI", "Automated Testing (pytest)", "IT Support & Networking"],
     },
   ] satisfies ResumeSkillGroup[],
   projects: [
     {
       name: "Touchline",
-      subtitle: "Out-of-Time Premier League Probability Models",
+      subtitle: "Premier League Match Outcome Predictor",
       stack: "Python, scikit-learn, FastAPI, Next.js",
       caseStudyHref: "/work/touchline",
       repoUrl: "https://github.com/sachiyacodes/epl-match-outcome-predictor",
       repoLabel: "github.com/sachiyacodes/epl-match-outcome-predictor",
       bullets: [
-        "Audited 6,080 Premier League fixtures (2010/11–2025/26) and built leakage-safe features with monthly walk-forward refits, benchmarking 5 model families over 2,660 out-of-time predictions.",
-        "Locked promotion criteria before scoring 380 unseen 2025/26 matches; retained the calibrated logistic baseline (47.63% accuracy, 1.0489 log loss, 0.0237 ECE) when the challenger failed the bootstrap gate.",
+        "Cleaned and checked 6,080 Premier League match records (2010/11–2025/26) and trained match-outcome probability models using only past match history so future scores never leaked into training.",
+        "Compared 5 modeling approaches across 7 seasons (2,660 predictions), evaluated the final logistic regression model on 380 unseen 2025/26 matches (47.63% accuracy), and built a FastAPI + Next.js web interface.",
       ],
     },
     {
       name: "RetailPulse",
-      subtitle: "Retail Analytics & Forecasting Pipeline",
+      subtitle: "Retail Sales Analytics & Forecasting Pipeline",
       stack: "Python, PostgreSQL, pandas, Streamlit",
       caseStudyHref: "/work/retailpulse",
       repoUrl: "https://github.com/sachiyacodes/retailpulse",
       repoLabel: "github.com/sachiyacodes/retailpulse",
       bullets: [
-        "Cleaned 541,909 raw UCI Online Retail lines into 522,504 validated rows, reconciling £10,246,820.87 in revenue exactly between Python and PostgreSQL.",
-        "Built 14 PostgreSQL analytics views (RFM, cohort retention, product ABC) and selected a forecaster across 3 expanding folds: 32.07% WAPE vs 35.13% for seasonal naive on an untouched 14-day holdout.",
+        "Cleaned 541,909 raw UCI Online Retail transaction rows into 522,504 valid sales records (removing duplicates, cancellations, and invalid prices) and matched £10.25M in total sales between Python and PostgreSQL.",
+        "Wrote 14 PostgreSQL reporting views (customer retention, repeat buyers, top products, monthly growth) and built a 14-day daily sales forecast that improved on a 7-day baseline on held-out test data (32.07% vs 35.13% error).",
       ],
     },
     {
       name: "UD Camera",
-      subtitle: "Retail POS & Inventory System",
+      subtitle: "Store Inventory & Point-of-Sale System",
       stack: "Next.js, TypeScript, Prisma, PostgreSQL",
       caseStudyHref: "/work/ud-camera",
       repoLabel: "Private repository",
       bullets: [
-        "Built a multi-branch inventory, purchase-order, and POS invoicing system with FIFO cost-batch tracking, Zod validation, and Decimal arithmetic behind server-side role checks.",
-        "Prevented checkout deadlocks by sorting line items before SELECT … FOR UPDATE row locks, and enforced invoice immutability and append-only audit logs with PL/pgSQL triggers.",
+        "Built a full-stack web application for a multi-branch camera store covering product stock, supplier purchase orders, stock-batch cost tracking, point-of-sale billing, and role-based staff permissions.",
+        "Used database transactions and row locking so simultaneous checkouts cannot oversell stock, and added database rules that prevent saved invoices and activity logs from being edited or deleted.",
       ],
     },
     {
       name: "CommerceLab",
-      subtitle: "GA4-Style E-Commerce Analytics",
+      subtitle: "E-Commerce Funnel & Customer Analytics",
       stack: "Python, BigQuery SQL, Streamlit",
       caseStudyHref: "/work/commercelab",
       repoUrl: "https://github.com/sachiyacodes/CommerceLab",
       repoLabel: "github.com/sachiyacodes/CommerceLab",
       bullets: [
-        "Built parameterized BigQuery SQL and Python modules for distinct-user funnels, cohorts, and RFM, with Wilson and bootstrap 95% intervals, a data-validation gate, and 9 pytest checks.",
+        "Built BigQuery SQL queries and a 7-tab Streamlit dashboard analyzing customer shopping funnels, acquisition channels, retention, and spending patterns, backed by input validation checks and 9 pytest tests.",
       ],
     },
     {
       name: "LanDrop",
-      subtitle: "Windows LAN File Transfer App",
+      subtitle: "Windows Local-Network File Sharing App",
       stack: "C#, WPF, .NET 10, TCP/UDP",
       caseStudyHref: "/work/landrop",
       repoUrl: "https://github.com/sachiyacodes/LanDrop",
       repoLabel: "github.com/sachiyacodes/LanDrop",
       bullets: [
-        "Built a cloud-free peer-to-peer transfer app with UDP peer discovery, pooled-buffer TCP streaming, selective LZ4 compression, bounded 4 MiB chunks, 30-second timeouts, and CI loopback checks.",
+        "Built a Windows desktop app that automatically discovers nearby PCs on the same Wi-Fi/LAN and transfers large files directly without cloud uploads, including pause/resume controls, file compression, and automated tests.",
       ],
     },
   ] satisfies ResumeProject[],
