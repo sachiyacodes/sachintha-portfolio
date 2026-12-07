@@ -1,4 +1,13 @@
-export type CaseMedia = { src: string; alt: string; caption: string; width: number; height: number; unoptimized?: boolean };
+import type { ProjectBadge } from "@/data/projects";
+
+export type CaseMedia = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
 export type CaseStudy = {
   slug: string;
   number: string;
@@ -6,6 +15,9 @@ export type CaseStudy = {
   titleAccent: string;
   fullTitle: string;
   category: string;
+  templateTier: "data-ml-flagship" | "software-flagship" | "breadth";
+  accentHex: string;
+  badges: ProjectBadge[];
   summary: string;
   status: string;
   role: string;
@@ -13,15 +25,18 @@ export type CaseStudy = {
   sourceCommit?: string;
   repo?: string;
   demo?: string;
+  releaseUrl?: string;
+  releaseLabel?: string;
   sourceDocs: { label: string; href: string }[];
   sourceNote?: string;
   media: CaseMedia[];
   flow: string[];
   problem: string;
+  dataAndAudit?: string;
   approach: string[];
   decisions: { title: string; detail: string }[];
-  querySample?: { title: string; sql: string; explanation: string; sourceHref: string };
-  evidence: { value: string; label: string; detail: string }[];
+  querySample?: { title: string; lang: "sql" | "python" | "typescript"; sql: string; explanation: string; sourceHref: string };
+  evidence: { value: string; label: string; detail: string; sourceRef: string }[];
   limits: string[];
   note?: string;
 };
@@ -36,248 +51,470 @@ const advisorRepo = "https://github.com/sachiyacodes/kdu-academic-advisor";
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "ud-camera", number: "01", title: "UD", titleAccent: "Camera", fullTitle: "UD Camera", category: "Retail operations / private project",
-    summary: "A private retail operations application connecting camera-store inventory, purchasing, checkout and reporting, with stock history carried through the workflow.",
-    status: "Private source reviewed / deployment and live database state not verified",
-    role: "Project author & repository owner (Sachintha Wijekoon); designed and built the Next.js/Prisma retail operations workflows reviewed at commit 9007d96.",
-    stack: ["Next.js 16", "TypeScript", "React", "Tailwind CSS v4", "Supabase Auth / Postgres", "Prisma 7"],
-    sourceDocs: [], sourceNote: "Private source code and project documentation were reviewed at commit 9007d96. Repository links are intentionally omitted; deployment and live database state were not verified.", media: [{ src: "/images/ud-camera-dashboard-sanitized.png", alt: "UD Camera dashboard screenshot with account identity, KPI values, and chart data obscured", caption: "Dashboard capture / identity and business metrics obscured for privacy", width: 1818, height: 865 }], flow: ["Staff sign-in and role checks", "Products and location stock", "Purchase orders create stock batches", "Invoices allocate stock and preserve snapshots", "Reports and append-only audit history"],
-    problem: "A camera retailer needs stock, buying, sales and record-keeping to agree as work moves from a supplier delivery to an invoice. Product changes, stock movements and financial records need different history rules.",
+    slug: "touchline",
+    number: "01",
+    title: "Touch",
+    titleAccent: "line",
+    fullTitle: "Touchline",
+    category: "Machine Learning · Probabilistic Forecasting",
+    templateTier: "data-ml-flagship",
+    accentHex: "#10B981",
+    badges: [
+      { label: "Real data", tone: "success" },
+      { label: "Audited", tone: "neutral" },
+    ],
+    summary: "A historical Premier League probability research application that pairs walk-forward match predictions with calibration metrics, source checksum audits, and pre-registered model promotion gates.",
+    status: "v0.1.0 local research preview · audited commit 8f472cc",
+    role: "Personal research project; repository commit history is under Sachintha Wijekoon / sachiyacodes.",
+    stack: ["Python", "scikit-learn", "NumPy / SciPy", "FastAPI", "Next.js 16", "TypeScript"],
+    sourceCommit: "8f472cc6cc114b0a4b70121323d67a897d7a299c",
+    repo: touchlineRepo,
+    releaseUrl: `${touchlineRepo}/releases/tag/v0.1.0`,
+    releaseLabel: "v0.1.0 research preview",
+    sourceDocs: [
+      { label: "Model comparison report", href: `${touchlineRepo}/blob/8f472cc6cc114b0a4b70121323d67a897d7a299c/MODEL_REPORT.md` },
+      { label: "Reproducibility guide", href: `${touchlineRepo}/blob/8f472cc6cc114b0a4b70121323d67a897d7a299c/docs/REPRODUCIBILITY.md` },
+      { label: "Data sources & Wyscout audit", href: `${touchlineRepo}/blob/8f472cc6cc114b0a4b70121323d67a897d7a299c/DATA_SOURCES.md` },
+    ],
+    media: [
+      {
+        src: "/images/touchline/dashboard.png",
+        alt: "Touchline hypothetical Arsenal versus Chelsea probability view with historical-data warnings",
+        caption: "Fixture probability view · historical data cutoff 24 May 2026",
+        width: 1440,
+        height: 1040,
+      },
+      {
+        src: "/images/touchline/evaluation.png",
+        alt: "Touchline confirmation report showing the baseline-retained decision and model metrics",
+        caption: "Locked 2025/26 confirmation report · baseline retained over challenger",
+        width: 1160,
+        height: 710,
+      },
+      {
+        src: "/images/touchline/dashboard-mobile.png",
+        alt: "Touchline responsive mobile dashboard with historical-results and uncertainty caveats",
+        caption: "Mobile viewport (390×1500) · hypothetical post-cutoff fixture",
+        width: 390,
+        height: 1500,
+      },
+    ],
+    flow: [
+      "SHA-256 raw source audit & 66 date repairs",
+      "Strictly earlier-date feature state updates",
+      "7-season walk-forward model comparison (5 families)",
+      "Preceding-season frozen temperature calibration",
+      "Locked 2025/26 confirmation & promotion gate",
+      "FastAPI serving + Next.js diagnostics UI",
+    ],
+    problem: "Sports prediction demos routinely report inflated accuracy from random splits, same-day score leakage, or post-hoc threshold tuning. Touchline was built to test whether richer football rating and goal models actually beat a clean baseline under strict chronological rules — and to display the evaluation evidence beside every probability.",
+    dataAndAudit: "6,080 real English Premier League fixtures (2010/11 through 24 May 2026). Raw source bytes remain immutable while an audit pass applies 66 documented fixture-date repairs. All 380 fixtures from the 2017/18 season (6.25% of the dataset) were independently cross-checked against Wyscout's CC BY 4.0 event release (643,150 events) with zero date or score conflicts.",
     approach: [
-      "The reviewed source contains product, brand and category management; supplier and purchase-order flows; location-aware stock; customers, quotations and invoice creation; dashboard, reporting, settings and audit history.",
-      "The request path follows a server-side boundary: UI to API route or Server Action, then service, repository, Prisma and PostgreSQL. The app uses Supabase Auth for staff sessions, with role checks in the application layer.",
-      "Purchase receipts create stock batches. Invoice creation is transactional: it resolves the selling location, allocates stock by FIFO or a manual batch selection, records cost and movement history, and stores invoice-line snapshots for later review.",
+      "For every matchday, team features update only after all fixtures on that date receive their pre-match feature vectors, preventing same-day leakage. Models refit monthly moving forward through time.",
+      "Across seven development seasons (2018/19–2024/25; 2,660 out-of-time predictions per family), five families were benchmarked: corrected monthly logistic baseline (53.01% acc / 0.9975 log loss), Elo / rich logistic (54.55% / 0.9719), shallow boosting (53.05% / 0.9939), independent Poisson (54.59% / 0.9660), and Dixon–Coles (54.36% / 0.9665).",
+      "Before touching the unseen 2025/26 confirmation season (380 matches), promotion criteria were locked (protocol SHA-256 975dad87...): positive confirmation accuracy gain, a 95% weekly-block bootstrap accuracy interval strictly above zero, and calibrated log loss no more than 0.01 worse.",
     ],
     decisions: [
-      { title: "Keep operations on the server", detail: "Prisma access stays behind server routes and services. Supabase Auth supplies identity; the documented authorization model checks the signed-in user and role in application code." },
-      { title: "Treat sales as permanent records", detail: "Invoices and invoice items are protected by database triggers. Corrections are recorded through new records; only invoice notes are editable." },
-      { title: "Keep stock traceable", detail: "Location stock, stock movements and cost batches preserve where stock sits and which received batches a sale consumes." },
-      { title: "Keep the public preview safe", detail: "The dashboard capture is sanitized: account identity, KPI values, chart values and dates are obscured before publication." },
+      {
+        title: "Chronological walk-forward splits only",
+        detail: "Random k-fold splits leak later-season team strength backward in time. Monthly walk-forward refitting with frozen preceding-season temperature scaling mirrors real out-of-time forecasting.",
+      },
+      {
+        title: "Retain the baseline when promotion gates fail",
+        detail: "On the 2025/26 confirmation set, the selected challenger improved calibrated log loss (1.0302 vs 1.0489) and Brier score (0.6190 vs 0.6320) but scored 47.11% accuracy vs the baseline's 47.63% (-0.53 pp, 95% CI [-4.44, +3.58]) with higher ECE (0.0738 vs 0.0237). Criteria were not relaxed; the baseline stayed active.",
+      },
+      {
+        title: "Keep secondary xG experiments separate from serving",
+        detail: "An out-of-time logistic shot-quality model over 6,427 non-penalty 2017/18 shots yielded +2 correct outcomes across 130 fixtures (43.85% to 45.38%) — documented honestly as inconclusive rather than promoted.",
+      },
     ],
     evidence: [
-      { value: "FIFO", label: "Stock-cost trace", detail: "Received batches and invoice allocations preserve unit-cost history; manual batch selection is also supported." },
-      { value: "Atomic", label: "Multi-step writes", detail: "Invoice creation and related stock/audit writes use database transactions." },
-      { value: "Append-only", label: "Audit history", detail: "Database SQL prevents audit-log updates and deletes." },
-      { value: "Redacted", label: "Product evidence", detail: "The dashboard structure is visible; account identity and business metrics are obscured." },
+      { value: "6,080", label: "Audited EPL fixtures", detail: "2010/11–2025/26 real results; 66 source date errors repaired without altering raw files.", sourceRef: "MODEL_REPORT.md:7-8" },
+      { value: "2,660", label: "Walk-forward dev preds", detail: "Out-of-time predictions per configuration across 5 model families (2018/19–2024/25).", sourceRef: "MODEL_REPORT.md:9,18-24" },
+      { value: "47.63%", label: "Baseline confirmation acc.", detail: "380 unseen 2025/26 matches (log loss 1.0489, ECE 0.0237) vs challenger 47.11% (log loss 1.0302).", sourceRef: "MODEL_REPORT.md:33-34" },
+      { value: "380", label: "2017/18 Wyscout checks", detail: "100% identity, date, and full-time score agreement against Wyscout event metadata.", sourceRef: "MODEL_REPORT.md:58" },
     ],
     limits: [
-      "The repository README still describes most modules as placeholders, but the later reviewed source contains implementations for several of those flows. The README status is out of date and should be reconciled before the product is described as production-ready.",
-      "This portfolio audit reviewed code and project documentation only. It did not connect to the live database, verify migrations, run the app against store data or confirm an operational deployment.",
-      "The documented database connection uses a privileged PostgreSQL role and does not rely on table-level Row Level Security; security therefore depends on server-only credentials and complete application-layer authorization.",
-      "The displayed dashboard is a sanitized capture. Customer, supplier, price, sales and stock values remain obscured; the screenshot does not verify the live deployment or current database state.",
+      "Historical research MVP — not a live match feed, not betting advice, and no betting-profitability simulation was run.",
+      "Neither the baseline nor the challenger predicted Draw as the top argmax class on 2025/26 confirmation (0.00% draw recall).",
+      "Only the 380 matches in 2017/18 have independent Wyscout reconciliation; the remaining 5,700 fixtures rely on structural audit checks.",
+      "2025/26 confirmation is now inspected; any further model iteration requires a fresh future holdout season.",
     ],
-    note: "Private source reviewed at commit 9007d96. The repository link is intentionally omitted. This dashboard capture is privacy-redacted and does not expose account identity or exact business metrics.",
+    note: "Screenshots display a hypothetical Arsenal vs Chelsea query dated 1 August 2026, past the 24 May 2026 training cutoff.",
   },
   {
-    slug: "commercelab", number: "02", title: "Commerce", titleAccent: "Lab", fullTitle: "CommerceLab", category: "E-commerce event analytics",
-    summary: "A local analytics workspace for exploring ecommerce events across shopping funnels, acquisition, retention, products and customer segments.",
-    status: "Runnable local portfolio project / source reviewed at the recorded commit",
-    role: "Solo author (Sachintha Wijekoon / sachiyacodes); designed the event contract, data-quality validator, BigQuery SQL examples, and Streamlit analytics modules.",
-    stack: ["Python", "Pandas", "Streamlit", "BigQuery SQL", "pytest"],
-    sourceCommit: "68d70a3d3c0f8dbcf5cbbd0024014b5eb1d8a81c", repo: commerceRepo,
+    slug: "retailpulse",
+    number: "02",
+    title: "Retail",
+    titleAccent: "Pulse",
+    fullTitle: "RetailPulse",
+    category: "Data Engineering · Analytics & Time-Series Forecasting",
+    templateTier: "data-ml-flagship",
+    accentHex: "#06B6D4",
+    badges: [
+      { label: "Synthetic data", tone: "warn" },
+      { label: "Audited", tone: "neutral" },
+    ],
+    summary: "A reproducible Python batch pipeline that cleans retail transactions, loads an atomic PostgreSQL star schema with 14 analytical SQL views, serves a Streamlit dashboard, and validates daily revenue baselines on an untouched temporal holdout.",
+    status: "v1.0.0 source release · hosted PostgreSQL & Docker CI verified",
+    role: "Personal portfolio project; repository commit history is under Sachintha Wijekoon / sachiyacodes.",
+    stack: ["Python", "Pandas", "PostgreSQL 16", "SQL", "Streamlit", "Docker"],
+    sourceCommit: "64a501a21cdd3b2d3db0f210f4eac6c2767f0079",
+    repo: retailRepo,
+    releaseUrl: `${retailRepo}/releases/tag/v1.0.0`,
+    releaseLabel: "v1.0.0 source",
+    sourceDocs: [
+      { label: "Delivery & real-UCI verification", href: `${retailRepo}/blob/64a501a21cdd3b2d3db0f210f4eac6c2767f0079/docs/verification.md` },
+      { label: "Forecasting methodology", href: `${retailRepo}/blob/64a501a21cdd3b2d3db0f210f4eac6c2767f0079/docs/forecasting.md` },
+      { label: "Architecture & SQL guide", href: `${retailRepo}/blob/64a501a21cdd3b2d3db0f210f4eac6c2767f0079/docs/architecture.md` },
+    ],
+    media: [
+      {
+        src: "/images/retailpulse/dashboard.png",
+        alt: "RetailPulse sales overview showing synthetic demo data, sales KPIs and product analysis",
+        caption: "Streamlit sales overview · seeded synthetic demo (£392,016.00 · 10,738 lines)",
+        width: 1440,
+        height: 1050,
+      },
+      {
+        src: "/images/retailpulse/dashboard-mobile.png",
+        alt: "RetailPulse responsive dashboard on a mobile viewport",
+        caption: "Mobile viewport (390×844) · synthetic demonstration dataset",
+        width: 390,
+        height: 844,
+      },
+    ],
+    flow: [
+      "Seeded demo generator or UCI XLSX/CSV input",
+      "Clean, reconcile exclusions & write SHA-256 manifest",
+      "Shared transactions.csv batch contract",
+      "Atomic PostgreSQL star schema + 14 SQL views",
+      "3 expanding folds + separate 14-day holdout forecast",
+    ],
+    problem: "Retail reporting often drifts when a dashboard, a SQL warehouse, and a forecasting script clean raw invoice lines differently. RetailPulse ties all three consumers to a single audited batch output with reconciled row exclusions and exact Decimal revenue checks.",
+    dataAndAudit: "Default repo execution uses a deterministic synthetic generator (10,738 cleaned rows, £392,016.00 revenue) so the project runs offline without database credentials. Independently, the pipeline and PostgreSQL warehouse were verified end-to-end on the public UCI Online Retail workbook (541,909 raw rows → 522,504 retained purchase lines, 19,405 excluded rows, £10,246,820.87 exact Decimal SQL reconciliation).",
+    approach: [
+      "The ingestion pipeline validates invoice lines, logs sequential exclusion counts in quality_report.json, records input/output SHA-256 hashes in manifest.json, and writes a canonically ordered transactions.csv.",
+      "An optional PostgreSQL loader replaces warehouse snapshots atomically inside a transaction and exposes 14 analytical views covering KPIs, daily/monthly growth, cohorts, market share, and product rankings.",
+      "Daily aggregate GBP revenue is evaluated across three non-overlapping expanding-window development folds (minimum 28 training days, 14-day horizon) comparing seasonal_naive (last 7 days) against weekday_mean (56-day weekday average) before scoring once on an untouched 14-day holdout.",
+    ],
+    decisions: [
+      {
+        title: "Single cleaned batch contract across Python and SQL",
+        detail: "Both Streamlit and the PostgreSQL star-schema loader consume the same cleaned transactions.csv, guaranteeing orders, customers, units, and Decimal revenue match identically.",
+      },
+      {
+        title: "Separate model selection from the final holdout",
+        detail: "Mean development-fold MAE selects weekday_mean; automated tests assert that mutating final holdout values cannot alter development scores or model choice.",
+      },
+      {
+        title: "Report null-safe WAPE instead of unstable MAPE",
+        detail: "Zero-sales calendar days make MAPE undefined; RetailPulse reports MAE, RMSE, and WAPE (returning JSON null only if all actuals are zero) with no fabricated confidence bands.",
+      },
+    ],
+    evidence: [
+      { value: "522,504", label: "Real UCI lines reconciled", detail: "Cleaned from 541,909 UCI rows; £10,246,820.87 matched exactly between CSV and PostgreSQL.", sourceRef: "docs/verification.md:40-50" },
+      { value: "32.07%", label: "UCI 14-day holdout WAPE", detail: "weekday_mean (£18,629/day MAE) vs seasonal_naive 35.13% WAPE (£20,412/day MAE).", sourceRef: "docs/verification.md:60-63" },
+      { value: "14", label: "PostgreSQL SQL views", detail: "Star schema, foreign keys, snapshot reload, and rollback verified on PostgreSQL 16/18.", sourceRef: "docs/verification.md:25,83" },
+      { value: "23 / 23", label: "CI tests + Docker health", detail: "Passed in GitHub Actions run 44109069269 with disposable PostgreSQL 16 and container checks.", sourceRef: "docs/verification.md:17,83" },
+    ],
+    limits: [
+      "All committed dashboard screenshots show seeded synthetic demo data (£392,016.00), not the UCI Online Retail run.",
+      "Forecasts cover aggregate daily positive GBP merchandise revenue only — not SKU demand, returns, profit, or calibrated prediction intervals.",
+      "Zero-filling missing calendar dates assumes extract completeness; the final day in UCI Online Retail ends at 12:50 and may be partial.",
+      "No native Power BI .pbix file or hosted cloud Streamlit deployment is supplied.",
+    ],
+    note: "Hosted CI verification is recorded at GitHub Actions run 44109069269; raw UCI customer data is not redistributed in the repo.",
+  },
+  {
+    slug: "ud-camera",
+    number: "03",
+    title: "UD",
+    titleAccent: "Camera",
+    fullTitle: "UD Camera",
+    category: "Software Engineering · Retail POS & Inventory (Private)",
+    templateTier: "software-flagship",
+    accentHex: "#F59E0B",
+    badges: [
+      { label: "Private", tone: "warn" },
+    ],
+    summary: "A private full-stack retail operations system connecting multi-branch camera-store inventory, supplier purchase orders, FIFO cost-batch tracking, POS invoicing, and database-enforced audit history.",
+    status: "Private source reviewed at commit 9007d96 · live deployment unverified",
+    role: "Private project owned under sachiyacodes; reviewed repository commits are authored by Sachintha Wijekoon.",
+    stack: ["Next.js 16", "TypeScript", "React 19", "Tailwind CSS v4", "Prisma 7", "Supabase Auth / PostgreSQL"],
+    sourceDocs: [],
+    sourceNote: "Private repository reviewed read-only at commit 9007d96. Public repository links, branch specifics, and store figures are intentionally omitted.",
+    media: [
+      {
+        src: "/images/ud-camera-dashboard-sanitized.png",
+        alt: "UD Camera dashboard screenshot with account identity, KPI values, and chart data obscured",
+        caption: "Approved dark-mode dashboard capture · identity and business metrics obscured",
+        width: 1818,
+        height: 865,
+      },
+    ],
+    flow: [
+      "Supabase Auth session & server role guard",
+      "Multi-location catalog & purchase-order stock batches",
+      "Sorted productId FOR UPDATE row locking",
+      "FIFO / manual cost-batch invoice depletion & snapshots",
+      "PL/pgSQL immutable invoices & append-only audit log",
+    ],
+    problem: "A retail store needs stock counts, supplier purchase costs, and checkout invoices to stay consistent under concurrent staff usage — where products change price over time, yet historical invoices and audit logs must never be silently altered.",
+    approach: [
+      "Classified strictly as full-stack software engineering (zero computer-vision or ML components). All database writes stay behind Next.js server routes/actions, service modules, and Prisma repositories with Zod validation and Decimal arithmetic.",
+      "Checkout runs inside a single database transaction: it generates an atomic invoice number, sorts line items by productId ascending to prevent deadlocks, locks product and branch-stock rows via SELECT ... FOR UPDATE, enforces minimum selling price floors, depletes StockBatch cost records (FIFO or manual selection), and snapshots item/warranty details.",
+      "Custom PostgreSQL triggers enforce financial record integrity below the application layer: invoice headers (except internal notes), invoice line items, and audit_logs reject UPDATE and DELETE statements at the database engine level.",
+    ],
+    decisions: [
+      {
+        title: "Deterministic FOR UPDATE lock ordering across stock and sales",
+        detail: "Sorting multi-item invoices by productId before acquiring row locks prevents concurrent checkouts from deadlocking, while uniform FOR UPDATE locking handles Stock In, Stock Out, and exact Stock Adjustments consistently.",
+      },
+      {
+        title: "Database-level invoice immutability & append-only audit triggers",
+        detail: "PL/pgSQL triggers (06_invoice_immutability.sql, 07_append_only_audit_log.sql) ensure neither an application bug nor direct SQL access can mutate finalized financial lines or erase audit history.",
+      },
+      {
+        title: "Batch-level cost traceability (FIFO + manual override)",
+        detail: "Purchase receipts create unit-cost batches; invoice allocation records exact batch consumption so cost history survives catalog edits.",
+      },
+      {
+        title: "Strict public privacy boundary",
+        detail: "Only one sanitized dashboard capture is published, with account identity, KPI figures, chart values, and dates blurred.",
+      },
+    ],
+    evidence: [
+      { value: "FIFO", label: "Batch cost allocation", detail: "Purchase batches depleted per invoice line with manual batch override validation.", sourceRef: "src/services/sales.service.ts:88-165" },
+      { value: "Atomic", label: "Deadlock-safe checkout", detail: "Single Prisma transaction with sorted productId FOR UPDATE locks and atomic counters.", sourceRef: "docs/SALES_ARCHITECTURE.md:14-24,70-90" },
+      { value: "Append-only", label: "PostgreSQL SQL triggers", detail: "Database triggers block updates/deletes on invoice_items and audit_logs.", sourceRef: "prisma/sql/06 & 07" },
+      { value: "Redacted", label: "Privacy-cleared capture", detail: "Real UI chrome shown with all store numbers and user identity obscured.", sourceRef: "public/images/ud-camera-dashboard-sanitized.png" },
+    ],
+    limits: [
+      "This portfolio audit inspected source code and SQL migrations at commit 9007d96 only; live store deployment and production database state are not verified here.",
+      "The private repository's older README still lists early placeholder milestones and lags behind the implemented services.",
+      "Application connections use a privileged server-side Postgres role without table-level Row Level Security, relying on server-only secrets and service-layer role guards.",
+    ],
+    note: "Private source repository is intentionally unlinked. No customer, supplier, or financial figures are disclosed.",
+  },
+  {
+    slug: "commercelab",
+    number: "04",
+    title: "Commerce",
+    titleAccent: "Lab",
+    fullTitle: "CommerceLab",
+    category: "Product Analytics · GA4 Event Streams",
+    templateTier: "breadth",
+    accentHex: "#60A5FA",
+    badges: [
+      { label: "Synthetic data", tone: "warn" },
+    ],
+    summary: "A reproducible ecommerce event analytics workspace validating GA4-shaped exports and exploring distinct-user shopping funnels, acquisition channels, retention cohorts, RFM segments, and statistical intervals.",
+    status: "v1.0.0 runnable local project · audited commit 68d70a3",
+    role: "Personal portfolio project; repository commit history is under Sachintha Wijekoon / sachiyacodes.",
+    stack: ["Python", "Pandas", "BigQuery SQL", "Streamlit", "pytest"],
+    sourceCommit: "68d70a3d3c0f8dbcf5cbbd0024014b5eb1d8a81c",
+    repo: commerceRepo,
+    releaseUrl: `${commerceRepo}/releases/tag/v1.0.0`,
+    releaseLabel: "v1.0.0 source",
     sourceDocs: [
       { label: "Architecture", href: `${commerceRepo}/blob/68d70a3d3c0f8dbcf5cbbd0024014b5eb1d8a81c/docs/architecture.md` },
       { label: "Data dictionary", href: `${commerceRepo}/blob/68d70a3d3c0f8dbcf5cbbd0024014b5eb1d8a81c/docs/data_dictionary.md` },
-      { label: "SQL extraction example", href: `${commerceRepo}/blob/68d70a3d3c0f8dbcf5cbbd0024014b5eb1d8a81c/sql/normalize_ga4_events.sql` },
+      { label: "GA4 SQL normalizer", href: `${commerceRepo}/blob/68d70a3d3c0f8dbcf5cbbd0024014b5eb1d8a81c/sql/normalize_ga4_events.sql` },
     ],
     media: [
-      { src: "/images/commercelab/dashboard.png", alt: "CommerceLab desktop dashboard showing funnel analysis and a synthetic-data disclosure", caption: "Running Streamlit dashboard / bundled deterministic simulated events", width: 1440, height: 1000 },
+      {
+        src: "/images/commercelab/dashboard.png",
+        alt: "CommerceLab desktop dashboard showing funnel analysis and a synthetic-data disclosure",
+        caption: "Streamlit funnel view · deterministic simulated dataset (5,757 rows · 585 users)",
+        width: 1440,
+        height: 1000,
+      },
+      {
+        src: "/images/commercelab/dashboard-mobile.png",
+        alt: "CommerceLab mobile viewport showing responsive KPI and funnel layout",
+        caption: "Mobile viewport (390×844) · bundled simulated events",
+        width: 390,
+        height: 844,
+      },
     ],
-    flow: ["Bundled CSV / optional GA4 BigQuery", "Normalize event rows", "Validate data quality", "Analytics and descriptive statistics", "Streamlit dashboard"],
-    problem: "Ecommerce event exports are difficult to interpret without a clear data contract and a way to inspect quality before looking at business questions.",
+    flow: [
+      "Bundled simulated CSV or optional GA4 BigQuery loader",
+      "Schema, timestamp, duplicate & null-ID validation gate",
+      "Event-item grain handling & currency filtering",
+      "Funnels, cohorts, RFM + Wilson/bootstrap 95% CIs",
+      "7-tab Streamlit analytics workspace",
+    ],
+    problem: "Raw event-item exports inflate counts when multi-item events, mixed currencies, or missing user IDs aren't validated before computing conversion funnels and spend metrics.",
     approach: [
-      "The dashboard accepts rows that follow a normalized event schema. A local deterministic CSV makes the project reproducible without a cloud account; a separate loader can query Google's public GA4 sample when credentials and a billing project are configured.",
-      "Validation reports dates, types, duplicates, null user identifiers and event counts. Invalid input blocks the dashboard rather than silently hiding data-quality issues.",
-      "Analytics are separated into funnel, acquisition, retention, product, RFM and descriptive-statistics modules, then presented in a filterable Streamlit interface.",
+      "Ingestion enforces a normalized event-item CSV contract and blocks dashboard rendering visibly if schema, numeric, duplicate, or user-ID checks fail.",
+      "Includes parameterized BigQuery SQL queries (@currency required on monetary aggregations) alongside Python analytics modules for funnels, acquisition, monthly cohorts, RFM segmentation, Wilson 95% conversion intervals, and a 2,000-draw seeded bootstrap for mean customer spend.",
     ],
     decisions: [
-      { title: "Local first, cloud optional", detail: "The bundled simulated events support an offline demo. BigQuery access is a deliberate opt-in path that can incur query charges." },
-      { title: "Treat the data grain explicitly", detail: "A normalized row is an event-item pair. An item event can have multiple rows, so row totals are not the same as event or user totals." },
-      { title: "Keep synthetic experiments separate", detail: "The A/B tab generates seeded synthetic assignments and demonstrates a two-sided proportion test. It is not observed experiment evidence." },
+      {
+        title: "Offline deterministic demo first, BigQuery opt-in",
+        detail: "Seed 20261115 generates 5,757 reproducible rows locally with zero cloud billing; Google's public GA4 BigQuery dataset remains an explicit opt-in loader.",
+      },
+      {
+        title: "Explicit event-item grain & distinct-user funnel counts",
+        detail: "One multi-item purchase creates multiple rows, so stage reach counts distinct user_pseudo_id values rather than row totals.",
+      },
+      {
+        title: "Quarantine synthetic A/B simulation",
+        detail: "The A/B tab labels its seeded randomized assignment and two-sided z-test strictly as an educational module, never real experiment evidence.",
+      },
     ],
     querySample: {
-      title: "Count reach at each funnel stage",
+      title: "Distinct-user reach per shopping funnel stage",
+      lang: "sql",
       sql: "WITH counts AS (\n  SELECT event_name, COUNT(DISTINCT user_pseudo_id) AS users\n  FROM `project.dataset.commercelab_events`\n  WHERE event_name IN ('session_start','view_item','add_to_cart','begin_checkout','purchase')\n  GROUP BY event_name\n)\nSELECT event_name, users\nFROM counts;",
-      explanation: "Distinct users prevent repeated events from inflating a stage's reach. The project's full query adds a fixed stage order and uses LAG to compare adjacent stage counts.",
+      explanation: "Counting DISTINCT user_pseudo_id prevents repeated item views from inflating stage reach. The full SQL file adds fixed stage ordering and LAG() step conversion.",
       sourceHref: `${commerceRepo}/blob/68d70a3d3c0f8dbcf5cbbd0024014b5eb1d8a81c/sql/funnel.sql`,
     },
     evidence: [
-      { value: "5,757", label: "Filtered demo rows", detail: "Bundled deterministic simulated data; this is not observed store traffic." },
-      { value: "585", label: "Demo visitors", detail: "Distinct users in the documented sample run, not real customers." },
-      { value: "Offline", label: "Default run mode", detail: "Bundled simulated data runs locally without cloud credentials." },
+      { value: "5,757", label: "Simulated event-item rows", detail: "Deterministic seed 20261115 local sample validated by scripts/validate_demo.py.", sourceRef: "docs/verification.md:9" },
+      { value: "585", label: "Distinct demo visitors", detail: "145 purchasing users (24.8% visitor conversion with Wilson 95% bounds).", sourceRef: "docs/verification.md:9" },
+      { value: "9 / 9", label: "pytest checks + Ruff", detail: "Covers schema validation, currency filtering, and statistical intervals across 7 UI tabs.", sourceRef: "docs/verification.md:7-11" },
     ],
     limits: [
-      "The bundled CSV is simulated and must not be presented as Google's GA4 sample or as a real business result.",
-      "Funnel stages count distinct users independently; event sequence and session paths are not reconstructed.",
-      "The sample's first-user traffic source fields are not reliable modern session attribution. Currency values are filtered, not converted.",
-      "The Wilson interval and bootstrap are descriptive; missing events, selection bias and tracking errors remain possible.",
+      "Bundled CSV is deterministic simulated data, not Google's GA4 public sample or real store traffic.",
+      "Funnel counts measure independent stage reach by distinct user, not strictly ordered session journeys.",
+      " Monetary queries filter by single currency code rather than applying FX conversion rates.",
     ],
-    note: "Source commit 68d70a3 / image and method notes are tied to that reviewed checkout.",
   },
   {
-    slug: "touchline", number: "03", title: "Touch", titleAccent: "line", fullTitle: "Touchline", category: "Historical football research",
-    summary: "A research MVP that turns earlier Premier League results into home-win, draw and away-win probabilities, with model evidence and uncertainty visible beside the prediction.",
-    status: "Local research MVP / no public deployment configured",
-    role: "Solo author (Sachintha Wijekoon / sachiyacodes); implemented the fixture audit pipeline, chronological feature builder, promotion-gate evaluation, and Next.js + FastAPI interface.",
-    stack: ["Next.js", "TypeScript", "FastAPI", "scikit-learn", "NumPy / SciPy"],
-    sourceCommit: "8f472cc6cc114b0a4b70121323d67a897d7a299c", repo: touchlineRepo,
-    sourceDocs: [
-      { label: "Reproducibility guide", href: `${touchlineRepo}/blob/8f472cc6cc114b0a4b70121323d67a897d7a299c/docs/REPRODUCIBILITY.md` },
-      { label: "Model report", href: `${touchlineRepo}/blob/8f472cc6cc114b0a4b70121323d67a897d7a299c/MODEL_REPORT.md` },
-      { label: "Data sources and licenses", href: `${touchlineRepo}/blob/8f472cc6cc114b0a4b70121323d67a897d7a299c/DATA_SOURCES.md` },
+    slug: "landrop",
+    number: "05",
+    title: "Lan",
+    titleAccent: "Drop",
+    fullTitle: "LanDrop",
+    category: "Desktop Software · Local-Network File Streaming",
+    templateTier: "breadth",
+    accentHex: "#A78BFA",
+    badges: [
+      { label: "Prerelease", tone: "warn" },
     ],
-    media: [
-      { src: "/images/touchline/dashboard.png", alt: "Touchline hypothetical Arsenal versus Chelsea probability view with historical-data warnings", caption: "Hypothetical fixture interface / data snapshot ends 24 May 2026", width: 1440, height: 1040 },
-      { src: "/images/touchline/evaluation.png", alt: "Touchline confirmation report showing the baseline-retained decision and model metrics", caption: "Locked confirmation summary / challenger did not replace the baseline", width: 1160, height: 710 },
-      { src: "/images/touchline/dashboard-mobile.png", alt: "Touchline responsive mobile dashboard with historical-results and uncertainty caveats", caption: "Responsive mobile capture / hypothetical fixture, not a live forecast", width: 390, height: 1500 },
-    ],
-    flow: ["Versioned historical results", "Checksum and fixture audit", "Earlier-date features", "Chronological evaluation", "Promotion gates", "FastAPI and Next.js"],
-    problem: "A model score alone does not show whether a sports prediction is reproducible, calibrated or safe to interpret. Touchline makes the data timeline and model-selection evidence part of the product.",
-    approach: [
-      "The pipeline verifies pinned source bytes and records fixture-date corrections before creating features. For a match day, every fixture receives features before that day's results are added to history.",
-      "Development and later-season confirmation are separated. A challenger has to pass recorded promotion gates before it can replace the serving baseline.",
-      "The web dashboard and FastAPI service expose hypothetical outcome probabilities alongside the snapshot cutoff, model metadata, calibration evidence and limitations.",
-    ],
-    decisions: [
-      { title: "Use chronological evaluation", detail: "Training and evaluation move forward through time. Random splits would let later-season patterns leak into earlier evaluation." },
-      { title: "Keep the baseline when gates fail", detail: "The challenger improved log loss but missed other locked confirmation criteria. The audited baseline remains the active serving model." },
-      { title: "Show uncertainty and stale-data boundaries", detail: "The interface says when the historical snapshot ends and that probabilities describe uncertainty, not certainty." },
-    ],
-    evidence: [
-      { value: "6,080", label: "Historical matches", detail: "Real EPL results spanning 2010/11 through 24 May 2026." },
-      { value: "66", label: "Fixture dates repaired", detail: "Corrections are recorded per fixture; raw source bytes remain unchanged." },
-      { value: "380", label: "Independent checks", detail: "2025/26 matches reconciled with Wyscout metadata without date or score conflicts." },
-      { value: "47.63%", label: "Baseline accuracy", detail: "Confirmation accuracy on 380 matches; challenger scored 47.11%. Neither selected draws as most likely (0% draw recall)." },
-    ],
-    limits: [
-      "This is a historical research tool, not live fixture data, betting advice or a claim of guaranteed accuracy.",
-      "The challenger did not pass all promotion gates; the baseline remains active. Accuracy alone does not summarize calibration or uncertainty.",
-      "Only 380 matches received independent Wyscout reconciliation; the other 5,700 have structural validation, not independent confirmation.",
-      "Current schedules, injuries, lineups, odds and current xG feeds are not part of the project.",
-    ],
-    note: "The desktop and mobile captures show a hypothetical Arsenal–Chelsea fixture dated 1 August 2026, beyond the 24 May 2026 data snapshot.",
-  },
-  {
-    slug: "retailpulse", number: "04", title: "Retail", titleAccent: "Pulse", fullTitle: "RetailPulse", category: "Retail data pipeline and analytics",
-    summary: "A reproducible batch pipeline that turns transaction lines into sales, product and customer analysis, with optional PostgreSQL reporting and time-aware aggregate revenue forecasts.",
-    status: "Runnable local batch demo / synthetic default dataset",
-    role: "Solo author (Sachintha Wijekoon / sachiyacodes); built the batch cleaning pipeline, PostgreSQL star-schema snapshot loader, 14 analytical SQL views, and expanding-window forecast validation.",
-    stack: ["Python", "Pandas", "PostgreSQL", "SQL", "Streamlit"],
-    sourceCommit: "64a501a21cdd3b2d3db0f210f4eac6c2767f0079", repo: retailRepo,
-    sourceDocs: [
-      { label: "Architecture", href: `${retailRepo}/blob/64a501a21cdd3b2d3db0f210f4eac6c2767f0079/docs/architecture.md` },
-      { label: "Forecasting method", href: `${retailRepo}/blob/64a501a21cdd3b2d3db0f210f4eac6c2767f0079/docs/forecasting.md` },
-      { label: "SQL guide", href: `${retailRepo}/blob/64a501a21cdd3b2d3db0f210f4eac6c2767f0079/docs/sql-guide.md` },
-    ],
-    media: [
-      { src: "/images/retailpulse/dashboard.png", alt: "RetailPulse sales overview showing synthetic demo data, sales KPIs and product analysis", caption: "Sales overview / seeded synthetic transactions", width: 1440, height: 1050 },
-      { src: "/images/retailpulse/dashboard-mobile.png", alt: "RetailPulse responsive dashboard on a mobile viewport", caption: "Mobile dashboard capture / synthetic demonstration data", width: 390, height: 844 },
-    ],
-    flow: ["Seeded generator or explicit CSV/XLSX", "Clean, validate and record provenance", "Transaction outputs", "Forecast validation", "Dashboard and optional PostgreSQL star schema"],
-    problem: "Retail analysis often breaks when the same cleaned transactions are interpreted differently by a dashboard, a forecast and a warehouse. RetailPulse keeps those paths tied to one reproducible batch output.",
-    approach: [
-      "A Python pipeline maps and cleans generated or imported transactions, reconciles exclusion counts, writes stable outputs and records input/output hashes.",
-      "The Streamlit dashboard reads those outputs. An optional loader writes a PostgreSQL star schema and SQL views in one transaction, so reloads replace a snapshot rather than append duplicates.",
-      "Forecasting aggregates positive merchandise purchase revenue by day and uses expanding-window development folds before a separate final holdout.",
-    ],
-    decisions: [
-      { title: "One cleaned output, multiple readers", detail: "The dashboard and warehouse consume the same cleaned transaction file, making business metrics easier to reconcile." },
-      { title: "Time-aware baseline models", detail: "Seasonal-naive and weekday-mean forecasts use earlier observations only. The final holdout does not select the model." },
-      { title: "Keep the database optional", detail: "The default synthetic demo can run without PostgreSQL; the warehouse path demonstrates schema, SQL and transactional loading separately." },
-    ],
-    evidence: [
-      { value: "14", label: "Analytics views", detail: "Reusable PostgreSQL views cover retail business questions." },
-      { value: "3 + 1", label: "Forecast evaluation windows", detail: "Three expanding development folds and one separate final holdout at the documented default horizon." },
-      { value: "1", label: "Shared transaction output", detail: "Dashboard and optional warehouse consume the same cleaned batch data." },
-    ],
-    limits: [
-      "The dashboard capture uses seeded synthetic data. It is not retailer performance or evidence from UCI Online Retail.",
-      "Forecasts describe daily aggregate positive merchandise revenue in GBP, not SKU demand, profit, returns, inventory or guaranteed cash receipts.",
-      "Filling missing dates with zero assumes the source extract is complete. Missing extracts violate that assumption.",
-      "No native Power BI `.pbix` or production deployment is supplied or verified.",
-    ],
-    note: "The repository reports hosted CI for its recorded source commit; any new release should be checked against its current verification report.",
-  },
-  {
-    slug: "landrop", number: "05", title: "Lan", titleAccent: "Drop", fullTitle: "LanDrop", category: "Windows desktop / local-network transfer",
-    summary: "A Windows desktop application for direct peer-to-peer file transfer over a local network, with discovery, bounded streaming, transfer history and receive controls.",
-    status: "v2.0.1-rc.1 prerelease / physical-device gates remain",
-    role: "Primary author (Sachintha Wijekoon), with GitHub Copilot coding-agent commits recorded in repository history across protocol hardening and regression checks.",
-    stack: ["C#", "WPF", ".NET 10", "TCP / UDP", "LZ4"],
-    sourceCommit: "3ab0a35b6822a7b08a72f6d7374f7f211044d47e", repo: landropRepo,
+    summary: "A Windows C# / WPF desktop application for peer-to-peer LAN file and folder transfer using UDP subnet discovery, pipelined TCP chunk streaming, selective LZ4 compression, and bounded receive-safety checks.",
+    status: "v2.0.1-rc.1 prerelease · physical two-PC & WiFi Direct hardware checks pending",
+    role: "Primary repository author Sachintha Wijekoon; repository commit history also records GitHub Copilot coding-agent commits.",
+    stack: ["C#", "WPF", ".NET 10", "TCP / UDP Sockets", "LZ4"],
+    sourceCommit: "3ab0a35b6822a7b08a72f6d7374f7f211044d47e",
+    repo: landropRepo,
+    releaseUrl: `${landropRepo}/releases/tag/v2.0.1-rc.1`,
+    releaseLabel: "v2.0.1-rc.1 prerelease",
     sourceDocs: [
       { label: "Release verification gates", href: `${landropRepo}/blob/3ab0a35b6822a7b08a72f6d7374f7f211044d47e/docs/release-verification.md` },
-      { label: "Release assets", href: `${landropRepo}/releases` },
-      { label: "Current README", href: `${landropRepo}/blob/3ab0a35b6822a7b08a72f6d7374f7f211044d47e/README.md` },
+      { label: "Current README & security notes", href: `${landropRepo}/blob/3ab0a35b6822a7b08a72f6d7374f7f211044d47e/README.md` },
+      { label: "GitHub Releases", href: `${landropRepo}/releases` },
     ],
-    media: [
-      { src: "/images/landrop/protocol-flow.svg", alt: "LanDrop architectural protocol diagram showing UDP peer discovery on port 55002 and bounded 4 MiB TCP streaming on port 55001", caption: "System architecture diagram / audited v2.0.1-rc.1 protocol (no UI capture fabricated)", width: 1440, height: 900, unoptimized: true },
+    media: [],
+    flow: [
+      "UDP 55002 subnet broadcast discovery",
+      "Single-connection TCP 55001 receiver gate",
+      "ArrayPool<byte> 4 MiB chunks + selective LZ4",
+      "30s handshake/payload timeouts & idle pause support",
+      "64-bit streaming corruption checksum & history log",
     ],
-    flow: ["UDP peer discovery", "Select trusted device", "TCP streaming sender", "Bounded receive and file reconstruction", "Checksum verification and history"],
-    problem: "Moving large files between nearby Windows PCs should not require a cloud upload or an account, while receive-side behavior still needs explicit bounds and cancellation handling.",
+    problem: "Transferring multi-gigabyte files between nearby Windows machines shouldn't require cloud uploads, while the receiving socket still needs strict memory bounds, timeout guards, and safe cancellation.",
     approach: [
-      "LanDrop discovers peers on the local subnet and streams files or folder trees over TCP. The WPF desktop interface coordinates sender, receiver, discovery and transfer-history services.",
-      "The receiver limits control frames and chunks, applies handshake and payload timeouts, handles duplicate names, and can cancel a partial file while retaining earlier completed files.",
-      "Compression is applied to eligible data blocks and bypassed for common already-compressed formats; pooled buffers avoid retaining entire files in memory.",
+      "Discovers local peers via multi-adapter UDP broadcast beacons and streams files or nested directories over TCP using ArrayPool<byte>.Shared buffers so whole files are never loaded into RAM.",
+      "Applies pure-C# LZ4 block compression to compressible files while bypassing pre-compressed extensions (.mp4, .zip, .png), and runs dependency-free loopback regression checks (LanDrop.Checks) in Windows GitHub Actions.",
     ],
     decisions: [
-      { title: "Stream rather than buffer entire files", detail: "Files and nested folders are transferred in bounded chunks, so the app does not need to load a complete large file into memory." },
-      { title: "Bound receive work", detail: "The documented receiver allows one incoming connection, caps control and data payload sizes, and times out handshake and payload reads." },
-      { title: "Separate integrity from security", detail: "The streaming checksum can detect accidental corruption. It is not a cryptographic authenticity check and does not encrypt the connection." },
+      {
+        title: "Strict receive-side memory and connection bounds",
+        detail: "Caps control frames at 64 KiB (PIN responses at 128 B), raw/decompressed chunks at 4 MiB, and enforces single-connection acceptance with 30-second handshake/payload read timeouts.",
+      },
+      {
+        title: "Pause-friendly inter-frame idle behavior",
+        detail: "Once accepted, waiting between frames has no idle timeout so either peer can pause and resume; cancelling deletes only the active partial file while preserving earlier completed batch files.",
+      },
+      {
+        title: "Honest separation of corruption checks from cryptography",
+        detail: "The 64-bit streaming checksum catches accidental bit corruption; README and UI notes state clearly that TCP traffic and optional PINs are plaintext over trusted LAN.",
+      },
     ],
     evidence: [
-      { value: "TCP 55001", label: "Transfer channel", detail: "Configurable local-network file streaming port." },
-      { value: "UDP 55002", label: "Discovery channel", detail: "Configurable local subnet peer-discovery port." },
-      { value: "4 MiB", label: "Raw/decompressed chunk cap", detail: "Documented receive bound; control payload cap is 64 KiB." },
-      { value: "30 sec", label: "Handshake and payload timeout", detail: "Waiting for the next frame after acceptance has no idle timeout, supporting pause/resume." },
+      { value: "TCP 55001", label: "Streaming transfer port", detail: "Paired with UDP 55002 subnet peer discovery (both user-configurable).", sourceRef: "README.md:112-115" },
+      { value: "4 MiB", label: "Raw/decompressed chunk cap", detail: "Control payloads capped at 64 KiB; pooled buffers prevent unbounded allocations.", sourceRef: "StreamExtensions.cs:19-20" },
+      { value: "30 sec", label: "Handshake & read timeout", detail: "Verified by automated loopback checks in tests/LanDrop.Checks.", sourceRef: "FileReceiver.cs:36" },
     ],
     limits: [
-      "The v2.0.1-rc.1 release remains a prerelease. Two physical PCs, WiFi Direct hardware, mixed-version peers and packaged GUI behavior still need manual verification.",
-      "File contents and the optional PIN travel in plaintext over TCP. Use trusted peers on a trusted LAN; the PIN does not encrypt or verify peer identity.",
-      "The checksum detects accidental corruption only. No reproducible multi-gigabyte throughput or memory benchmark is committed.",
-      "The application is unsigned, and a checksum does not prove publisher identity.",
+      "v2.0.1-rc.1 is an unsigned Windows prerelease; two physical PCs, WiFi Direct hardware, and mixed-version peers still require manual verification.",
+      "Plaintext TCP transport — no TLS/end-to-end encryption or cryptographic peer authentication.",
+      "No committed multi-gigabyte hardware throughput benchmark is claimed.",
+      "No verified live WPF application screenshot is committed in the repository yet (presented without fabricated UI).",
     ],
-    note: "No live Windows GUI capture was committed in the reviewed checkout; the diagram above documents the audited v2.0.1-rc.1 UDP discovery and bounded TCP streaming protocol directly from source.",
   },
   {
-    slug: "kdu-academic-advisor", number: "06", title: "Academic", titleAccent: "Advisor", fullTitle: "KDU Academic Advisor", category: "Group project / educational prototype",
-    summary: "A decision-support prototype that combines prerequisite rules, academic fit and interests to explain possible specialization and course pathways.",
-    status: "Working academic prototype / hosted demo linked from source README",
-    role: "Contributor & repository maintainer — KDU IT3182 Essentials of AI, Group 22 collaborative team project.",
-    stack: ["Python", "FastAPI", "React / Vite", "SQLite", "scikit-learn"],
-    sourceCommit: "56ccf41ac97b3cc192760d9c3a0200eb5a72f707", repo: advisorRepo,
+    slug: "kdu-academic-advisor",
+    number: "06",
+    title: "Academic",
+    titleAccent: "Advisor",
+    fullTitle: "KDU Academic Advisor",
+    category: "Group Prototype · Explainable Decision Support",
+    templateTier: "breadth",
+    accentHex: "#818CF8",
+    badges: [
+      { label: "Group project", tone: "neutral" },
+      { label: "Synthetic data", tone: "warn" },
+    ],
+    summary: "An explainable academic advising prototype built by KDU Group 22 that combines hard prerequisite rules, renormalized subject-area fit, and 13-dimension cosine interest alignment.",
+    status: "Working educational prototype · live Vercel demo verified",
+    role: "KDU IT3182 Essentials of AI, Group 22 collaborative project; individual task division is not specified in the public README.",
+    stack: ["Python", "FastAPI", "React / Vite", "SQLite"],
+    sourceCommit: "56ccf41ac97b3cc192760d9c3a0200eb5a72f707",
+    repo: advisorRepo,
     demo: "https://magical-carson-gamma.vercel.app",
     sourceDocs: [
-      { label: "Release readiness and disclosures", href: `${advisorRepo}/blob/56ccf41ac97b3cc192760d9c3a0200eb5a72f707/docs/release-readiness.md` },
-      { label: "Group source repository", href: `${advisorRepo}/tree/56ccf41ac97b3cc192760d9c3a0200eb5a72f707` },
+      { label: "AI methodology", href: `${advisorRepo}/blob/56ccf41ac97b3cc192760d9c3a0200eb5a72f707/docs/ai_methodology.md` },
+      { label: "Release readiness & disclosures", href: `${advisorRepo}/blob/56ccf41ac97b3cc192760d9c3a0200eb5a72f707/docs/release-readiness.md` },
     ],
     media: [
-      { src: "/images/advisor/dashboard.png", alt: "KDU Academic Advisor academic profile step with illustrative study options", caption: "Academic profile step / demonstration options, not a real student record", width: 1023, height: 966 },
+      {
+        src: "/images/advisor/dashboard.png",
+        alt: "KDU Academic Advisor academic profile step with illustrative study options",
+        caption: "Deployed React prototype · academic profile & student archetypes A–F",
+        width: 1023,
+        height: 966,
+      },
     ],
-    flow: ["Academic profile and completed courses", "Prerequisite and stage rules", "Academic-fit score", "Interest alignment", "Explainable course and specialization suggestions"],
-    problem: "Students need to see how completed courses, prerequisite rules, academic stage and personal interests affect possible study directions, without treating a recommendation as an official academic decision.",
+    flow: [
+      "Student stage, completed marks & interests",
+      "Explicit prerequisite & credit-stage rules",
+      "Renormalized subject-area academic fit (70%)",
+      "13-dimension cosine interest alignment (30%)",
+      "Explainable specialization & course pathways",
+    ],
+    problem: "Students comparing IT specializations need to see how completed prerequisites, grades, and subject interests drive a suggestion — without opaque black-box scores or missing-data penalties.",
     approach: [
-      "The backend validates the profile, recalculates grades and GPA, and reads course metadata from the bundled catalog. CSV files are the configuration source and seed the SQLite database.",
-      "Explicit rules determine prerequisite satisfaction and stage eligibility. Weighted academic-fit and cosine-based interest scores are combined into a final recommendation.",
-      "A decision-tree model trained on synthetic data is shown as an experimental cross-check; it does not replace the core recommendation engine.",
+      "CSV course catalogs seed SQLite; FastAPI validates student profiles, enforces hard prerequisite and stage rules, and computes a configurable 70/30 hybrid score combining renormalized academic fit with 13-dimensional cosine interest similarity.",
+      "Includes a synthetic-data decision tree exported to JSON strictly as an educational secondary cross-check rather than the primary recommender.",
     ],
     decisions: [
-      { title: "Rules first for requirements", detail: "Prerequisites and academic-stage eligibility are explicit rules, so a user can inspect why a course is available now, later or low priority." },
-      { title: "Do not turn missing grades into zero", detail: "Subject-area weights are renormalized when a profile has no data for an area, avoiding a false penalty for missing information." },
-      { title: "Keep machine learning in a secondary role", detail: "The synthetic-data decision tree is an educational cross-check only; the rule and scoring engine remains the source of recommendations." },
+      {
+        title: "Hard rules before weighted scoring",
+        detail: "Prerequisite and stage eligibility remain deterministic rules so the UI can explain exactly why a module is Recommended Now, Later, or Low Priority.",
+      },
+      {
+        title: "Renormalize missing subject areas instead of zeroing",
+        detail: "Unattempted subject areas have their weights renormalized rather than treated as zero marks, tested explicitly via limited-evidence Student Archetype E.",
+      },
+      {
+        title: "Keep synthetic ML tree secondary",
+        detail: "Because training profiles are synthetic, the decision tree is surfaced only as an auxiliary cross-check.",
+      },
     ],
     evidence: [
-      { value: "70 / 30", label: "Default score mix", detail: "Academic fit and interest alignment; configurable prototype defaults, not a sourced institutional policy." },
-      { value: "13", label: "Interest dimensions", detail: "Shared subject-area taxonomy used by student and specialization interest vectors." },
-      { value: "Group 22", label: "Project attribution", detail: "KDU IT3182 Essentials of AI group prototype." },
+      { value: "70 / 30", label: "Hybrid score default", detail: "Configurable academic-fit vs cosine interest-alignment combination.", sourceRef: "docs/ai_methodology.md:150-154" },
+      { value: "13 dims", label: "Canonical subject taxonomy", detail: "Shared vector space across courses, student interests, and specializations.", sourceRef: "docs/ai_methodology.md:117" },
+      { value: "Group 22", label: "Collaborative attribution", detail: "KDU IT3182 Essentials of AI team prototype with live hosted demo.", sourceRef: "README.md:3,45" },
     ],
     limits: [
-      "The curriculum, grading scale and graduation rules are illustrative and may not match current official KDU policy.",
-      "Recommendations are decision support, not guaranteed outcomes or a replacement for official academic guidance.",
-      "The project has no selected license. Contributors must agree on reuse and distribution before the work is relicensed or redistributed.",
-      "Individual contributions within Group 22 are not separated in the public README; this portfolio keeps the group attribution visible.",
+      "Curriculum rules and grading scales are illustrative and not official KDU academic advising policy.",
+      "No open-source license has been selected yet; contributor agreement is required before redistribution.",
+      "Individual feature allocation across Group 22 members is not documented in the repository README.",
     ],
-    note: "The screenshot contains demonstration options only. The linked demo may change independently of the captured image.",
   },
 ];
 

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-
 import { ProjectIndex } from "@/components/ProjectIndex";
-import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 
 const hasSiteUrl = Boolean(process.env.SITE_URL);
 
 export const metadata: Metadata = {
-  title: "Selected Work | Sachintha Wijekoon",
-  description: "A selected archive of analytics, software and research projects by Sachintha Wijekoon.",
+  title: "Projects & Case Studies — Sachintha Wijekoon",
+  description:
+    "All six machine-learning, analytics, software-engineering, and collaborative projects by Sachintha Wijekoon.",
   alternates: hasSiteUrl ? { canonical: "/work" } : undefined,
   openGraph: {
-    title: "Selected Work | Sachintha Wijekoon",
-    description: "A selected archive of analytics, software and research projects by Sachintha Wijekoon.",
+    title: "Projects & Case Studies — Sachintha Wijekoon",
+    description:
+      "All six machine-learning, analytics, software-engineering, and collaborative projects by Sachintha Wijekoon.",
     url: hasSiteUrl ? "/work" : undefined,
     type: "website",
   },
@@ -20,18 +21,23 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <main className="work-page">
+    <div className="min-h-screen bg-bg text-text">
       <SiteHeader />
-      <section className="work-index shell" aria-labelledby="work-title">
-        <div className="chapter-label"><span>01</span><span className="chapter-label__rule" /><span>PROJECT ARCHIVE</span><span className="chapter-label__year">2024 - 2026</span></div>
-        <div className="work-index__intro">
-          <p className="hero__eyebrow"><span className="eyebrow-dot" /> SELECTED PROJECTS / FIELD NOTES</p>
-          <h1 id="work-title">Work in <em>progress.</em></h1>
-          <p>Experiments, systems and research, each shaped by a practical question and the evidence available to answer it.</p>
-        </div>
+      <main id="main-content" className="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
+        <header className="mb-10 max-w-2xl">
+          <p className="font-mono text-sm tracking-wider text-emerald-400 uppercase">
+            Project Index · 2024 – 2026
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-text sm:text-4xl">
+            All projects &amp; case studies
+          </h1>
+          <p className="mt-3 text-base text-text-muted">
+            Filter by Machine Learning, Analytics, Software Engineering, or Group work. Every project carries explicit provenance and scope badges.
+          </p>
+        </header>
         <ProjectIndex />
-      </section>
+      </main>
       <SiteFooter />
-    </main>
+    </div>
   );
 }

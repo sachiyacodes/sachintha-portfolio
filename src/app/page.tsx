@@ -1,12 +1,11 @@
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import { BentoWorkGrid } from "@/components/BentoWorkGrid";
 import { Reveal } from "@/components/Reveal";
-import { HeroScrollEffects } from "@/components/HeroScrollEffects";
-import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ProjectSpotlight } from "@/components/ProjectSpotlight";
-import { ProjectMotionLink } from "@/components/ProjectMotionLink";
+import { SiteHeader } from "@/components/SiteHeader";
+import { TechStackMatrix } from "@/components/TechStackMatrix";
+import { ButtonLink, Card, Section } from "@/components/ui/primitives";
 import { projects } from "@/data/projects";
 
 const siteUrl = process.env.SITE_URL;
@@ -26,13 +25,15 @@ const personJsonLd = {
     name: "General Sir John Kotelawala Defence University",
   },
   knowsAbout: [
-    "TypeScript",
-    "Next.js",
     "Python",
     "SQL",
+    "scikit-learn",
+    "BigQuery",
     "PostgreSQL",
-    "Data Analytics",
-    "Statistical Modeling",
+    "Data Science",
+    "Machine Learning",
+    "Next.js",
+    "TypeScript",
     "C# / .NET",
   ],
   sameAs: [
@@ -41,166 +42,148 @@ const personJsonLd = {
   ],
 };
 
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <span className="arrow" aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
-}
-
-function CameraStudy() {
-  return (
-    <Image
-      className="ud-camera-screenshot"
-      src="/images/ud-camera-dashboard-sanitized.png"
-      alt="UD Camera dashboard with account identity and business figures obscured"
-      width={1818}
-      height={865}
-      sizes="(max-width: 640px) 92vw, (max-width: 900px) 58vw, 880px"
-    />
-  );
-}
+/* Every metric below has an exact repository source documented in docs/phase0/02-evidence-and-assets.md */
+const credibilityFacts = [
+  {
+    value: "6,080",
+    label: "Audited EPL fixtures modeled",
+    source: "Touchline · MODEL_REPORT.md:7",
+  },
+  {
+    value: "522,504",
+    label: "UCI retail rows SQL-reconciled",
+    source: "RetailPulse · verification.md:43",
+  },
+  {
+    value: "14",
+    label: "PostgreSQL star-schema views",
+    source: "RetailPulse · sql/analytics.sql",
+  },
+  {
+    value: "4",
+    label: "Tagged public GitHub releases",
+    source: "CommerceLab, RetailPulse, Touchline, LanDrop",
+  },
+];
 
 export default function Home() {
   return (
-    <main>
+    <div className="min-h-screen bg-bg text-text">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <SiteHeader />
 
-      <section className="hero shell" id="top" aria-labelledby="hero-title">
-        <HeroScrollEffects />
-        <div className="hero__layout">
-          <div className="hero__copy">
-            <div className="hero__eyebrow"><span className="eyebrow-dot" /> DATA SCIENCE <span>·</span> SOFTWARE</div>
-            <h1 className="hero__title" id="hero-title">
-              <span className="hero__line"><span>I build software</span></span>
-              <span className="hero__line hero__line--last"><span>and <em>data products.</em></span></span>
-            </h1>
-            <div className="hero__bottom">
-              <p className="hero__position">Data Science &amp; Business Analytics undergraduate at KDU.</p>
-              <p className="hero__intro">I build retail operations software, reproducible analytics and historical prediction tools with TypeScript, Python and SQL.</p>
-              <div className="hero__links">
-                <Link className="text-link" href="/work">Explore projects <Arrow /></Link>
-                <a className="text-link text-link--quiet" href="https://github.com/sachiyacodes" target="_blank" rel="noreferrer">GitHub <Arrow diagonal /></a>
-                <a className="text-link text-link--quiet" href="mailto:sachiyaonyt@gmail.com">Email <Arrow diagonal /></a>
+      <main id="main-content">
+        {/* Hero */}
+        <section
+          aria-labelledby="hero-heading"
+          className="relative overflow-hidden border-b border-white/[0.08]"
+        >
+          <div className="hero-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute -top-28 left-1/2 h-72 w-[620px] -translate-x-1/2 rounded-full bg-emerald-500/[0.08] blur-3xl"
+            aria-hidden="true"
+          />
+
+          <div className="relative mx-auto w-full max-w-[1200px] px-4 pt-14 pb-16 sm:px-6 md:pt-20 md:pb-24">
+            <Reveal>
+              <p className="font-mono text-sm tracking-wider text-emerald-400 uppercase">
+                Sachintha Wijekoon · Data Science &amp; ML @ KDU
+              </p>
+
+              <h1
+                id="hero-heading"
+                className="mt-4 max-w-4xl font-sans text-[clamp(2.35rem,6vw,4.75rem)] leading-[1.06] font-bold tracking-[-0.035em] text-text"
+              >
+                I build models that survive out-of-time tests — and the software to use them.
+              </h1>
+
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-text-muted sm:text-lg">
+                From walk-forward Premier League probability models across 6,080 matches to PostgreSQL retail forecasting pipelines and transactional Next.js systems.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <ButtonLink href="#featured-work" variant="primary">
+                  <span>View work</span>
+                  <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                </ButtonLink>
+                <ButtonLink href="/work" variant="secondary">
+                  <span>All 6 case studies</span>
+                </ButtonLink>
+                <ButtonLink
+                  href="https://github.com/sachiyacodes"
+                  variant="secondary"
+                  external
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
+                </ButtonLink>
               </div>
-              <nav className="hero__role-links" aria-label="Explore work by focus">
-                <span>EXPLORE BY FOCUS</span>
-                <a href="#ud-camera-preview">Software systems</a>
-                <a href="#commercelab">Data analytics</a>
-                <a href="#touchline">ML research</a>
-              </nav>
-            </div>
+            </Reveal>
+
+            {/* Credibility strip — 100% repo-traceable metrics (no decorative logo marquee) */}
+            <Reveal delay={0.08} className="mt-12 md:mt-16">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {credibilityFacts.map((fact) => (
+                  <li
+                    key={fact.label}
+                    className="rounded-2xl border border-white/[0.08] bg-surface/90 px-4 py-4"
+                  >
+                    <p className="font-mono text-2xl font-bold tracking-tight text-text">
+                      {fact.value}
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-zinc-200">
+                      {fact.label}
+                    </p>
+                    <p className="mt-1 font-mono text-sm text-text-muted">
+                      {fact.source}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
-          <Link className="hero__project-peek" href="/work/ud-camera" aria-label="Read the UD Camera case study; preview image is privacy-redacted">
-            <span className="hero__project-peek-top"><span>FLAGSHIP / PRIVATE SOURCE</span><span>01</span></span>
-            <Image
-              src="/images/ud-camera-dashboard-sanitized.png"
-              alt="UD Camera dashboard capture with account identity and business figures obscured"
-              width={1818}
-              height={865}
-              priority
-              sizes="(max-width: 640px) 92vw, 460px"
-            />
-            <span className="hero__project-peek-bottom"><strong>UD Camera</strong><span>RETAIL OPERATIONS</span></span>
-            <span className="hero__project-peek-link">Read the case study <Arrow /></span>
-          </Link>
-        </div>
-        <a className="hero__cue" href="#selected-work" aria-label="Scroll to selected work"><span className="hero__cue-line" /><span>SELECTED WORK</span></a>
-        <div className="hero__folio" aria-hidden="true"><span>SW</span><span>PORTFOLIO / 2026</span></div>
-      </section>
-
-      <section className="work-opening shell" id="selected-work" aria-labelledby="selected-work-title">
-        <div className="chapter-label"><span>01</span><span className="chapter-label__rule" /><span>SELECTED WORK</span><span className="chapter-label__year">2024 - 2026</span></div>
-        <div className="work-opening__intro">
-          <h2 id="selected-work-title">Built around <em>real work.</em></h2>
-          <p>A selection of systems and studies shaped by practical problems, careful data work and the details in between.</p>
-        </div>
-
-        <article className="project-scene" id="ud-camera-preview">
-          <Reveal className="project-scene__copy">
-            <div className="project-scene__meta"><span>PROJECT 01</span><span>FULL-STACK SYSTEM</span></div>
-            <h3>UD<br /><em>Camera</em></h3>
-            <p className="project-scene__summary">A retail operations system built around a difficult workflow: receive stock, track its cost, then allocate it to an invoice with an auditable record.</p>
-            <div className="project-scene__tags"><span>Next.js</span><span>TypeScript</span><span>Supabase Auth</span><span>Prisma / PostgreSQL</span></div>
-            <ul className="project-scene__proof" aria-label="Verified engineering details">
-              <li>Transactional invoice and stock writes</li>
-              <li>FIFO and manual batch allocation</li>
-              <li>Append-only audit history</li>
-            </ul>
-            <Link className="text-link project-scene__link" href="/work/ud-camera">Read the engineering case study <Arrow /></Link>
-          </Reveal>
-          <Reveal className="project-scene__media">
-            <ProjectMotionLink
-              className="project-spotlight__image-link ud-camera-motion-link"
-              href="/work/ud-camera"
-              ariaLabel="Open the UD Camera case study; dashboard details are obscured for privacy"
-              label="OPEN CASE STUDY"
-            >
-              <CameraStudy />
-            </ProjectMotionLink>
-          </Reveal>
-          <div className="project-scene__caption" id="project-evidence"><span>01 / Retail operations workflow</span><span>Privacy-redacted dashboard capture</span></div>
-        </article>
-
-        <ProjectSpotlight project={projects[1]} />
-        <ProjectSpotlight project={projects[2]} reverse />
-
-        <section className="supporting-work" aria-labelledby="supporting-work-title">
-          <div className="chapter-label"><span>04</span><span className="chapter-label__rule" /><span>ADDITIONAL PROJECTS</span></div>
-          <div className="supporting-work__heading">
-            <h3 id="supporting-work-title">More work, <em>clearly told.</em></h3>
-            <Link className="text-link" href="/work">Browse all projects <Arrow /></Link>
-          </div>
-          <div className="supporting-work__list">
-            {projects.slice(3).map((project) => (
-              <article className="supporting-row" key={project.slug}>
-                <span className="supporting-row__number">{project.number}</span>
-                <div>
-                  <span className="supporting-row__type">{project.category} / {project.type}</span>
-                  <h4><Link href={`/work/${project.slug}`}>{project.title}</Link></h4>
-                  <p>{project.summary}</p>
-                </div>
-                <Link href={`/work/${project.slug}`} aria-label={`Read the ${project.title} case study`}><Arrow /></Link>
-              </article>
-            ))}
-          </div>
-          <p className="supporting-work__note">Additional case studies include RetailPulse, the LanDrop local-network desktop prerelease, and the Group 22 academic-advisor prototype.</p>
         </section>
-      </section>
 
-      <section className="about-strip shell" id="about" aria-labelledby="about-heading">
-        <div className="chapter-label"><span>02</span><span className="chapter-label__rule" /><span>ABOUT &amp; CAPABILITIES</span></div>
-        <div className="about-strip__body">
-          <div className="about-strip__content">
-            <h2 className="sr-only" id="about-heading">About Sachintha Wijekoon</h2>
-            <p>I study Data Science &amp; Business Analytics at <span>KDU</span>, and enjoy moving between statistical analysis and the software that makes data reliable in practice.</p>
-          </div>
-          <div className="about-strip__grid">
-            <div>
-              <span>SOFTWARE &amp; INTERFACES</span>
-              <strong>TypeScript, Next.js, React, FastAPI, C# / WPF</strong>
-              <p>Transactional server boundaries, schema validation, local-network desktop tooling, and responsive web interfaces.</p>
-            </div>
-            <div>
-              <span>DATA &amp; ANALYTICS</span>
-              <strong>Python, Pandas, SQL, PostgreSQL, BigQuery, Streamlit</strong>
-              <p>Event normalization, star-schema warehouses, funnel and cohort analysis, and reproducible batch pipelines.</p>
-            </div>
-            <div>
-              <span>MODELING &amp; EVALUATION</span>
-              <strong>scikit-learn, SciPy, Time-Split Validation, pytest</strong>
-              <p>Chronological backtesting, leakage controls, calibration checks, and honest baseline-vs-challenger promotion gates.</p>
-            </div>
-          </div>
-          <div className="about-strip__links">
-            <a className="text-link" href="https://www.linkedin.com/in/sachinthawijekoon/" target="_blank" rel="noreferrer">LinkedIn profile <Arrow diagonal /></a>
-            <a className="text-link text-link--quiet" href="https://github.com/sachiyacodes" target="_blank" rel="noreferrer">GitHub repositories <Arrow diagonal /></a>
-          </div>
-        </div>
-      </section>
+        {/* Short About intro (2–3 sentences, direct voice) */}
+        <Section
+          id="about"
+          eyebrow="About"
+          title="Data science first, shipped end to end"
+          className="border-b border-white/[0.08]"
+        >
+          <Card className="p-6 sm:p-8">
+            <p className="max-w-3xl text-base leading-relaxed text-zinc-200 sm:text-lg">
+              I&rsquo;m a BSc Data Science &amp; Business Analytics undergraduate at General Sir John Kotelawala Defence University (KDU) in Sri Lanka. My primary focus is building reproducible data pipelines, statistical analyses, and machine-learning baselines evaluated under honest temporal holdouts — then packaging them into clean APIs, dashboards, and full-stack applications people can actually run.
+            </p>
+          </Card>
+        </Section>
+
+        {/* Featured work bento */}
+        <Section
+          id="featured-work"
+          eyebrow="Featured Work"
+          title="Evaluated models, data pipelines, and shipping software"
+          description="Ordered by evidence depth: primary machine-learning and forecasting proofs first, supported by transactional full-stack software and breadth projects."
+          className="border-b border-white/[0.08]"
+        >
+          <BentoWorkGrid projects={projects} />
+        </Section>
+
+        {/* Tech stack grouped & ordered per Brief §7 */}
+        <Section
+          id="stack"
+          eyebrow="Technical Stack"
+          title="Tools tied directly to shipped repositories"
+          description="Ordered by primary data/ML workflow first. Click or hover any tool to highlight the projects where it is verified in source."
+        >
+          <TechStackMatrix projects={projects} />
+        </Section>
+      </main>
 
       <SiteFooter home />
-    </main>
+    </div>
   );
 }
