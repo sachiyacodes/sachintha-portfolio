@@ -43,6 +43,7 @@ const personJsonLd = {
   sameAs: [
     "https://github.com/sachiyacodes",
     "https://www.linkedin.com/in/sachinthawijekoon/",
+    "https://94x-site.94xglobal.workers.dev",
   ],
 };
 

@@ -102,6 +102,15 @@ export default function ResumePage() {
                     <span>LinkedIn</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
+                  <a
+                    href="https://94x-site.94xglobal.workers.dev"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ed-btn-secondary !min-h-9 !border-black/15 !bg-white/70 !px-3 !text-xs !font-semibold !text-[#09090B] hover:!bg-white"
+                  >
+                    <span>94X Site</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
 

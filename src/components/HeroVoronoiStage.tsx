@@ -413,8 +413,17 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
                 data-reveal-lines
                 className="text-base leading-relaxed font-normal text-[#241E1C] sm:text-[1.0625rem]"
               >
-                Data Science undergraduate at KDU &amp; Founder of 94X — building web apps,
-                SQL pipelines, and ML projects with AI-assisted workflows.
+                Data Science undergraduate at KDU &amp; Founder of{" "}
+                <a
+                  href="https://94x-site.94xglobal.workers.dev"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-[#09090B] underline decoration-[#09090B]/35 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  94X
+                </a>{" "}
+                — building web apps, SQL pipelines, and ML projects with AI-assisted
+                workflows.
               </p>
 
               <div
