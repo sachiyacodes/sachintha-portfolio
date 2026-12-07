@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Badge } from "@/components/ui/primitives";
 import { projects } from "@/data/projects";
 
 /*
@@ -63,7 +64,7 @@ function RowHexIcon({ index }: { index: number }) {
             strokeLinecap="round"
           />
         )}
-        {index === 5 && (
+        {index >= 5 && (
           <polygon
             points="14,8.5 19,14 14,19.5 9,14"
             fill="none"
@@ -102,7 +103,7 @@ export function CapabilityRows() {
               className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] sm:text-[2.65rem] sm:leading-[1.08]"
               style={{ color: "var(--theme-text)" }}
             >
-              Six systems with explicit scope.{" "}
+              Seven systems with explicit scope.{" "}
               <span style={{ color: "var(--theme-heading-accent)" }}>
                 Inspect every dataset, commit, and honest boundary.
               </span>
@@ -111,14 +112,15 @@ export function CapabilityRows() {
 
           <Link
             href="/work"
-            className="inline-flex h-10 w-fit items-center gap-2 rounded-xl border px-4 text-sm font-medium transition-colors duration-200 hover:bg-white/75"
-            style={{
-              borderColor: "var(--theme-border)",
-              color: "var(--theme-text)",
-            }}
+            className="ed-btn-secondary group w-fit"
           >
             <span>Filter &amp; Search Index</span>
-            <span aria-hidden="true">→</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            >
+              →
+            </span>
           </Link>
         </div>
 
@@ -165,34 +167,26 @@ export function CapabilityRows() {
                 </div>
 
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  {project.badges.map((badge) => {
-                    const pillClass =
-                      badge.tone === "success"
-                        ? "border-emerald-700/30 bg-emerald-500/12 text-emerald-950"
-                        : badge.tone === "warn"
-                          ? "border-amber-700/35 bg-amber-500/14 text-amber-950"
-                          : "border-black/15 bg-black/[0.05] text-[#272220]";
-                    return (
-                      <span
-                        key={`${project.slug}-${badge.label}`}
-                        className={`inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium tracking-[0.04em] ${pillClass}`}
-                      >
-                        {badge.label}
-                      </span>
-                    );
-                  })}
+                  {project.badges.map((badge) => (
+                    <Badge
+                      key={`${project.slug}-${badge.label}`}
+                      tone={badge.tone}
+                    >
+                      {badge.label}
+                    </Badge>
+                  ))}
                 </div>
               </div>
 
               {/* Concise Summary + Primary Verified Stat */}
-              <div className="max-w-2xl">
+              <div className="max-w-xl">
                 <p
-                  className="text-sm leading-relaxed sm:text-[0.95rem]"
-                  style={{ color: "var(--theme-muted)" }}
+                  className="text-sm font-medium"
+                  style={{ color: "var(--theme-text)" }}
                 >
-                  {project.summary}
+                  {project.type}
                 </p>
-                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-[#241E1C]">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-[#241E1C]">
                   {project.stats.slice(0, 2).map((st) => (
                     <span key={st.label}>
                       <strong className="font-semibold">{st.value}</strong>{" "}

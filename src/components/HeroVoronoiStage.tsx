@@ -108,8 +108,8 @@ const HERO_POLYGON_TAGS: Array<{
   delayMs: number;
 }> = [
   {
-    id: "tag-fixtures",
-    label: "6,080 EPL FIXTURES",
+    id: "tag-founder",
+    label: "FOUNDER @ 94X",
     leftPct: "51.5%",
     topPct: "9.8%",
     delayMs: 2050,
@@ -122,8 +122,8 @@ const HERO_POLYGON_TAGS: Array<{
     delayMs: 2180,
   },
   {
-    id: "tag-rows",
-    label: "522,504 UCI ROWS",
+    id: "tag-fixtures",
+    label: "6,080 EPL FIXTURES",
     leftPct: "44.5%",
     topPct: "52.5%",
     delayMs: 2520,
@@ -395,7 +395,7 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
                 className="mb-5 inline-flex items-center gap-2"
               >
                 <span className="id-tag-clipped inline-flex items-center border border-[#09090B]/30 bg-white/45 px-3 py-1 font-mono text-xs font-medium tracking-[0.12em] text-[#09090B] uppercase backdrop-blur-xs">
-                  DATA SCIENCE · ML · SOFTWARE
+                  FOUNDER @ 94X · DATA SCIENCE · ML · SOFTWARE
                 </span>
               </div>
 
@@ -408,14 +408,13 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
               </h1>
             </div>
 
-            <div className="mt-8 max-w-[470px] md:mt-16">
+            <div className="mt-8 max-w-[440px] md:mt-16">
               <p
                 data-reveal-lines
                 className="text-base leading-relaxed font-normal text-[#241E1C] sm:text-[1.0625rem]"
               >
-                I&apos;m Sachintha Wijekoon — a Data Science &amp; Business Analytics
-                undergraduate at KDU building leakage-safe ML evaluations, reproducible
-                PostgreSQL &amp; BigQuery pipelines, and transactional software.
+                Founder of 94X and Data Science &amp; Analytics undergraduate at KDU
+                building walk-forward ML, SQL pipelines, and full-stack software.
               </p>
 
               <div
@@ -424,9 +423,9 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
               >
                 <Link
                   href="/contact"
-                  className="group inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#09090B] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#262626] active:scale-[0.985]"
+                  className="ed-btn-primary group !min-h-11 !bg-[#09090B] !px-5 !text-white hover:!bg-[#262626]"
                 >
-                  <span>Contact Us</span>
+                  <span>Contact Me</span>
                   <span
                     aria-hidden="true"
                     className="transition-transform duration-200 group-hover:translate-x-0.5"
@@ -436,9 +435,9 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
                 </Link>
                 <Link
                   href="/work"
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#09090B]/20 bg-white/60 px-4 py-2.5 text-sm font-semibold text-[#09090B] backdrop-blur-xs transition-all duration-200 hover:border-[#09090B]/40 hover:bg-white/85 active:scale-[0.985]"
+                  className="ed-btn-secondary !min-h-11 !border-[#09090B]/20 !bg-white/65 !px-4 !font-semibold !text-[#09090B] backdrop-blur-xs hover:!border-[#09090B]/40 hover:!bg-white/90"
                 >
-                  <span>Explore 6 Case Studies</span>
+                  <span>View 7 Projects</span>
                 </Link>
               </div>
             </div>

@@ -19,15 +19,15 @@ export function CaseStudyMedia({
     return (
       <section
         aria-label={`${projectTitle} visual status`}
-        className="rounded-2xl border border-white/10 bg-surface p-6 sm:p-8"
+        className="rounded-[22px] border border-black/[0.09] bg-white p-6 sm:p-8"
       >
-        <p className="font-mono text-sm text-violet-300 uppercase">
-          Protocol &amp; Code Evidence Only
+        <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
+          PROTOCOL &amp; CODE EVIDENCE ONLY
         </p>
-        <h2 className="mt-2 text-xl font-semibold text-text">
+        <h2 className="mt-2 text-xl font-semibold text-[#09090B]">
           No application screenshot committed in source
         </h2>
-        <p className="mt-2 max-w-2xl text-sm text-text-muted">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#524B4B]">
           No live Windows GUI capture is stored in the reviewed repository checkout. Per portfolio evidence rules, no decorative or fabricated interface mockup is substituted here.
         </p>
       </section>
@@ -44,7 +44,7 @@ export function CaseStudyMedia({
         return (
           <figure
             key={item.src}
-            className={`m-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-surface ${
+            className={`m-0 flex flex-col justify-between overflow-hidden rounded-[22px] border border-black/[0.09] bg-white shadow-[0_12px_32px_-20px_rgba(9,9,11,0.08)] ${
               spanFull ? "md:col-span-2" : ""
             }`}
           >
@@ -52,7 +52,7 @@ export function CaseStudyMedia({
               type="button"
               onClick={() => setActiveImage(item)}
               aria-label={`Zoom ${projectTitle} screenshot ${index + 1}: ${item.caption}`}
-              className="group relative block w-full cursor-zoom-in overflow-hidden bg-[#0C0C0F] text-left"
+              className="group relative block w-full cursor-zoom-in overflow-hidden bg-[#101014] text-left"
             >
               <Image
                 src={item.src}
@@ -68,16 +68,16 @@ export function CaseStudyMedia({
                 }
                 className="mx-auto block max-h-[560px] w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
               />
-              <span className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/70 px-2.5 py-1 font-mono text-sm text-zinc-200 opacity-0 transition-opacity group-hover:opacity-100">
+              <span className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-xl border border-black/15 bg-white/90 px-3 py-1 font-mono text-xs font-semibold text-[#09090B] opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
                 <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                 Zoom
               </span>
             </button>
-            <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] px-4 py-3 font-mono text-sm text-text-muted">
+            <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.08] px-4 py-3 font-mono text-xs text-[#524B4B]">
               <span>
                 {String(index + 1).padStart(2, "0")} · {item.caption}
               </span>
-              <span>{projectTitle}</span>
+              <span className="font-semibold text-[#09090B]">{projectTitle}</span>
             </figcaption>
           </figure>
         );
@@ -88,15 +88,15 @@ export function CaseStudyMedia({
         onOpenChange={(open) => !open && setActiveImage(null)}
       >
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm" />
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm" />
           {activeImage && (
-            <Dialog.Content className="fixed inset-4 z-50 m-auto flex max-h-[92vh] max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-2xl">
-              <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3">
+            <Dialog.Content className="fixed inset-4 z-50 m-auto flex max-h-[92vh] max-w-6xl flex-col overflow-hidden rounded-2xl border border-black/15 bg-white shadow-2xl">
+              <div className="flex items-center justify-between gap-4 border-b border-black/10 px-4 py-3">
                 <div>
-                  <Dialog.Title className="text-sm font-semibold text-text">
+                  <Dialog.Title className="text-sm font-semibold text-[#09090B]">
                     {projectTitle}
                   </Dialog.Title>
-                  <Dialog.Description className="font-mono text-sm text-text-muted">
+                  <Dialog.Description className="font-mono text-xs text-[#524B4B]">
                     {activeImage.caption}
                   </Dialog.Description>
                 </div>
@@ -104,13 +104,13 @@ export function CaseStudyMedia({
                   <button
                     type="button"
                     aria-label="Close image preview"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-surface-2 text-text hover:border-white/30"
+                    className="ed-btn-secondary !h-10 !w-10 !min-h-10 !p-0"
                   >
                     <X className="h-5 w-5" aria-hidden="true" />
                   </button>
                 </Dialog.Close>
               </div>
-              <div className="flex-1 overflow-auto bg-[#070709] p-4">
+              <div className="flex-1 overflow-auto bg-[#0D0D11] p-4">
                 <Image
                   src={activeImage.src}
                   alt={activeImage.alt}

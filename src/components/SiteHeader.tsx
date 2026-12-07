@@ -8,6 +8,7 @@ import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BrandSignature } from "@/components/BrandSignature";
 import { RESUME_PDF_PATH } from "@/data/resume";
 
 type MenuPanelId = "projects" | "resources";
@@ -27,31 +28,28 @@ const MEGA_PANELS: Record<MenuPanelId, { heading: string; cards: MegaCard[] }> =
     heading: "Audited Engineering & Data Case Studies",
     cards: [
       {
+        id: "proj-94x",
+        eyebrow: "01 · Founder & Edge Platform",
+        title: "94X — Agency Platform, CMS & CRM",
+        description: "Founded 94X (Tech · Live · Social); built on Next.js 16, Drizzle, Postgres & Workers.",
+        href: "/work/94x",
+        icon: "pos",
+      },
+      {
         id: "proj-ml",
-        eyebrow: "01 · Probabilistic ML",
+        eyebrow: "02 · Probabilistic ML",
         title: "Touchline — EPL Probabilities",
-        description:
-          "6,080 Premier League matches evaluated out-of-time with frozen temperature calibration and locked 2025/26 confirmation gates.",
+        description: "6,080 EPL matches evaluated out of time with locked confirmation gates.",
         href: "/work/touchline",
         icon: "ml",
       },
       {
         id: "proj-sql",
-        eyebrow: "02 · Warehouse & Forecasting",
-        title: "RetailPulse — Star Schema & Holdout",
-        description:
-          "522,504 cleaned UCI lines reconciled atomically across 14 PostgreSQL views and a 14-day untouched temporal holdout.",
-        href: "/work/retailpulse",
-        icon: "sql",
-      },
-      {
-        id: "proj-pos",
-        eyebrow: "03–06 · Full Project Index",
-        title: "UD Camera, CommerceLab & LanDrop",
-        description:
-          "Explore deadlock-safe retail POS invoicing, GA4 event analytics, C# LAN streaming, and all 6 case studies.",
+        eyebrow: "03–07 · Warehouse & Full Index",
+        title: "RetailPulse, UD Camera & All 7",
+        description: "522,504 UCI rows across 14 SQL views, retail POS, GA4, and C# LAN streaming.",
         href: "/work",
-        icon: "pos",
+        icon: "sql",
       },
     ],
   },
@@ -62,8 +60,7 @@ const MEGA_PANELS: Record<MenuPanelId, { heading: string; cards: MegaCard[] }> =
         id: "res-graph",
         eyebrow: "Interactive Explorers",
         title: "Live Confirmation & Holdout Demos",
-        description:
-          "Inspect 380 locked 2025/26 Premier League predictions and 56-day daily GBP revenue folds directly in your browser.",
+        description: "Inspect 380 EPL match predictions and 56-day GBP forecast folds in browser.",
         href: "/work/touchline#interactive-demo",
         icon: "demos",
       },
@@ -71,8 +68,7 @@ const MEGA_PANELS: Record<MenuPanelId, { heading: string; cards: MegaCard[] }> =
         id: "res-resume",
         eyebrow: "1-Page ATS Document",
         title: "Technical Résumé & PDF",
-        description:
-          "Single-column technical résumé verified against commit-pinned evaluation reports, ready to read online or download.",
+        description: "Clean scannable résumé online, plus the full 1-page ATS PDF download.",
         href: "/resume",
         icon: "resume",
       },
@@ -80,8 +76,7 @@ const MEGA_PANELS: Record<MenuPanelId, { heading: string; cards: MegaCard[] }> =
         id: "res-github",
         eyebrow: "Public Repositories",
         title: "GitHub (@sachiyacodes)",
-        description:
-          "Browse tagged source releases, SQL warehouse definitions, walk-forward model reports, and automated CI checks.",
+        description: "Tagged source releases, SQL warehouse views, and automated CI checks.",
         href: "https://github.com/sachiyacodes",
         external: true,
         icon: "graph",
@@ -587,25 +582,13 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
             color: "var(--theme-text)",
           }}
         >
-          {/* Left Precision Geometric Wordmark */}
+          {/* Left Hexagonal SW Brand Signature */}
           <Link
             href="/"
-            className="group inline-flex min-h-10 items-center gap-2.5 font-sans text-sm font-semibold tracking-tight"
+            className="inline-flex min-h-10 items-center"
             style={{ color: "var(--theme-text)" }}
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 36 28"
-              className="h-5 w-auto transition-transform duration-300 group-hover:scale-105"
-            >
-              <path d="M3 3 H10 L8 9 H1 Z" fill="#EA580C" />
-              <path d="M2 12 H9 L11 25 H4 Z" fill="currentColor" />
-              <path
-                d="M14 3 H23.5 C30 3 34 7.5 34 14 C34 20.5 30 25 23.5 25 H14 Z"
-                fill="currentColor"
-              />
-            </svg>
-            <span className="tracking-[-0.02em] uppercase">Sachintha</span>
+            <BrandSignature compact />
           </Link>
 
           {/* Center Desktop Navigation with Gliding GSAP Flip Pad */}
@@ -730,11 +713,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                 movePadTo(null);
                 setActiveMenu(null);
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-sm font-medium transition-transform duration-150 active:scale-[0.985]"
-              style={{
-                backgroundColor: "var(--theme-btn-sec-bg)",
-                color: "var(--theme-btn-sec-text)",
-              }}
+              className="ed-btn-secondary !min-h-9 !px-3.5"
             >
               <span>Résumé</span>
             </Link>
@@ -744,13 +723,9 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                 movePadTo(null);
                 setActiveMenu(null);
               }}
-              className="group inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold transition-all duration-200 active:scale-[0.985]"
-              style={{
-                backgroundColor: "var(--theme-btn-bg)",
-                color: "var(--theme-btn-text)",
-              }}
+              className="ed-btn-primary group !min-h-9 !px-4"
             >
-              <span>Contact</span>
+              <span>Contact Me</span>
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-0.5"
@@ -764,13 +739,9 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
           <div className="flex items-center gap-2 lg:hidden">
             <Link
               href="/contact"
-              className="inline-flex h-9 items-center rounded-xl px-3.5 text-sm font-semibold"
-              style={{
-                backgroundColor: "var(--theme-btn-bg)",
-                color: "var(--theme-btn-text)",
-              }}
+              className="ed-btn-primary !min-h-9 !px-3.5"
             >
-              Contact
+              Contact Me
             </Link>
             <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
               <Dialog.Trigger asChild>
@@ -828,7 +799,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                       onClick={() => setMobileOpen(false)}
                       className="flex min-h-11 items-center rounded-xl px-3.5 text-base font-medium text-[#09090B] hover:bg-[#EAE6E4]"
                     >
-                      All 6 Case Studies
+                      All 7 Case Studies
                     </Link>
                     <Link
                       href="/resume"
@@ -851,7 +822,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                       onClick={() => setMobileOpen(false)}
                       className="mt-2 flex min-h-11 items-center justify-center rounded-xl bg-[#09090B] px-4 text-base font-semibold text-white"
                     >
-                      Contact Sachintha →
+                      Contact Me →
                     </Link>
                   </nav>
                 </Dialog.Content>
@@ -900,7 +871,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                 className="inline-flex items-center gap-1 font-mono text-xs font-medium tracking-wider uppercase transition-opacity hover:opacity-75"
                 style={{ color: "var(--theme-text)" }}
               >
-                <span>{activeMenu === "resources" ? "Open Résumé" : "View All 6"}</span>
+                <span>{activeMenu === "resources" ? "Open Résumé" : "View All 7"}</span>
                 <span aria-hidden="true">→</span>
               </Link>
             </div>

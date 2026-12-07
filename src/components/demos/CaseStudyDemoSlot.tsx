@@ -17,17 +17,17 @@ function DemoFallback({
     <Card className="mb-12 p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-sm text-emerald-400 uppercase">
-            Interactive Artifact · Verified Static Dataset
+          <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
+            INTERACTIVE ARTIFACT · VERIFIED STATIC DATASET
           </p>
-          <h2 className="mt-1 text-xl font-bold text-text">{title}</h2>
-          <p className="mt-2 max-w-2xl text-sm text-text-muted">{summary}</p>
+          <h2 className="mt-1 text-xl font-semibold text-[#09090B]">{title}</h2>
+          <p className="mt-2 max-w-2xl text-sm text-[#524B4B]">{summary}</p>
         </div>
         {onActivate && (
           <button
             type="button"
             onClick={onActivate}
-            className="min-h-11 rounded-xl border border-white/14 bg-surface-2 px-4 py-2 text-sm font-medium text-text hover:border-white/30"
+            className="ed-btn-secondary cursor-pointer"
           >
             Load interactive explorer
           </button>
@@ -110,7 +110,11 @@ export function CaseStudyDemoSlot({ slug }: { slug: string }) {
   }
 
   return (
-    <div id="interactive-demo" ref={containerRef} className="scroll-mt-24">
+    <div
+      id="interactive-demo"
+      ref={containerRef}
+      className="scroll-mt-24"
+    >
       {!shouldLoad ? (
         slug === "touchline" ? (
           <DemoFallback

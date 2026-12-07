@@ -21,7 +21,7 @@ const personJsonLd = {
   "@type": "Person",
   name: "Sachintha Wijekoon",
   ...(siteUrl ? { url: siteUrl } : {}),
-  jobTitle: "Data Science & Business Analytics Undergraduate",
+  jobTitle: "Founder @ 94X · Data Science & Business Analytics Undergraduate",
   affiliation: {
     "@type": "CollegeOrUniversity",
     name: "General Sir John Kotelawala Defence University",
@@ -36,6 +36,8 @@ const personJsonLd = {
     "Machine Learning",
     "Next.js",
     "TypeScript",
+    "Drizzle ORM",
+    "Cloudflare Workers",
     "C# / .NET",
   ],
   sameAs: [
@@ -44,7 +46,7 @@ const personJsonLd = {
   ],
 };
 
-/* Every metric below has an exact repository source documented in docs/phase0/02-evidence-and-assets.md */
+/* Every metric below traces directly to audited repository artifacts */
 const credibilityFacts = [
   {
     value: "6,080",
@@ -57,14 +59,14 @@ const credibilityFacts = [
     source: "RetailPulse · verification.md:43",
   },
   {
+    value: "585",
+    label: "Automated 94X platform tests",
+    source: "94X · 454 unit + 83 Postgres + 48 E2E",
+  },
+  {
     value: "14",
     label: "PostgreSQL star-schema views",
     source: "RetailPulse · sql/analytics.sql",
-  },
-  {
-    value: "4",
-    label: "Tagged public GitHub releases",
-    source: "CommerceLab, RetailPulse, Touchline, LanDrop",
   },
 ];
 

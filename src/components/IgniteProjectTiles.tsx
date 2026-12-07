@@ -21,16 +21,26 @@ type IgniteTileSpec = {
   breathDur: string;
   breathDelay: string;
   voronoiPath: string;
-  kind: "touchline" | "retailpulse" | "udcamera" | "commercelab" | "landrop";
+  kind: "agency94x" | "touchline" | "retailpulse" | "udcamera" | "landrop";
 };
 
 const TILES: IgniteTileSpec[] = [
   {
+    slug: "94x",
+    tag: "94X · FOUNDER",
+    metric: "3 DIVISIONS",
+    breathDur: "2.8s",
+    breathDelay: "0s",
+    voronoiPath:
+      "M58 0 L98 74 L0 108 M98 74 L178 58 L224 0 M98 74 L140 172 L76 240 M178 58 L240 128 M140 172 L240 182",
+    kind: "agency94x",
+  },
+  {
     slug: "touchline",
     tag: "TOUCHLINE · ML",
     metric: "6,080 MATCHES",
-    breathDur: "2.8s",
-    breathDelay: "0s",
+    breathDur: "3.5s",
+    breathDelay: "0.45s",
     voronoiPath:
       "M68 0 L92 78 L0 104 M92 78 L174 62 L220 0 M92 78 L134 176 L72 240 M174 62 L240 132 M134 176 L240 184",
     kind: "touchline",
@@ -39,8 +49,8 @@ const TILES: IgniteTileSpec[] = [
     slug: "retailpulse",
     tag: "RETAILPULSE · SQL",
     metric: "522,504 ROWS",
-    breathDur: "3.5s",
-    breathDelay: "0.45s",
+    breathDur: "4.2s",
+    breathDelay: "0.9s",
     voronoiPath:
       "M116 0 L84 92 L0 74 M84 92 L166 112 L240 58 M84 92 L62 240 M166 112 L188 240",
     kind: "retailpulse",
@@ -49,21 +59,11 @@ const TILES: IgniteTileSpec[] = [
     slug: "ud-camera",
     tag: "UD CAMERA · POS",
     metric: "PRIVATE · FIFO",
-    breathDur: "4.2s",
-    breathDelay: "0.9s",
-    voronoiPath:
-      "M46 0 L108 68 L194 0 M108 68 L136 154 L240 136 M108 68 L0 126 M136 154 L94 240",
-    kind: "udcamera",
-  },
-  {
-    slug: "commercelab",
-    tag: "COMMERCELAB · GA4",
-    metric: "5,757 EVENTS",
     breathDur: "3.5s",
     breathDelay: "1.35s",
     voronoiPath:
-      "M144 0 L118 86 L240 96 M118 86 L48 134 L0 88 M48 134 L96 240 M118 86 L184 240",
-    kind: "commercelab",
+      "M46 0 L108 68 L194 0 M108 68 L136 154 L240 136 M108 68 L0 126 M136 154 L94 240",
+    kind: "udcamera",
   },
   {
     slug: "landrop",
@@ -93,6 +93,27 @@ function TileSilhouette({ kind }: { kind: IgniteTileSpec["kind"] }) {
       </defs>
 
       <circle cx="120" cy="112" r="88" fill={`url(#glow-${kind})`} />
+
+      {kind === "agency94x" && (
+        <g stroke="#FB923C" fill="none">
+          <rect
+            x="66"
+            y="66"
+            width="108"
+            height="92"
+            rx="18"
+            fill="rgba(249,115,22,0.16)"
+            strokeWidth="1.7"
+          />
+          <path
+            d="M94 86 L146 138 M146 86 L94 138"
+            stroke="#FDE68A"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <circle cx="120" cy="112" r="8" fill="#F97316" stroke="#FDE68A" strokeWidth="1.5" />
+        </g>
+      )}
 
       {kind === "touchline" && (
         <g stroke="#FB923C" fill="none">
@@ -160,23 +181,6 @@ function TileSilhouette({ kind }: { kind: IgniteTileSpec["kind"] }) {
             strokeWidth="1.7"
           />
           <circle cx="120" cy="112" r="10" fill="rgba(253,230,138,0.85)" stroke="none" />
-        </g>
-      )}
-
-      {kind === "commercelab" && (
-        <g stroke="#FB923C" fill="none">
-          <polygon
-            points="64,68 176,68 148,108 92,108"
-            fill="rgba(249,115,22,0.2)"
-            strokeWidth="1.6"
-          />
-          <polygon
-            points="92,114 148,114 134,154 106,154"
-            fill="rgba(253,230,138,0.16)"
-            stroke="#FDE68A"
-            strokeWidth="1.5"
-          />
-          <circle cx="120" cy="166" r="4.5" fill="#FDE68A" stroke="none" />
         </g>
       )}
 
@@ -342,9 +346,9 @@ export function IgniteProjectTiles() {
             className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] sm:text-[2.5rem] sm:leading-[1.1]"
             style={{ color: "var(--theme-text)" }}
           >
-            From Premier League probabilities{" "}
+            From 94X agency edge systems{" "}
             <span style={{ color: "var(--theme-heading-accent)" }}>
-              to retail POS and LAN sockets.
+              to Premier League ML and retail POS.
             </span>
           </h2>
         </div>
