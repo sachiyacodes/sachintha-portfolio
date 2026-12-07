@@ -1,11 +1,13 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { BentoWorkGrid } from "@/components/BentoWorkGrid";
-import { Reveal } from "@/components/Reveal";
+import { CapabilityRows } from "@/components/CapabilityRows";
+import { HeroVoronoiStage } from "@/components/HeroVoronoiStage";
+import { Reveal, SpotlightCard } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SystemGraphTheatre } from "@/components/SystemGraphTheatre";
 import { TechStackMatrix } from "@/components/TechStackMatrix";
-import { ButtonLink, Card, Section } from "@/components/ui/primitives";
+import { ButtonLink, Section } from "@/components/ui/primitives";
 import { projects } from "@/data/projects";
 
 const siteUrl = process.env.SITE_URL;
@@ -76,113 +78,63 @@ export default function Home() {
       <SiteHeader />
 
       <main id="main-content">
-        {/* Hero */}
-        <section
-          aria-labelledby="hero-heading"
-          className="relative overflow-hidden border-b border-white/[0.08]"
-        >
-          <div className="hero-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div
-            className="pointer-events-none absolute -top-28 left-1/2 h-72 w-[620px] -translate-x-1/2 rounded-full bg-emerald-500/[0.08] blur-3xl"
-            aria-hidden="true"
-          />
+        {/* 1. Living Voronoi & Warm-Amber Backlit Hero + Hairline Animated Counters */}
+        <HeroVoronoiStage facts={credibilityFacts} />
 
-          <div className="relative mx-auto w-full max-w-[1200px] px-4 pt-14 pb-16 sm:px-6 md:pt-20 md:pb-24">
-            <div>
-              <p className="font-mono text-sm tracking-wider text-emerald-400 uppercase">
-                Sachintha Wijekoon · Data Science &amp; ML @ KDU
-              </p>
+        {/* 2. Identia-Inspired Sticky 4-Chapter Hexagonal Pipeline Graph Theatre */}
+        <SystemGraphTheatre />
 
-              <h1
-                id="hero-heading"
-                className="mt-4 max-w-4xl font-sans text-[clamp(2.35rem,6vw,4.75rem)] leading-[1.06] font-bold tracking-[-0.035em] text-text"
-              >
-                I build models that survive out-of-time tests — and the software to use them.
-              </h1>
+        {/* 3. High-Contrast Snap-Illuminating Discipline Rows */}
+        <CapabilityRows />
 
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-text-muted sm:text-lg">
-                From walk-forward Premier League probability models across 6,080 matches to PostgreSQL retail forecasting pipelines and transactional Next.js systems.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <ButtonLink href="#featured-work" variant="primary">
-                  <span>View work</span>
-                  <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-                </ButtonLink>
-                <ButtonLink href="/resume" variant="secondary">
-                  <span>Résumé</span>
-                </ButtonLink>
-                <ButtonLink href="/work" variant="secondary">
-                  <span>All 6 case studies</span>
-                </ButtonLink>
-                <ButtonLink
-                  href="https://github.com/sachiyacodes"
-                  variant="secondary"
-                  external
-                >
-                  <span>GitHub</span>
-                  <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
-                </ButtonLink>
-              </div>
-            </div>
-
-            {/* Credibility strip — 100% repo-traceable metrics (no decorative logo marquee) */}
-            <Reveal delay={0.08} className="mt-12 md:mt-16">
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {credibilityFacts.map((fact) => (
-                  <li
-                    key={fact.label}
-                    className="rounded-2xl border border-white/[0.08] bg-surface/90 px-4 py-4"
-                  >
-                    <p className="font-mono text-2xl font-bold tracking-tight text-text">
-                      {fact.value}
-                    </p>
-                    <p className="mt-1 text-sm font-medium text-zinc-200">
-                      {fact.label}
-                    </p>
-                    <p className="mt-1 font-mono text-sm text-text-muted">
-                      {fact.source}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Short About intro (2–3 sentences, direct voice) */}
-        <Section
-          id="about"
-          eyebrow="About"
-          title="Data science first, shipped end to end"
-          className="border-b border-white/[0.08]"
-        >
-          <Card className="p-6 sm:p-8">
-            <p className="max-w-3xl text-base leading-relaxed text-zinc-200 sm:text-lg">
-              I&rsquo;m a BSc Data Science &amp; Business Analytics undergraduate at General Sir John Kotelawala Defence University (KDU) in Sri Lanka. My primary focus is building reproducible data pipelines, statistical analyses, and machine-learning baselines evaluated under honest temporal holdouts — then packaging them into clean APIs, dashboards, and full-stack applications people can actually run.
-            </p>
-          </Card>
-        </Section>
-
-        {/* Featured work bento */}
+        {/* 4. Featured Work Bento with Cursor Spotlight & Hover De-Zoom */}
         <Section
           id="featured-work"
           eyebrow="Featured Work"
-          title="Evaluated models, data pipelines, and shipping software"
-          description="Ordered by evidence depth: primary machine-learning and forecasting proofs first, supported by transactional full-stack software and breadth projects."
-          className="border-b border-white/[0.08]"
+          title="Proof across machine learning, analytics, and shipping software"
+          description="Ordered by evidence depth: walk-forward ML evaluation first, SQL + holdout forecasting second, and transactional full-stack engineering third."
+          className="border-t border-white/[0.08]"
         >
           <BentoWorkGrid projects={projects} />
+
+          <div className="mt-8 flex justify-end">
+            <ButtonLink href="/work" variant="secondary">
+              <span>Filter &amp; search all 6 case studies →</span>
+            </ButtonLink>
+          </div>
         </Section>
 
-        {/* Tech stack grouped & ordered per Brief §7 */}
+        {/* 5. Tech Stack Matrix */}
         <Section
           id="stack"
           eyebrow="Technical Stack"
-          title="Tools tied directly to shipped repositories"
-          description="Ordered by primary data/ML workflow first. Click or hover any tool to highlight the projects where it is verified in source."
+          title="Tools linked directly to verified repositories"
+          description="Ordered with Data Science & SQL tools first, followed by application engineering. Select any skill to highlight the projects that use it."
+          className="border-t border-white/[0.08]"
         >
-          <TechStackMatrix projects={projects} />
+          <Reveal>
+            <TechStackMatrix projects={projects} />
+          </Reveal>
+        </Section>
+
+        {/* 6. Concise About Section */}
+        <Section
+          id="about"
+          eyebrow="About"
+          title="End-to-end from raw data to working product"
+          className="border-t border-white/[0.08]"
+        >
+          <Reveal>
+            <SpotlightCard interactive={false} className="p-6 sm:p-8">
+              <p className="max-w-3xl text-base leading-relaxed text-zinc-200 sm:text-lg">
+                I&apos;m a Data Science &amp; Business Analytics undergraduate at General
+                Sir John Kotelawala Defence University (KDU) in Sri Lanka. I take messy
+                records, enforce leakage-safe chronological validation on models and SQL
+                pipelines, and ship the surrounding web or desktop software so results can
+                actually be inspected and used.
+              </p>
+            </SpotlightCard>
+          </Reveal>
         </Section>
       </main>
 

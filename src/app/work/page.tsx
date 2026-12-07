@@ -25,8 +25,9 @@ export default function WorkPage() {
       <SiteHeader />
       <main id="main-content" className="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
         <header className="mb-10 max-w-2xl">
-          <p className="font-mono text-sm tracking-wider text-emerald-400 uppercase">
-            Project Index · 2024 – 2026
+          <p className="inline-flex items-center gap-2 font-mono text-sm tracking-wider text-amber-300 uppercase">
+            <span className="inline-block h-1.5 w-1.5 rotate-45 bg-amber-400" aria-hidden="true" />
+            <span>Project Index · 2024 – 2026</span>
           </p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-text sm:text-4xl">
             All projects &amp; case studies

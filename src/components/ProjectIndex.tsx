@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { SpotlightCard } from "@/components/Reveal";
 import { Badge, Card, Chip } from "@/components/ui/primitives";
 import { categories, projects, type ProjectCategory } from "@/data/projects";
 
@@ -52,7 +53,7 @@ export function ProjectIndex() {
                 onClick={() => setActive(filter)}
                 className={`inline-flex min-h-10 cursor-pointer items-center rounded-xl border px-3.5 py-2 font-mono text-sm font-medium transition-colors ${
                   pressed
-                    ? "border-emerald-400/60 bg-emerald-400/14 text-emerald-200"
+                    ? "border-amber-400/60 bg-amber-400/14 text-amber-200"
                     : "border-white/12 bg-surface text-text-muted hover:border-white/25 hover:text-text"
                 }`}
               >
@@ -73,7 +74,7 @@ export function ProjectIndex() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search stack or project..."
             aria-label="Search projects by title, stack, or domain"
-            className="min-h-10 w-full rounded-xl border border-white/12 bg-surface py-2 pr-3.5 pl-10 text-sm text-text placeholder:text-text-muted focus:border-sky-400 focus:outline-none"
+            className="min-h-10 w-full rounded-xl border border-white/12 bg-surface py-2 pr-3.5 pl-10 text-sm text-text placeholder:text-text-muted focus:border-amber-400 focus:outline-none"
           />
         </div>
       </div>
@@ -81,7 +82,7 @@ export function ProjectIndex() {
       {visible.length > 0 ? (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {visible.map((project) => (
-            <Card
+            <SpotlightCard
               key={project.slug}
               interactive
               className="group flex flex-col justify-between p-5 sm:p-6"
@@ -119,7 +120,7 @@ export function ProjectIndex() {
                       width={project.imageWidth ?? 1440}
                       height={project.imageHeight ?? 1000}
                       sizes="(max-width: 768px) 94vw, 540px"
-                      className="block h-auto w-full object-cover object-top"
+                      className="media-dezoom block h-auto w-full object-cover object-top"
                     />
                   </div>
                 )}
@@ -135,10 +136,10 @@ export function ProjectIndex() {
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                   <Link
                     href={`/work/${project.slug}`}
-                    className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-text hover:text-emerald-300"
+                    className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-text transition-colors group-hover:text-amber-300"
                   >
                     <span>Read case study</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                   <div className="flex items-center gap-3">
                     {project.demoUrl && (
@@ -166,7 +167,7 @@ export function ProjectIndex() {
                   </div>
                 </div>
               </div>
-            </Card>
+            </SpotlightCard>
           ))}
         </div>
       ) : (

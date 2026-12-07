@@ -46,7 +46,7 @@ export function Chip({
     <span
       className={`inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-sm leading-none transition-colors ${
         active
-          ? "border-emerald-400/50 bg-emerald-400/12 text-emerald-200"
+          ? "border-amber-400/55 bg-amber-400/14 text-amber-200"
           : "border-white/10 bg-surface-2/80 text-text-muted"
       }`}
     >
@@ -93,9 +93,9 @@ export function ButtonLink({
     "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors";
   const variants = {
     primary:
-      "bg-text text-bg hover:bg-zinc-200",
+      "bg-white text-black font-semibold shadow-[0_0_24px_-6px_rgba(255,255,255,0.45)] hover:bg-amber-200 hover:shadow-[0_0_28px_-4px_rgba(251,191,36,0.55)]",
     secondary:
-      "border border-white/14 bg-surface-2/90 text-text hover:border-white/28 hover:bg-zinc-800/90",
+      "border border-white/15 bg-surface-2/90 text-text hover:border-amber-400/45 hover:bg-zinc-900",
     ghost:
       "text-text-muted hover:bg-white/[0.05] hover:text-text",
   };
@@ -146,8 +146,9 @@ export function Section({
       {(eyebrow || title || description) && (
         <div className="mb-8 max-w-2xl md:mb-10">
           {eyebrow && (
-            <p className="mb-2 font-mono text-sm tracking-wider text-emerald-400 uppercase">
-              {eyebrow}
+            <p className="mb-2.5 inline-flex items-center gap-2 font-mono text-sm tracking-wider text-amber-300 uppercase">
+              <span className="inline-block h-1.5 w-1.5 rotate-45 bg-amber-400" aria-hidden="true" />
+              <span>{eyebrow}</span>
             </p>
           )}
           {title && (
