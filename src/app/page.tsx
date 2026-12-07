@@ -109,6 +109,9 @@ export default function Home() {
                   <span>View work</span>
                   <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
                 </ButtonLink>
+                <ButtonLink href="/resume" variant="secondary">
+                  <span>Résumé</span>
+                </ButtonLink>
                 <ButtonLink href="/work" variant="secondary">
                   <span>All 6 case studies</span>
                 </ButtonLink>

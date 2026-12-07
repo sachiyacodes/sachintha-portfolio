@@ -1,6 +1,7 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 import Link from "next/link";
 import { CopyCodeButton } from "@/components/CaseStudyInteractive";
+import { RESUME_PDF_PATH } from "@/data/resume";
 
 export function SiteFooter({ home = false }: { home?: boolean }) {
   return (
@@ -48,12 +49,20 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
                 <span>LinkedIn</span>
                 <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
               </a>
+              <a
+                href={RESUME_PDF_PATH}
+                download="Sachintha-Wijekoon-Resume.pdf"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-white/14 bg-surface-2 px-4 py-2.5 text-sm font-medium text-text transition-colors hover:border-white/28"
+              >
+                <Download className="h-4 w-4 text-text-muted" aria-hidden="true" />
+                <span>Résumé PDF</span>
+              </a>
             </div>
           </div>
         )}
 
         <div className="flex flex-col justify-between gap-4 border-t border-white/[0.08] pt-6 text-sm text-text-muted sm:flex-row sm:items-center">
-          <p>© 2026 Sachintha Wijekoon · Colombo, Sri Lanka</p>
+          <p>© 2026 Sachintha Wijekoon · Kandy, Sri Lanka</p>
           <div className="flex flex-wrap items-center gap-5">
             {!home && (
               <Link href="/" className="transition-colors hover:text-text">
@@ -62,6 +71,9 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
             )}
             <Link href="/work" className="transition-colors hover:text-text">
               All projects
+            </Link>
+            <Link href="/resume" className="transition-colors hover:text-text">
+              Résumé
             </Link>
             <a
               href="https://github.com/sachiyacodes"
