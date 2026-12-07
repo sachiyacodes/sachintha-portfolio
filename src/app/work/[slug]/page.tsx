@@ -9,6 +9,7 @@ import {
   InteractiveFlowDiagram,
 } from "@/components/CaseStudyInteractive";
 import { CaseStudyMedia } from "@/components/CaseStudyMedia";
+import { CaseStudyDemoSlot } from "@/components/demos/CaseStudyDemoSlot";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Badge, ButtonLink, Card, Chip } from "@/components/ui/primitives";
@@ -67,7 +68,13 @@ function EvaluationTableSection({ study }: { study: CaseStudy }) {
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        <div
+          className="overflow-x-auto"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: axe scrollable-region-focusable requires keyboard scroll access on narrow viewports
+          tabIndex={0}
+          role="region"
+          aria-labelledby="eval-table-heading"
+        >
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-white/[0.08] bg-surface-2/60 font-mono text-sm text-text-muted">
@@ -177,6 +184,8 @@ export default async function CaseStudyPage({
 
   const isDataMlFlagship = study.templateTier === "data-ml-flagship";
   const isSoftwareFlagship = study.templateTier === "software-flagship";
+  const hasInteractiveDemo =
+    study.slug === "touchline" || study.slug === "retailpulse";
 
   return (
     <div className="min-h-screen bg-bg text-text">
@@ -260,6 +269,11 @@ export default async function CaseStudyPage({
               <ButtonLink href={study.releaseUrl} variant="secondary" external>
                 <span>Release: {study.releaseLabel}</span>
                 <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
+              </ButtonLink>
+            )}
+            {hasInteractiveDemo && (
+              <ButtonLink href="#interactive-demo" variant="secondary">
+                <span>Interactive artifact ↓</span>
               </ButtonLink>
             )}
             {sourceAtCommit && (
@@ -356,6 +370,7 @@ export default async function CaseStudyPage({
             </div>
 
             <EvaluationTableSection study={study} />
+            <CaseStudyDemoSlot slug={study.slug} />
             <CodeBlockSection study={study} highlightedCode={highlightedCode} />
 
             <div className="mb-12">

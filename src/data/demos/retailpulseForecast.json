@@ -1,0 +1,571 @@
+{
+  "provenance": {
+    "repo": "sachiyacodes/retailpulse",
+    "commit": "64a501ae038b7f6e9e86e4484d8974a66a9dc627",
+    "currency": "GBP",
+    "syntheticTransactionsSha256": "c103ca060a4c537b693e34f5ba8c91176254c7932f8c154e0a3206bbe0a2fd41",
+    "uciInputSha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+    "uciCleanedSha256": "6099451960cb510cab9ec29f19d39b76571733b345919a3aa700c69323d04393",
+    "uciRawNote": "Raw UCI customer transaction rows are not redistributed in the repository; daily curve below uses the deterministic seed=42 synthetic demo series (10,738 rows), while fold & holdout metrics are verified on both the real 522,504-row UCI run and the synthetic demo."
+  },
+  "datasets": {
+    "uci": {
+      "id": "uci",
+      "label": "Real UCI Online Retail Audit (522,504 rows)",
+      "isSynthetic": false,
+      "cleanedRows": 522504,
+      "grossRevenueGbp": 10246820.87,
+      "dateRange": "2010-12-01 → 2011-12-09",
+      "selectedModel": "weekday_mean",
+      "horizonDays": 14,
+      "selectionRule": "lowest mean MAE across 3 expanding-window folds before final holdout",
+      "limitations": "Point forecasts only; no calibrated uncertainty. Zero-filled missing dates assume no sales.",
+      "windows": [
+        {
+          "id": "fold-1",
+          "label": "Fold 1",
+          "window": "2011-10-15 → 2011-10-28",
+          "trainEnd": "2011-10-14",
+          "isHoldout": false,
+          "weekdayMean": {
+            "mae": 7306.28,
+            "rmse": 10123.82,
+            "wapePct": 20.67
+          },
+          "seasonalNaive": {
+            "mae": 8067.86,
+            "rmse": 11727.66,
+            "wapePct": 22.82
+          }
+        },
+        {
+          "id": "fold-2",
+          "label": "Fold 2",
+          "window": "2011-10-29 → 2011-11-11",
+          "trainEnd": "2011-10-28",
+          "isHoldout": false,
+          "weekdayMean": {
+            "mae": 14590.96,
+            "rmse": 18242.55,
+            "wapePct": 31.34
+          },
+          "seasonalNaive": {
+            "mae": 16582.74,
+            "rmse": 19835.76,
+            "wapePct": 35.62
+          }
+        },
+        {
+          "id": "fold-3",
+          "label": "Fold 3",
+          "window": "2011-11-12 → 2011-11-25",
+          "trainEnd": "2011-11-11",
+          "isHoldout": false,
+          "weekdayMean": {
+            "mae": 11304.71,
+            "rmse": 19073.93,
+            "wapePct": 23.01
+          },
+          "seasonalNaive": {
+            "mae": 10346.07,
+            "rmse": 14427.99,
+            "wapePct": 21.05
+          }
+        },
+        {
+          "id": "holdout",
+          "label": "14-Day Holdout",
+          "window": "2011-11-26 → 2011-12-09",
+          "trainEnd": "2011-11-25",
+          "isHoldout": true,
+          "weekdayMean": {
+            "mae": 18629.45,
+            "rmse": 41086.66,
+            "wapePct": 32.07
+          },
+          "seasonalNaive": {
+            "mae": 20412.04,
+            "rmse": 42701.15,
+            "wapePct": 35.13
+          }
+        }
+      ]
+    },
+    "synthetic": {
+      "id": "synthetic",
+      "label": "Bundled Synthetic Demo (seed=42, 10,738 rows)",
+      "isSynthetic": true,
+      "cleanedRows": 10738,
+      "grossRevenueGbp": 392016,
+      "dateRange": "2023-01-01 → 2023-12-31",
+      "selectedModel": "weekday_mean",
+      "horizonDays": 14,
+      "selectionRule": "lowest mean MAE across 3 expanding-window folds before final holdout",
+      "limitations": "Point forecasts only; no calibrated uncertainty. Zero-filled missing dates assume no sales.",
+      "windows": [
+        {
+          "id": "fold-1",
+          "label": "Fold 1",
+          "window": "2023-11-06 → 2023-11-19",
+          "trainEnd": "2023-11-05",
+          "isHoldout": false,
+          "weekdayMean": {
+            "mae": 221.96,
+            "rmse": 276.76,
+            "wapePct": 16.51
+          },
+          "seasonalNaive": {
+            "mae": 420.73,
+            "rmse": 467.29,
+            "wapePct": 31.29
+          }
+        },
+        {
+          "id": "fold-2",
+          "label": "Fold 2",
+          "window": "2023-11-20 → 2023-12-03",
+          "trainEnd": "2023-11-19",
+          "isHoldout": false,
+          "weekdayMean": {
+            "mae": 362.6,
+            "rmse": 425.87,
+            "wapePct": 30.91
+          },
+          "seasonalNaive": {
+            "mae": 342.93,
+            "rmse": 424.38,
+            "wapePct": 29.24
+          }
+        },
+        {
+          "id": "fold-3",
+          "label": "Fold 3",
+          "window": "2023-12-04 → 2023-12-17",
+          "trainEnd": "2023-12-03",
+          "isHoldout": false,
+          "weekdayMean": {
+            "mae": 182.28,
+            "rmse": 226.9,
+            "wapePct": 15.44
+          },
+          "seasonalNaive": {
+            "mae": 333.54,
+            "rmse": 401.49,
+            "wapePct": 28.25
+          }
+        },
+        {
+          "id": "holdout",
+          "label": "14-Day Holdout",
+          "window": "2023-12-18 → 2023-12-31",
+          "trainEnd": "2023-12-17",
+          "isHoldout": true,
+          "weekdayMean": {
+            "mae": 339.14,
+            "rmse": 411,
+            "wapePct": 31.53
+          },
+          "seasonalNaive": {
+            "mae": 359.29,
+            "rmse": 495.08,
+            "wapePct": 33.4
+          }
+        }
+      ]
+    }
+  },
+  "syntheticDailySeries": [
+    {
+      "date": "2023-11-20",
+      "phase": "train",
+      "actual": 1187.25,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-11-21",
+      "phase": "train",
+      "actual": 1708.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-11-22",
+      "phase": "train",
+      "actual": 1654,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-11-23",
+      "phase": "train",
+      "actual": 1496.25,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-11-24",
+      "phase": "train",
+      "actual": 617.25,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-11-25",
+      "phase": "train",
+      "actual": 806,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-11-26",
+      "phase": "train",
+      "actual": 573.5,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-11-27",
+      "phase": "train",
+      "actual": 1266.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-11-28",
+      "phase": "train",
+      "actual": 1484.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-11-29",
+      "phase": "train",
+      "actual": 1422.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-11-30",
+      "phase": "train",
+      "actual": 1536.5,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-01",
+      "phase": "train",
+      "actual": 1046.25,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-02",
+      "phase": "train",
+      "actual": 1360.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-03",
+      "phase": "train",
+      "actual": 260.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-04",
+      "phase": "train",
+      "actual": 954.25,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-05",
+      "phase": "train",
+      "actual": 1513.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-06",
+      "phase": "train",
+      "actual": 1242,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-07",
+      "phase": "train",
+      "actual": 1036,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-08",
+      "phase": "train",
+      "actual": 1102.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-09",
+      "phase": "train",
+      "actual": 710.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-10",
+      "phase": "train",
+      "actual": 682.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-11",
+      "phase": "train",
+      "actual": 1820,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-12",
+      "phase": "train",
+      "actual": 1565,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-13",
+      "phase": "train",
+      "actual": 1108.5,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-14",
+      "phase": "train",
+      "actual": 1576.5,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-15",
+      "phase": "train",
+      "actual": 1369.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-16",
+      "phase": "train",
+      "actual": 869.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-17",
+      "phase": "train",
+      "actual": 976.75,
+      "weekdayMean": null,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2023-12-18",
+      "phase": "holdout",
+      "actual": 869.75,
+      "weekdayMean": 1498.66,
+      "seasonalNaive": 1820
+    },
+    {
+      "date": "2023-12-19",
+      "phase": "holdout",
+      "actual": 1214.5,
+      "weekdayMean": 1556.41,
+      "seasonalNaive": 1565
+    },
+    {
+      "date": "2023-12-20",
+      "phase": "holdout",
+      "actual": 1178,
+      "weekdayMean": 1400.75,
+      "seasonalNaive": 1108.5
+    },
+    {
+      "date": "2023-12-21",
+      "phase": "holdout",
+      "actual": 1804.5,
+      "weekdayMean": 1315.97,
+      "seasonalNaive": 1576.5
+    },
+    {
+      "date": "2023-12-22",
+      "phase": "holdout",
+      "actual": 1218,
+      "weekdayMean": 1260.22,
+      "seasonalNaive": 1369.75
+    },
+    {
+      "date": "2023-12-23",
+      "phase": "holdout",
+      "actual": 505.5,
+      "weekdayMean": 792.72,
+      "seasonalNaive": 869.75
+    },
+    {
+      "date": "2023-12-24",
+      "phase": "holdout",
+      "actual": 493.25,
+      "weekdayMean": 740.13,
+      "seasonalNaive": 976.75
+    },
+    {
+      "date": "2023-12-25",
+      "phase": "holdout",
+      "actual": 565.75,
+      "weekdayMean": 1498.66,
+      "seasonalNaive": 1820
+    },
+    {
+      "date": "2023-12-26",
+      "phase": "holdout",
+      "actual": 1489.25,
+      "weekdayMean": 1556.41,
+      "seasonalNaive": 1565
+    },
+    {
+      "date": "2023-12-27",
+      "phase": "holdout",
+      "actual": 995.5,
+      "weekdayMean": 1400.75,
+      "seasonalNaive": 1108.5
+    },
+    {
+      "date": "2023-12-28",
+      "phase": "holdout",
+      "actual": 1671.5,
+      "weekdayMean": 1315.97,
+      "seasonalNaive": 1576.5
+    },
+    {
+      "date": "2023-12-29",
+      "phase": "holdout",
+      "actual": 1312,
+      "weekdayMean": 1260.22,
+      "seasonalNaive": 1369.75
+    },
+    {
+      "date": "2023-12-30",
+      "phase": "holdout",
+      "actual": 1235.5,
+      "weekdayMean": 792.72,
+      "seasonalNaive": 869.75
+    },
+    {
+      "date": "2023-12-31",
+      "phase": "holdout",
+      "actual": 506,
+      "weekdayMean": 740.13,
+      "seasonalNaive": 976.75
+    },
+    {
+      "date": "2024-01-01",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 1262.13,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-02",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 1544.25,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-03",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 1301.69,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-04",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 1456.06,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-05",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 1228.28,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-06",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 911.63,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-07",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 650.44,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-08",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 1262.13,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-09",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 1544.25,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-10",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 1301.69,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-11",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 1456.06,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-12",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 1228.28,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-13",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 911.63,
+      "seasonalNaive": null
+    },
+    {
+      "date": "2024-01-14",
+      "phase": "forecast",
+      "actual": null,
+      "weekdayMean": 650.44,
+      "seasonalNaive": null
+    }
+  ]
+}
