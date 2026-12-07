@@ -88,7 +88,7 @@ export default function Home() {
           />
 
           <div className="relative mx-auto w-full max-w-[1200px] px-4 pt-14 pb-16 sm:px-6 md:pt-20 md:pb-24">
-            <Reveal>
+            <div>
               <p className="font-mono text-sm tracking-wider text-emerald-400 uppercase">
                 Sachintha Wijekoon · Data Science &amp; ML @ KDU
               </p>
@@ -121,7 +121,7 @@ export default function Home() {
                   <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
                 </ButtonLink>
               </div>
-            </Reveal>
+            </div>
 
             {/* Credibility strip — 100% repo-traceable metrics (no decorative logo marquee) */}
             <Reveal delay={0.08} className="mt-12 md:mt-16">
