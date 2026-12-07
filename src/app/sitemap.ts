@@ -6,10 +6,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (!siteUrl) return [];
 
   const base = new URL(siteUrl);
-  const routes = ["/", "/work", "/resume", ...caseStudies.map(({ slug }) => `/work/${slug}`)];
+  const routes = [
+    "/",
+    "/work",
+    "/resume",
+    "/contact",
+    ...caseStudies.map(({ slug }) => `/work/${slug}`),
+  ];
   return routes.map((route) => ({
     url: new URL(route, base).toString(),
     changeFrequency: "monthly",
-    priority: route === "/" ? 1 : route === "/work" || route === "/resume" ? 0.8 : 0.6,
+    priority:
+      route === "/"
+        ? 1
+        : route === "/work" || route === "/resume" || route === "/contact"
+          ? 0.8
+          : 0.6,
   }));
 }

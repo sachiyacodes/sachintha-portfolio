@@ -25,12 +25,12 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <div className="min-h-screen bg-bg text-text">
-      <SiteHeader />
+    <div className="page-theme-shell u-theme-dark min-h-screen bg-bg text-text">
+      <SiteHeader forceDark />
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[1040px] px-4 py-10 sm:px-6 md:py-14"
+        className="mx-auto w-full max-w-[1040px] overflow-x-clip px-4 py-10 sm:px-6 md:py-14"
       >
         {/* Top Action & Download Bar */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-400/20 bg-surface p-5 sm:p-6">
@@ -273,7 +273,7 @@ export default function ResumePage() {
                   <p className="mt-1 text-sm text-zinc-300">
                     {cert.issuer} · {cert.issued}
                   </p>
-                  <p className="mt-1 font-mono text-sm text-text-muted">
+                  <p className="mt-1 font-mono text-sm break-all text-text-muted">
                     Credential ID: {cert.credentialId}
                   </p>
                 </div>
