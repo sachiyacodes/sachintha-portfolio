@@ -19,6 +19,8 @@ test("every project slug has a matching case study in the approved hierarchy ord
       "commercelab",
       "landrop",
       "kdu-academic-advisor",
+      "dataflow",
+      "finguard",
     ],
   );
   assert.equal(caseStudies.length, projects.length);
@@ -49,8 +51,8 @@ test("every case study media item is a verified repository asset with valid dime
   const { caseStudies } = await import("../src/data/caseStudies.ts");
 
   for (const study of caseStudies) {
-    if (study.slug === "landrop") {
-      assert.equal(study.media.length, 0, "LanDrop has no committed GUI screenshot and must not use fabricated media");
+    if (["landrop", "dataflow", "finguard"].includes(study.slug)) {
+      assert.equal(study.media.length, 0, `${study.slug} has no committed UI screenshot and must not use fabricated media`);
       continue;
     }
     assert.ok(study.media.length >= 1, `${study.slug} should include verified screenshot media`);
