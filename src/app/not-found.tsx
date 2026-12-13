@@ -34,7 +34,7 @@ export default function NotFound() {
               <span>Back Home</span>
             </ButtonLink>
             <ButtonLink href="/work" variant="secondary">
-              <span>All 7 Projects</span>
+              <span>All 9 Projects</span>
             </ButtonLink>
           </div>
         </Card>
