@@ -160,17 +160,17 @@ export const projects: PortfolioProject[] = [
     accentHex: "#06B6D4",
     type: "Data Pipeline, PostgreSQL Warehouse & Forecasting",
     summary:
-      "Reproducible transaction cleaning pipeline feeding a 14-view PostgreSQL star schema, Streamlit analytics, and expanding-window revenue forecasts.",
+      "ETS improved on TSB by only 1.05%, so I kept the simpler baseline. Full-cohort weekly SKU forecasting across 1,067,371 real UCI Online Retail II rows (13 non-overlapping 4-week windows) with PostgreSQL star schema and Power BI.",
     proof:
-      "Verified on 541,909 real UCI Online Retail rows (exact Decimal SQL match on £10.25M) with a 14-day untouched holdout (32.07% vs 35.13% WAPE).",
+      "Full >=26-week cohort on real UCI Online Retail II: ETS 0.5927 vs TSB 0.5990 weighted RMSSE (1.05%, short of 5% pass mark; duplicate sensitivity 1.07% — verdict unchanged).",
     badges: [
-      { label: "Synthetic data", tone: "warn" },
+      { label: "Real data", tone: "success" },
       { label: "Audited", tone: "neutral" },
     ],
     stats: [
-      { value: "522,504", label: "Cleaned UCI lines verified", sourceRef: "docs/verification.md:43" },
-      { value: "14 views", label: "PostgreSQL star schema", sourceRef: "sql/analytics.sql" },
-      { value: "3 + 1", label: "Expanding folds + holdout", sourceRef: "docs/forecasting.md:18-22" },
+      { value: "1,003,214", label: "Cleaned UCI II rows verified", sourceRef: "docs/case-study-forecasting.md" },
+      { value: "1.05%", label: "ETS vs TSB (kept TSB)", sourceRef: "docs/case-study-forecasting.md" },
+      { value: "13 x 4w", label: "Rolling weekly backtest", sourceRef: "docs/case-study-forecasting.md" },
     ],
     stack: ["Python", "Pandas", "SQL", "PostgreSQL", "Streamlit", "Docker"],
     skillTags: [
@@ -336,6 +336,68 @@ export const projects: PortfolioProject[] = [
     featured: true,
     caveat:
       "Group project by KDU IT3182 Essentials of AI, Group 22. Curriculum rules are illustrative; no open-source license has been selected yet.",
+  },
+  {
+    slug: "dataflow",
+    number: "08",
+    title: "DataFlow",
+    shortTitle: "DataFlow",
+    category: "Analytics",
+    roleTier: "analytics-lead",
+    accentHex: "#0EA5E9",
+    type: "End-to-End ELT Warehouse (Postgres 16 + dbt)",
+    summary:
+      "Real data exposed bugs that my synthetic tests missed. Multi-source monthly ELT pipeline with strict schema contracts, quarantine tables, and a 4-model dbt star schema verified on 25 months of real Olist data.",
+    proof:
+      "Local Docker Postgres 16 + dbt build (4 models, 17 tests incl. 3 referential-integrity tests): PASS=21, exact 0.00 BRL CSV-to-mart + quarantine reconciliation across 99,441 orders and identical Pass 2 rerun.",
+    badges: [
+      { label: "Real data", tone: "success" },
+      { label: "Audited", tone: "neutral" },
+    ],
+    stats: [
+      { value: "99,441", label: "Real Olist orders reconciled", sourceRef: "docs/case-study-dataflow.md" },
+      { value: "21 / 21", label: "dbt models & RI tests pass", sourceRef: "docs/case-study-dataflow.md" },
+      { value: "0.00 BRL", label: "CSV-to-mart money delta", sourceRef: "docs/case-study-dataflow.md" },
+    ],
+    stack: ["Python", "PostgreSQL 16", "dbt", "Docker", "SQL", "GitHub Actions"],
+    skillTags: ["Python", "PostgreSQL", "SQL", "dbt", "Docker", "pytest"],
+    repoUrl: "https://github.com/sachiyacodes/dataflow",
+    href: "https://github.com/sachiyacodes/dataflow",
+    hrefLabel: "View DataFlow on GitHub",
+    featured: true,
+    caveat:
+      "Failure, crash-recovery, late-record, and schema-break tests in CI use synthetic fixtures; dim_customer uses Olist's order-scoped customer_id grain.",
+  },
+  {
+    slug: "finguard",
+    number: "09",
+    title: "FinGuard",
+    shortTitle: "FinGuard",
+    category: "ML",
+    roleTier: "ml-lead",
+    accentHex: "#EF4444",
+    type: "Chronological Fraud Detection & Capacity Evaluation",
+    summary:
+      "Fixing tied scores and tuning the model changed the picture, but boosting still didn't earn its place. Time-ordered evaluation on 284,807 real OpenML 1597 card transactions with margin ranking and bootstrap CIs.",
+    proof:
+      "At 0.5% review capacity, Logistic Regression caught 85.33% (64/75) vs regularised HGB 84.00% (63/75; PR-AUC 0.7850 vs 0.7438) — HGB missed the pre-set +5-pt gain bar, so Logistic Regression was kept.",
+    badges: [
+      { label: "Real data", tone: "success" },
+      { label: "Audited", tone: "neutral" },
+    ],
+    stats: [
+      { value: "284,807", label: "Real OpenML 1597 rows", sourceRef: "docs/case-study-finguard.md" },
+      { value: "85.33%", label: "Recall at 0.5% capacity", sourceRef: "docs/case-study-finguard.md" },
+      { value: "64 vs 63", label: "Frauds caught (LR vs HGB)", sourceRef: "docs/case-study-finguard.md" },
+    ],
+    stack: ["Python", "scikit-learn", "NumPy", "Pandas"],
+    skillTags: ["Python", "scikit-learn", "Time-Split Validation", "pytest"],
+    repoUrl: "https://github.com/sachiyacodes/finguard",
+    href: "https://github.com/sachiyacodes/finguard",
+    hrefLabel: "View FinGuard on GitHub",
+    featured: true,
+    caveat:
+      "V1-V28 are anonymised 2013 PCA features (no business reason codes claimed). Margin-ranking and HGB tuning were a v2 correction made after seeing the v1 test set.",
   },
 ];
 

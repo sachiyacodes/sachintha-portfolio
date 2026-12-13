@@ -224,10 +224,10 @@ export default async function CaseStudyPage({
                   className="inline-flex min-h-9 items-center gap-1.5 font-semibold text-[#09090B] transition-opacity hover:opacity-70"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  <span>ALL 7 PROJECTS</span>
+                  <span>ALL 9 PROJECTS</span>
                 </Link>
                 <span>
-                  CASE STUDY {study.number} / 07 ·{" "}
+                  CASE STUDY {study.number} / 09 ·{" "}
                   {isDataMlFlagship
                     ? "DATA / ML DEEP DIVE"
                     : isSoftwareFlagship

@@ -67,7 +67,7 @@ export function LiveCapabilityCards() {
             href="/work"
             className="ed-btn-secondary group w-fit"
           >
-            <span>All 7 Projects</span>
+            <span>All 9 Projects</span>
             <span
               aria-hidden="true"
               className="transition-transform duration-200 group-hover:translate-x-0.5"

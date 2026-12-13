@@ -887,6 +887,144 @@ export const caseStudies: CaseStudy[] = [
       "Individual feature allocation across Group 22 members is not documented in the repository README.",
     ],
   },
+  {
+    slug: "dataflow",
+    number: "08",
+    title: "Data",
+    titleAccent: "Flow",
+    fullTitle: "DataFlow",
+    category: "Analytics · Data Engineering",
+    templateTier: "data-ml-flagship",
+    accentHex: "#0EA5E9",
+    badges: [
+      { label: "Real data", tone: "success" },
+      { label: "Audited", tone: "neutral" },
+    ],
+    summary:
+      "Real data exposed bugs that my synthetic tests missed. Multi-source monthly ELT pipeline with strict schema contracts, quarantine tables, and a 4-model dbt star schema verified on 25 months of real Olist data.",
+    status: "Verified on local Docker Postgres 16 + dbt build (commit 23b3dbf / 53c0e86)",
+    role: "Sole author · data engineering, dbt modeling, and reconciliation testing.",
+    stack: ["Python", "PostgreSQL 16", "dbt", "Docker", "SQL", "GitHub Actions"],
+    sourceCommit: "53c0e86",
+    repo: "https://github.com/sachiyacodes/dataflow",
+    sourceDocs: [
+      { label: "Case Study", href: "https://github.com/sachiyacodes/dataflow/blob/main/docs/case-study-dataflow.md" },
+      { label: "Pass Conditions (pre-run)", href: "https://github.com/sachiyacodes/dataflow/blob/1c4f817/docs/pass-conditions.md" },
+    ],
+    media: [],
+    flow: ["Raw CSV/JSON", "Schema Contracts", "Postgres 16 Raw", "dbt Star Schema", "Reconciliation"],
+    flowNodes: [
+      { step: "Ingest", detail: "25 monthly Olist drops + FX + JSON status events" },
+      { step: "Contract", detail: "Pre-load schema check rejects renamed, extra, or bad-type columns" },
+      { step: "Load", detail: "Atomic Postgres 16 upsert + composite-key quarantine tables" },
+      { step: "Transform", detail: "dbt builds dim_customer, dim_product, dim_seller, fct_order_items" },
+      { step: "Verify", detail: "21/21 dbt models & RI tests + exact 0.00 BRL CSV-to-mart check" },
+    ],
+    problem:
+      "Can an incremental ELT pipeline ingest changing e-commerce data, recover atomically from mid-write failure, and produce reconciled star-schema marts?",
+    dataAndAudit:
+      "Real Olist Brazilian E-Commerce (2016-2018, 99,441 orders, 112,650 items, 13,591,643.70 BRL). Pass conditions committed at 1c4f817 before running on real data.",
+    evaluationTable: {
+      caption: "Real Olist stage-by-stage reconciliation (local Docker Postgres 16 + dbt build)",
+      sourceRef: "docs/case-study-dataflow.md",
+      columns: ["Stage", "Orders", "Items", "Price (BRL)", "Freight (BRL)"],
+      rows: [
+        { cells: ["Raw CSVs", "99,441", "112,650", "13,591,643.70", "2,251,909.54"] },
+        { cells: ["Loaded (raw.*)", "98,832", "112,643", "13,589,636.01", "2,251,776.74"] },
+        { cells: ["Quarantined", "609", "7", "2,007.69", "132.80"] },
+        { cells: ["Mart (fct_order_items)", "—", "112,643", "13,589,636.01", "2,251,776.74"], highlight: true },
+        { cells: ["Mart + Quarantined vs CSV", "0 diff", "0 diff", "0.00 diff", "0.00 diff"], highlight: true },
+      ],
+      footnote: "Pass 2 on the same Postgres 16 database (no reset) inserted 0 new rows and matched every count and total identically.",
+    },
+    approach: [
+      "Commit all 6 pass conditions (1c4f817) before touching real Olist CSVs.",
+      "Use one shared Python loader targeting SQLite locally or Postgres 16 via DATABASE_URL.",
+      "Build 4 dbt star-schema models with 17 data tests including 3 referential-integrity relationships.",
+    ],
+    decisions: [
+      { title: "Allow NULL review_score (08b05a9)", detail: "Real Olist had 754 valid unreviewed orders; allowing NULL recovered them while keeping unavailable orders (609) quarantined as a business rule." },
+      { title: "Composite quarantine PKs & orphan-item quarantine", detail: "Fixed Pass 2 quarantine duplication (1,363 -> 2,726) and quarantined 7 items belonging to unavailable orders so source == mart + quarantined." },
+      { title: "Composite order_item_key grain (e26ff90)", detail: "Real Olist had 9,802 multi-item orders that broke a naive unique(order_id) test; fixed to order_id || '-' || order_item_id." },
+    ],
+    evidence: [
+      { value: "99,441", label: "Real Olist orders reconciled", detail: "98,832 loaded + 609 unavailable quarantined = exact CSV count.", sourceRef: "docs/case-study-dataflow.md" },
+      { value: "21 / 21", label: "dbt build PASS (Postgres 16)", detail: "4 models + 17 tests including 3 relationships RI tests on both passes.", sourceRef: "docs/case-study-dataflow.md" },
+      { value: "0.00 BRL", label: "Money reconciliation delta", detail: "Exact match on 13,591,643.70 BRL price and 2,251,909.54 BRL freight.", sourceRef: "docs/case-study-dataflow.md" },
+    ],
+    limits: [
+      "Crash-recovery, late-record, and schema-break failure tests in CI use synthetic fixtures.",
+      "dim_customer (98,832 rows) uses Olist's order-scoped customer_id grain, not distinct persons (customer_unique_id).",
+      "Staging layer is omitted as a recorded scope simplification; marts read directly from validated raw.* tables.",
+    ],
+  },
+  {
+    slug: "finguard",
+    number: "09",
+    title: "Fin",
+    titleAccent: "Guard",
+    fullTitle: "FinGuard",
+    category: "ML · Financial Risk",
+    templateTier: "data-ml-flagship",
+    accentHex: "#EF4444",
+    badges: [
+      { label: "Real data", tone: "success" },
+      { label: "Audited", tone: "neutral" },
+    ],
+    summary:
+      "Fixing tied scores and tuning the model changed the picture, but boosting still didn't earn its place. Chronological fraud evaluation on 284,807 real OpenML 1597 card transactions.",
+    status: "Verified on real OpenML 1597 (pre-run spec b283a8d; v2 correction 5921a79)",
+    role: "Sole author · chronological split design, tie-free margin ranking, and bootstrap CIs.",
+    stack: ["Python", "scikit-learn", "NumPy", "Pandas"],
+    sourceCommit: "ada4db4",
+    repo: "https://github.com/sachiyacodes/finguard",
+    sourceDocs: [
+      { label: "Case Study", href: "https://github.com/sachiyacodes/finguard/blob/main/docs/case-study-finguard.md" },
+      { label: "Pass Conditions (pre-run)", href: "https://github.com/sachiyacodes/finguard/blob/b283a8d/docs/pass-conditions.md" },
+    ],
+    media: [],
+    flow: ["OpenML 1597 (keep Time)", "60/20/20 Time Split", "Val-Only Tune & Platt", "Margin Ranking", "Bootstrap 95% CI"],
+    flowNodes: [
+      { step: "Data", detail: "284,807 real ULB transactions (492 frauds), Time preserved from ARFF" },
+      { step: "Split", detail: "Strictly chronological 60% train / 20% val / 20% test (75 frauds)" },
+      { step: "Rank", detail: "Uncalibrated decision_function margins + earliest-Time tie-break" },
+      { step: "Calibrate", detail: "Platt/sigmoid calibration on validation only for Brier score" },
+      { step: "Gate", detail: "+5 recall pts at 0.5% capacity with 95% CI > 0 (missed -> kept LR)" },
+    ],
+    problem:
+      "On real Time-ordered card transactions, does a regularised gradient-boosted classifier catch at least +5 recall points more fraud than Logistic Regression at 0.5% review capacity?",
+    dataAndAudit:
+      "OpenML 1597 (ULB Credit Card Fraud, DbCL v1.0, needs no account). Loaded directly from creditcard.arff.gz because fetch_openml drops Time by default.",
+    evaluationTable: {
+      caption: "Untouched test set (56,962 rows, 75 frauds) — v2 margin ranking with 500-draw bootstrap 95% CIs",
+      sourceRef: "docs/case-study-finguard.md",
+      columns: ["Capacity", "Logistic (Prec / Recall)", "Regularised HGB (Prec / Recall)", "Gain (HGB - LR, pts [95% CI])"],
+      rows: [
+        { cells: ["0.1%", "89.47% / 68.00%", "89.47% / 68.00%", "0.00 [-3.87, +8.39]"] },
+        { cells: ["0.5%", "22.46% / 85.33% (64/75)", "22.11% / 84.00% (63/75)", "-1.33 [-5.80, +3.08]"], highlight: true },
+        { cells: ["1.0%", "11.40% / 86.67%", "11.58% / 88.00%", "+1.33 [0.00, +4.33]"] },
+      ],
+      footnote: "Test PR-AUC (margin): HGB 0.7850 vs Logistic 0.7438. Kept Logistic Regression because HGB missed the pre-set +5-pt gain bar.",
+    },
+    approach: [
+      "Commit the +5 recall-point pass mark at 0.5% capacity (b283a8d) before running on OpenML 1597.",
+      "Rank review queues by uncalibrated decision_function margins to avoid piecewise-constant calibration ties.",
+      "Break any remaining ties deterministically by earliest transaction Time in both point estimates and bootstrap.",
+    ],
+    decisions: [
+      { title: "Separate tie-fix from tuning (v2 correction)", detail: "v1 isotonic calibration created 741 tied HGB scores at 0.5%/1.0%; margin ranking fixed the ties, while a 4-config val-only HGB grid lifted raw PR-AUC from 0.3354 to 0.7850." },
+      { title: "Keep Logistic Regression on pre-set bar", detail: "At 0.5% capacity the two models differed by one fraud (64 vs 63 of 75), so Logistic Regression was kept because boosting missed the pre-set gain." },
+    ],
+    evidence: [
+      { value: "85.33%", label: "Logistic recall at 0.5%", detail: "Catches 64 of 75 test frauds while reviewing only 0.5% of transactions.", sourceRef: "docs/case-study-finguard.md" },
+      { value: "0.7850", label: "Regularised HGB PR-AUC", detail: "Higher overall PR-AUC than Logistic (0.7438), yet missed +5-pt capacity bar.", sourceRef: "docs/case-study-finguard.md" },
+      { value: "b283a8d", label: "Pre-run spec commit", detail: "Pass mark committed before first run; v2 correction explicitly disclosed.", sourceRef: "docs/case-study-finguard.md" },
+    ],
+    limits: [
+      "V1-V28 are anonymised 2013 PCA components; no business reason codes or current-fraud claims are made.",
+      "v2 margin ranking and HGB tuning were a correction made after seeing the v1 test set.",
+    ],
+  },
 ];
 
 export function caseStudyBySlug(slug: string) {
