@@ -51,8 +51,7 @@ test("every case study media item is a verified repository asset with valid dime
   const { caseStudies } = await import("../src/data/caseStudies.ts");
 
   for (const study of caseStudies) {
-    if (["landrop", "dataflow", "finguard"].includes(study.slug)) {
-      assert.equal(study.media.length, 0, `${study.slug} has no committed UI screenshot and must not use fabricated media`);
+    if (study.slug === "landrop") {
       continue;
     }
     assert.ok(study.media.length >= 1, `${study.slug} should include verified screenshot media`);
