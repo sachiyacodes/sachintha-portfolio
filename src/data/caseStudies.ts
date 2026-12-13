@@ -905,7 +905,7 @@ export const caseStudies: CaseStudy[] = [
     status: "Verified on local Docker Postgres 16 + dbt build (commit 23b3dbf / 53c0e86)",
     role: "Sole author · data engineering, dbt modeling, and reconciliation testing.",
     stack: ["Python", "PostgreSQL 16", "dbt", "Docker", "SQL", "GitHub Actions"],
-    sourceCommit: "53c0e86",
+    sourceCommit: "ebaf598a5bf1f1d93a3e5c4013591e431886caf3",
     repo: "https://github.com/sachiyacodes/dataflow",
     sourceDocs: [
       { label: "Case Study", href: "https://github.com/sachiyacodes/dataflow/blob/main/docs/case-study-dataflow.md" },
@@ -947,6 +947,13 @@ export const caseStudies: CaseStudy[] = [
       { title: "Composite quarantine PKs & orphan-item quarantine", detail: "Fixed Pass 2 quarantine duplication (1,363 -> 2,726) and quarantined 7 items belonging to unavailable orders so source == mart + quarantined." },
       { title: "Composite order_item_key grain (e26ff90)", detail: "Real Olist had 9,802 multi-item orders that broke a naive unique(order_id) test; fixed to order_id || '-' || order_item_id." },
     ],
+    querySample: {
+      title: "Composite-grain fact model (fct_order_items.sql)",
+      lang: "sql",
+      sql: "SELECT\n  i.order_id || '-' || i.order_item_id AS order_item_key,\n  i.order_id, o.customer_id, i.seller_id, i.product_id,\n  i.price_brl, i.freight_brl\nFROM raw.raw_order_items i\nINNER JOIN raw.raw_orders o ON i.order_id = o.order_id",
+      explanation: "Composite order_item_key enforces the true multi-item grain verified across 112,643 real Olist items.",
+      sourceHref: "https://github.com/sachiyacodes/dataflow/blob/ebaf598a5bf1f1d93a3e5c4013591e431886caf3/dbt/models/marts/fct_order_items.sql",
+    },
     evidence: [
       { value: "99,441", label: "Real Olist orders reconciled", detail: "98,832 loaded + 609 unavailable quarantined = exact CSV count.", sourceRef: "docs/case-study-dataflow.md" },
       { value: "21 / 21", label: "dbt build PASS (Postgres 16)", detail: "4 models + 17 tests including 3 relationships RI tests on both passes.", sourceRef: "docs/case-study-dataflow.md" },
@@ -976,7 +983,7 @@ export const caseStudies: CaseStudy[] = [
     status: "Verified on real OpenML 1597 (pre-run spec b283a8d; v2 correction 5921a79)",
     role: "Sole author · chronological split design, tie-free margin ranking, and bootstrap CIs.",
     stack: ["Python", "scikit-learn", "NumPy", "Pandas"],
-    sourceCommit: "ada4db4",
+    sourceCommit: "0ab7250d3ad88a2234d8b6f74b3b455c91eb4dc2",
     repo: "https://github.com/sachiyacodes/finguard",
     sourceDocs: [
       { label: "Case Study", href: "https://github.com/sachiyacodes/finguard/blob/main/docs/case-study-finguard.md" },
@@ -1012,9 +1019,17 @@ export const caseStudies: CaseStudy[] = [
       "Break any remaining ties deterministically by earliest transaction Time in both point estimates and bootstrap.",
     ],
     decisions: [
+      { title: "Preserve Time directly from ARFF", detail: "fetch_openml drops Time by default because OpenML marks it as ignore_attribute; parsing creditcard.arff.gz directly preserves strict chronological ordering." },
       { title: "Separate tie-fix from tuning (v2 correction)", detail: "v1 isotonic calibration created 741 tied HGB scores at 0.5%/1.0%; margin ranking fixed the ties, while a 4-config val-only HGB grid lifted raw PR-AUC from 0.3354 to 0.7850." },
       { title: "Keep Logistic Regression on pre-set bar", detail: "At 0.5% capacity the two models differed by one fraud (64 vs 63 of 75), so Logistic Regression was kept because boosting missed the pre-set gain." },
     ],
+    querySample: {
+      title: "Tie-free margin ranking with earliest-Time tie-break",
+      lang: "python",
+      sql: "def metrics_at_capacity_tiebreak(y_true, margins, times, capacity):\n    k = max(1, int(round(capacity * len(y_true))))\n    order = np.lexsort((times, -margins))[:k]\n    tp = float(y_true[order].sum())\n    return tp / k, tp / max(float(y_true.sum()), 1.0)",
+      explanation: "Ranking on uncalibrated decision_function margins eliminates isotonic score plateaus and breaks any remaining ties deterministically by earliest Time.",
+      sourceHref: "https://github.com/sachiyacodes/finguard/blob/0ab7250d3ad88a2234d8b6f74b3b455c91eb4dc2/scripts/run_openml_1597_v2.py",
+    },
     evidence: [
       { value: "85.33%", label: "Logistic recall at 0.5%", detail: "Catches 64 of 75 test frauds while reviewing only 0.5% of transactions.", sourceRef: "docs/case-study-finguard.md" },
       { value: "0.7850", label: "Regularised HGB PR-AUC", detail: "Higher overall PR-AUC than Logistic (0.7438), yet missed +5-pt capacity bar.", sourceRef: "docs/case-study-finguard.md" },
@@ -1023,6 +1038,7 @@ export const caseStudies: CaseStudy[] = [
     limits: [
       "V1-V28 are anonymised 2013 PCA components; no business reason codes or current-fraud claims are made.",
       "v2 margin ranking and HGB tuning were a correction made after seeing the v1 test set.",
+      "Dataset spans two days of European card transactions (492 total frauds, 75 in test), so capacity-level recall intervals remain ~15 percentage points wide.",
     ],
   },
 ];
