@@ -45,8 +45,8 @@ const MEGA_PANELS: Record<MenuPanelId, { heading: string; cards: MegaCard[] }> =
       },
       {
         id: "proj-sql",
-        eyebrow: "03–07 · Warehouse & Full Index",
-        title: "RetailPulse, UD Camera & All 7",
+        eyebrow: "03–09 · Warehouse & Full Index",
+        title: "RetailPulse, DataFlow, FinGuard & All 9",
         description: "522,504 UCI rows across 14 SQL views, retail POS, GA4, and C# LAN streaming.",
         href: "/work",
         icon: "sql",
@@ -800,7 +800,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                       onClick={() => setMobileOpen(false)}
                       className="flex min-h-11 items-center rounded-xl px-3.5 text-base font-medium text-[#09090B] hover:bg-[#EAE6E4]"
                     >
-                      All 7 Case Studies
+                      All 9 Case Studies
                     </Link>
                     <Link
                       href="/resume"
@@ -882,7 +882,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                 className="inline-flex items-center gap-1 font-mono text-xs font-medium tracking-wider uppercase transition-opacity hover:opacity-75"
                 style={{ color: "var(--theme-text)" }}
               >
-                <span>{activeMenu === "resources" ? "Open Résumé" : "View All 7"}</span>
+                <span>{activeMenu === "resources" ? "Open Résumé" : "View All 9"}</span>
                 <span aria-hidden="true">→</span>
               </Link>
             </div>

@@ -28,7 +28,7 @@ export function CaseStudyMedia({
           No application screenshot committed in source
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#524B4B]">
-          No live Windows GUI capture is stored in the reviewed repository checkout. Per portfolio evidence rules, no decorative or fabricated interface mockup is substituted here.
+          No UI screenshot is stored in this repository checkout. Per portfolio evidence rules, no decorative or fabricated interface mockup is substituted here.
         </p>
       </section>
     );
