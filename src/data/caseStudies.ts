@@ -911,7 +911,15 @@ export const caseStudies: CaseStudy[] = [
       { label: "Case Study", href: "https://github.com/sachiyacodes/dataflow/blob/main/docs/case-study-dataflow.md" },
       { label: "Pass Conditions (pre-run)", href: "https://github.com/sachiyacodes/dataflow/blob/1c4f817/docs/pass-conditions.md" },
     ],
-    media: [],
+    media: [
+      {
+        src: "/images/dataflow/reconciliation.png",
+        alt: "DataFlow Postgres 16 and dbt build reconciliation summary across 99,441 real Olist orders with 21/21 passing checks",
+        caption: "Real 25-month Olist reconciliation on local Docker Postgres 16 + dbt build (Pass 1 & Pass 2 identical).",
+        width: 1200,
+        height: 760,
+      },
+    ],
     flow: ["Raw CSV/JSON", "Schema Contracts", "Postgres 16 Raw", "dbt Star Schema", "Reconciliation"],
     flowNodes: [
       { step: "Ingest", detail: "25 monthly Olist drops + FX + JSON status events" },
@@ -989,7 +997,15 @@ export const caseStudies: CaseStudy[] = [
       { label: "Case Study", href: "https://github.com/sachiyacodes/finguard/blob/main/docs/case-study-finguard.md" },
       { label: "Pass Conditions (pre-run)", href: "https://github.com/sachiyacodes/finguard/blob/b283a8d/docs/pass-conditions.md" },
     ],
-    media: [],
+    media: [
+      {
+        src: "/images/finguard/evaluation.png",
+        alt: "FinGuard OpenML 1597 chronological fraud evaluation comparing Logistic Regression vs Regularised HGB at 0.1%, 0.5%, and 1.0% review capacity",
+        caption: "Real OpenML 1597 untouched test results (v2 margin ranking, earliest-Time tie-break, 500-draw bootstrap 95% CIs).",
+        width: 1200,
+        height: 760,
+      },
+    ],
     flow: ["OpenML 1597 (keep Time)", "60/20/20 Time Split", "Val-Only Tune & Platt", "Margin Ranking", "Bootstrap 95% CI"],
     flowNodes: [
       { step: "Data", detail: "284,807 real ULB transactions (492 frauds), Time preserved from ARFF" },
