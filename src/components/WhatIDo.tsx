@@ -62,8 +62,8 @@ export function WhatIDo() {
               className="area-panel group relative flex min-h-[430px] min-w-0 flex-col overflow-hidden rounded-[28px] text-[#09090B] lg:min-h-0"
               style={{ background: area.background }}
             >
-              <span className="block p-6 sm:p-8 lg:w-[380px]">
-                <span className="block max-w-[270px] text-[1.9rem] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-4xl">
+              <span className="block p-6 sm:p-8 lg:w-[360px] lg:p-6 xl:w-[380px] xl:p-8">
+                <span className="block max-w-[270px] text-[1.9rem] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-4xl lg:max-w-[172px] lg:text-[1.75rem] xl:max-w-[222px] xl:text-4xl">
                   {area.title}
                 </span>
                 <span className="area-copy mt-4 block text-base leading-relaxed">
@@ -71,7 +71,7 @@ export function WhatIDo() {
                   <span className="mt-3 block font-semibold underline underline-offset-4">{area.cta}</span>
                 </span>
               </span>
-              <span className="area-shot absolute top-[250px] left-6 block w-[620px] overflow-hidden rounded-tl-2xl shadow-[0_24px_60px_-20px_rgba(9,9,11,0.5)] sm:left-8 lg:top-[268px] lg:w-[720px]">
+              <span className="area-shot absolute top-[250px] left-6 block w-[620px] overflow-hidden rounded-tl-2xl shadow-[0_24px_60px_-20px_rgba(9,9,11,0.5)] sm:left-8 lg:top-[296px] lg:w-[720px]">
                 <Image
                   src={area.image.src}
                   alt=""
