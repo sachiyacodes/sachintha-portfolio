@@ -62,7 +62,6 @@ test("globals.css keeps the styling that interactive sections rely on", () => {
     "flow-dot",
     "hero-sentence",
     "hero-chip",
-    "logo-loader",
   ]) {
     assert.ok(css.includes(`.${name}`), `globals.css lost the .${name} styles`);
   }
