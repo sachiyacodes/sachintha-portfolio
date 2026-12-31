@@ -117,7 +117,7 @@ export function ProjectIndex() {
                       </span>
                       <span className={`block ${wide ? "mt-3 lg:mt-0" : "mt-3"}`}>
                         <span className="block text-lg leading-snug">{look.line}</span>
-                        <span className={`mt-2 block text-sm ${look.dark ? "text-white/80" : "text-[#3B322F]"}`}>
+                        <span className={`mt-2 block text-sm ${look.dark ? "text-white" : "text-[#3B322F]"}`}>
                           {project.stack.slice(0, 3).join(", ")}
                           {status && ` (${status.toLowerCase()})`}
                         </span>

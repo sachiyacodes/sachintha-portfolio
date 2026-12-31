@@ -891,16 +891,16 @@ export const caseStudies: CaseStudy[] = [
     badges: [{ label: "Prerelease", tone: "warn" }],
     summary:
       "A Windows app that sends files and folders straight between PCs on the same network, with no cloud upload. It is an early release, and transfers are not encrypted.",
-    status: "v2.0.1-rc.1 prerelease · physical two-PC & WiFi Direct hardware checks pending",
+    status: "v2.1.0-rc.1 prerelease · two-PC & hotspot checks pending",
     role: "Primary repository author Sachintha Wijekoon; repository commit history also records GitHub Copilot coding-agent commits.",
     stack: ["C#", "WPF", ".NET 10", "TCP / UDP Sockets", "LZ4"],
-    sourceCommit: "3ab0a35b6822a7b08a72f6d7374f7f211044d47e",
+    sourceCommit: "2ba2c894c30bc6770524c58dd526006613eda46c",
     repo: landropRepo,
-    releaseUrl: `${landropRepo}/releases/tag/v2.0.1-rc.1`,
-    releaseLabel: "v2.0.1-rc.1 prerelease",
+    releaseUrl: `${landropRepo}/releases/tag/v2.1.0-rc.1`,
+    releaseLabel: "v2.1.0-rc.1 prerelease",
     sourceDocs: [
-      { label: "Release verification gates", href: `${landropRepo}/blob/3ab0a35b6822a7b08a72f6d7374f7f211044d47e/docs/release-verification.md` },
-      { label: "Current README & security notes", href: `${landropRepo}/blob/3ab0a35b6822a7b08a72f6d7374f7f211044d47e/README.md` },
+      { label: "Release verification gates", href: `${landropRepo}/blob/2ba2c894c30bc6770524c58dd526006613eda46c/docs/release-verification.md` },
+      { label: "Current README & security notes", href: `${landropRepo}/blob/2ba2c894c30bc6770524c58dd526006613eda46c/README.md` },
       { label: "GitHub Releases", href: `${landropRepo}/releases` },
     ],
     media: [
@@ -956,7 +956,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Pause-friendly inter-frame idle behavior",
         detail:
-          "Once accepted, waiting between frames has no idle timeout so either peer can pause and resume; cancelling deletes only the active partial file while preserving earlier completed batch files.",
+          "Once accepted, waiting between frames has no idle timeout so either peer can pause and resume; the receiver holds the sender to the accepted size and file count, and reports missing files as an incomplete transfer; cancelling deletes only the active partial file while preserving earlier completed batch files.",
       },
       {
         title: "Honest separation of corruption checks from cryptography",
@@ -965,12 +965,12 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     evidence: [
-      { value: "TCP 55001", label: "Streaming transfer port", detail: "Paired with UDP 55002 subnet peer discovery (both user-configurable).", sourceRef: "README.md:112-115" },
+      { value: "TCP 55001", label: "Streaming transfer port", detail: "Paired with UDP 55002 subnet peer discovery (both user-configurable).", sourceRef: "README.md:104-105" },
       { value: "4 MiB", label: "Raw/decompressed chunk cap", detail: "Control payloads capped at 64 KiB; pooled buffers prevent unbounded allocations.", sourceRef: "StreamExtensions.cs:19-20" },
       { value: "30 sec", label: "Handshake & read timeout", detail: "Verified by automated loopback checks in tests/LanDrop.Checks.", sourceRef: "FileReceiver.cs:36" },
     ],
     limits: [
-      "v2.0.1-rc.1 is an unsigned Windows prerelease; two physical PCs, WiFi Direct hardware, and mixed-version peers still require manual verification.",
+      "v2.1.0-rc.1 is an unsigned Windows prerelease, tried on one PC sending to itself. Two separate PCs, the hotspot and mixed versions still need testing.",
       "Plaintext TCP transport — no TLS/end-to-end encryption or cryptographic peer authentication.",
       "No committed multi-gigabyte hardware throughput benchmark is claimed.",
       "No verified live WPF application screenshot is committed in the repository yet (presented without fabricated UI).",

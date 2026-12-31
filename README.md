@@ -1,49 +1,60 @@
-# Sachintha Wijekoon — Portfolio
+# Sachintha Wijekoon's portfolio
 
-Live site: **[sachinthawijekoon.vercel.app](https://sachinthawijekoon.vercel.app)**
+The code behind [sachinthawijekoon.vercel.app](https://sachinthawijekoon.vercel.app): nine data, machine learning and software projects, each with its results and its limits. You can reuse the code for your own site.
 
-An editorial personal portfolio built with Next.js 16 App Router, React 19, and TypeScript. It presents nine evidence-led software, data analytics, and machine-learning research case studies with self-hosted typography (`next/font`), responsive image optimization (`next/image`), a persisted light/dark theme, reduced-motion support, and commit-pinned source disclosures.
+[![The homepage: "Hi, I'm Sachintha. I turn messy data into tested models and working apps."](docs/images/home.png)](https://sachinthawijekoon.vercel.app)
 
-## Run locally (Windows PowerShell)
+## Worth a look
 
-Requirements: Node.js 22+ and npm.
+- **[Beat my model](https://sachinthawijekoon.vercel.app/#play).** Guess five real Premier League results against my football model's saved predictions.
+- **[Case studies](https://sachinthawijekoon.vercel.app/work).** What each project does, how it was tested, and what it does not do.
+- **Motion that stays out of the way.** Animations switch off when your device asks for reduced motion, and every page can be read without JavaScript.
 
-```powershell
+## Run it
+
+You need Node.js 22 or newer. The same commands work on Windows, Mac and Linux.
+
+```bash
+git clone https://github.com/sachiyacodes/sachintha-portfolio.git
+cd sachintha-portfolio
 npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:3000`. If port 3000 is occupied, use the alternate URL printed by Next.js.
+Open <http://127.0.0.1:3000>.
 
-## Quality checks
+Before you change anything important, run the same checks as GitHub does:
 
-```powershell
+```bash
 npm run lint
 npm run typecheck
 npm test
 npm run build
 ```
 
-Stop any running development server before building so Next.js can write cleanly to `.next` (or pass `$env:NEXT_BUILD_DIR = ".next-verify"` for an isolated build). GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` on every push and pull request.
+Stop the development server before you build.
 
-## Routes
+## Where things are
 
-- `/` — Recruiter-first introduction, role-focus navigation, flagship project scenes, capabilities summary, and contact.
-- `/work` — Filterable archive of all nine projects (`Analytics`, `Software`, `Research`, `Group work`).
-- `/work/[slug]` — Deep-dive engineering case studies with authentic captures/architecture diagrams, system flows, technical decisions, commit-pinned SQL/evidence, and honest limitations.
-- `not-found` (`404`) — Branded editorial fallback route.
-- `/dev/palette` — Local development palette laboratory; excluded from `sitemap.xml`, blocked in `robots.txt`, and disabled (`404`) in production.
+| Folder | What is in it |
+|---|---|
+| `src/app/` | Pages: home, `/work`, `/work/[slug]`, `/resume`, `/contact` and the 404 page |
+| `src/components/` | Sections, the match game and the project demos |
+| `src/data/` | All text and numbers: projects, case studies and résumé |
+| `tests/` | Checks on facts, links and styles, and that no private details reach the résumé |
+| `scripts/` | Builds the résumé PDF from the same data as the résumé page (`npm run resume:pdf`, needs Chrome) |
 
-## Privacy and evidence rules
+To make it your own, start with `src/data/`, then replace the images in `public/images/`.
 
-- **UD Camera (`public/images/ud-camera-dashboard-sanitized.png`)**: Authentic dashboard capture with account identity, exact amounts, chart values, and dates obscured for privacy. The private repository remains unlinked.
-- **CommerceLab & RetailPulse**: Bundled dashboard samples use deterministic synthetic data; optional BigQuery / PostgreSQL warehouse paths are documented with exact boundaries.
-- **Touchline**: Historical Premier League probability research using strict chronological splits and locked promotion gates—not live betting advice.
-- **LanDrop**: C# / WPF local-network streaming prerelease (`v2.0.1-rc.1`), illustrated via an audited protocol architecture diagram (`public/images/landrop/protocol-flow.svg`) and clear plaintext-LAN disclosures.
-- **KDU Academic Advisor**: Group 22 collaborative educational prototype (`IT3182 Essentials of AI`).
+Built with Next.js, React, TypeScript, Tailwind CSS, Motion and GSAP. When you deploy, set `SITE_URL` to your own address so that link previews and the sitemap are right.
 
-Full commit-pinned verification notes live in `docs/PORTFOLIO_EVIDENCE.md` and `docs/content-facts.md`.
+## About the project pages
 
-## Deployment configuration
+- CommerceLab and the RetailPulse dashboard pictures use made-up data, and say so.
+- UD Camera is a private project. Its screenshot has the account and all business figures hidden.
+- Touchline is historical research, not betting advice.
+- Academic Advisor was built by a university group.
 
-Set `SITE_URL=https://sachinthawijekoon.vercel.app` in the deployment environment so Next.js emits exact per-route canonical URLs, Open Graph URLs, `sitemap.xml`, and `robots.txt`.
+## Licence
+
+The code is under the [MIT licence](LICENSE). My photo, résumé, writing and project screenshots are not: see [what is not covered](CONTENT-LICENSE.md).

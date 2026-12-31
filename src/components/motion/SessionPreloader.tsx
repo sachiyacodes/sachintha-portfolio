@@ -274,6 +274,7 @@ export function SessionPreloader() {
   return (
     <div
       ref={wrapRef}
+      data-intro
       aria-hidden="true"
       className="pointer-events-auto fixed inset-0 z-[120] flex items-center justify-between bg-[#F5F3F2] px-6 sm:px-12"
     >
