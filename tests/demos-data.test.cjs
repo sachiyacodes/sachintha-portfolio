@@ -107,3 +107,21 @@ test("RetailPulse forecast JSON preserves verified UCI and synthetic holdout inv
   assert.equal(series.filter((p) => p.phase === "holdout").length, 14);
   assert.equal(series.filter((p) => p.phase === "forecast").length, 14);
 });
+
+test("homepage match game uses unaltered fixtures picked by position", async () => {
+  const { GAME_ROUNDS } = await import("../src/data/demos/matchGame.ts");
+  const source = JSON.parse(
+    fs.readFileSync(path.join(__dirname, "../src/data/demos/touchlineConfirmation.json"), "utf8"),
+  );
+  const matches = GAME_ROUNDS.flat();
+  assert.deepEqual(
+    matches.map((m) => m.index).sort((a, b) => a - b),
+    Array.from({ length: 15 }, (_, i) => 12 + 25 * i),
+  );
+  for (const m of matches) {
+    const f = source.fixtures[m.index];
+    assert.equal(m.date, f.d);
+    assert.equal(m.result, f.r);
+    assert.deepEqual(m.probs, f.bp);
+  }
+});
