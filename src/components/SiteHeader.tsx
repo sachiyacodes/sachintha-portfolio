@@ -15,7 +15,6 @@ type MenuPanelId = "projects" | "resources";
 
 type MegaCard = {
   id: string;
-  eyebrow: string;
   title: string;
   description: string;
   href: string;
@@ -25,59 +24,53 @@ type MegaCard = {
 
 const MEGA_PANELS: Record<MenuPanelId, { heading: string; cards: MegaCard[] }> = {
   projects: {
-    heading: "Audited Engineering & Data Case Studies",
+    heading: "Start with these",
     cards: [
       {
         id: "proj-94x",
-        eyebrow: "01 · Founder & Edge Platform",
-        title: "94X — Agency Platform, CMS & CRM",
-        description: "Founded 94X (Tech · Live · Social); built on Next.js 16, Drizzle, Postgres & Workers.",
+        title: "94X",
+        description: "The agency I founded, with its website, enquiry CRM and content system.",
         href: "/work/94x",
         icon: "pos",
       },
       {
         id: "proj-ml",
-        eyebrow: "02 · Probabilistic ML",
-        title: "Touchline — EPL Probabilities",
-        description: "6,080 EPL matches evaluated out of time with locked confirmation gates.",
+        title: "Touchline",
+        description: "Match probabilities tested on 380 games the model had never seen.",
         href: "/work/touchline",
         icon: "ml",
       },
       {
         id: "proj-sql",
-        eyebrow: "03–09 · Warehouse & Full Index",
-        title: "RetailPulse, DataFlow, FinGuard & All 9",
-        description: "522,504 UCI rows across 14 SQL views, retail POS, GA4, and C# LAN streaming.",
-        href: "/work",
+        title: "FinGuard",
+        description: "A fraud study on 284,807 real card payments.",
+        href: "/work/finguard",
         icon: "sql",
       },
     ],
   },
   resources: {
-    heading: "Interactive Explorers, Résumé & Source Proofs",
+    heading: "Find me elsewhere",
     cards: [
       {
         id: "res-94x",
-        eyebrow: "Founder · Live Agency Site",
-        title: "94X (94X Tech · Live · Social)",
-        description: "Visit the live 94X independent Sri Lankan agency website.",
+        title: "94X website",
+        description: "See the agency I founded, live.",
         href: "https://94x-site.94xglobal.workers.dev",
         external: true,
         icon: "graph",
       },
       {
         id: "res-resume",
-        eyebrow: "1-Page ATS Document",
-        title: "Technical Résumé & PDF",
-        description: "Clean scannable résumé online, plus the full 1-page ATS PDF download.",
+        title: "Résumé",
+        description: "Read it online or download the one-page PDF.",
         href: "/resume",
         icon: "resume",
       },
       {
         id: "res-github",
-        eyebrow: "Public Repositories",
-        title: "GitHub (@sachiyacodes)",
-        description: "Tagged source releases, SQL warehouse views, and interactive ML demos.",
+        title: "GitHub",
+        description: "The code behind my public projects.",
         href: "https://github.com/sachiyacodes",
         external: true,
         icon: "demos",
@@ -310,7 +303,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
     gsap.registerPlugin(Flip, ScrollTrigger);
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Tab" || e.key.startsWith("Arrow")) {
+      if (e.key === "Tab" || e.key?.startsWith("Arrow")) {
         keyboardModeRef.current = true;
       }
       if (e.key === "Escape") {
@@ -609,7 +602,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
               />
 
               <Link
-                href="/#pipeline"
+                href="/#play"
                 onMouseEnter={(e) => {
                   cancelCloseTimer();
                   setActiveMenu(null);
@@ -621,7 +614,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                 className="relative z-10 inline-flex h-9 items-center rounded-xl px-3.5 text-sm font-medium transition-opacity"
                 style={{ color: "var(--theme-text)" }}
               >
-                Pipeline
+                Beat my model
               </Link>
 
               <Link
@@ -637,7 +630,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                 className="relative z-10 inline-flex h-9 items-center rounded-xl px-3.5 text-sm font-medium transition-opacity"
                 style={{ color: "var(--theme-text)" }}
               >
-                Capabilities
+                What I build
               </Link>
 
               <button
@@ -701,7 +694,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                 className="relative z-10 inline-flex h-9 items-center rounded-xl px-3.5 text-sm font-medium"
                 style={{ color: "var(--theme-text)" }}
               >
-                Methodology
+                How I work
               </Link>
             </div>
           </nav>
@@ -726,7 +719,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
               }}
               className="ed-btn-primary group !min-h-9 !px-4"
             >
-              <span>Contact Me</span>
+              <span>Contact me</span>
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-0.5"
@@ -742,7 +735,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
               href="/contact"
               className="ed-btn-primary !min-h-9 !px-3.5"
             >
-              Contact Me
+              Contact me
             </Link>
             <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
               <Dialog.Trigger asChild>
@@ -782,38 +775,38 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
 
                   <nav aria-label="Mobile navigation" className="mt-4 grid gap-1.5">
                     <Link
-                      href="/#pipeline"
+                      href="/#play"
                       onClick={() => setMobileOpen(false)}
-                      className="flex min-h-11 items-center rounded-xl px-3.5 text-base font-medium text-[#09090B] hover:bg-[#EAE6E4]"
+                      className="flex min-h-11 items-center rounded-xl px-3.5 text-xl font-semibold tracking-[-0.02em] text-[#09090B] hover:bg-[#FCE1C4]"
                     >
-                      Pipeline Graph
+                      Beat my model
                     </Link>
                     <Link
                       href="/#capabilities"
                       onClick={() => setMobileOpen(false)}
-                      className="flex min-h-11 items-center rounded-xl px-3.5 text-base font-medium text-[#09090B] hover:bg-[#EAE6E4]"
+                      className="flex min-h-11 items-center rounded-xl px-3.5 text-xl font-semibold tracking-[-0.02em] text-[#09090B] hover:bg-[#FCE1C4]"
                     >
-                      Capabilities
+                      What I build
                     </Link>
                     <Link
                       href="/work"
                       onClick={() => setMobileOpen(false)}
-                      className="flex min-h-11 items-center rounded-xl px-3.5 text-base font-medium text-[#09090B] hover:bg-[#EAE6E4]"
+                      className="flex min-h-11 items-center rounded-xl px-3.5 text-xl font-semibold tracking-[-0.02em] text-[#09090B] hover:bg-[#FCE1C4]"
                     >
-                      All 9 Case Studies
+                      All projects
                     </Link>
                     <Link
                       href="/resume"
                       onClick={() => setMobileOpen(false)}
-                      className="flex min-h-11 items-center rounded-xl px-3.5 text-base font-medium text-[#09090B] hover:bg-[#EAE6E4]"
+                      className="flex min-h-11 items-center rounded-xl px-3.5 text-xl font-semibold tracking-[-0.02em] text-[#09090B] hover:bg-[#FCE1C4]"
                     >
-                      1-Page Résumé
+                      Résumé
                     </Link>
                     <a
                       href={RESUME_PDF_PATH}
                       download="Sachintha-Wijekoon-Resume.pdf"
                       onClick={() => setMobileOpen(false)}
-                      className="flex min-h-11 items-center justify-between rounded-xl px-3.5 text-base font-medium text-[#09090B] hover:bg-[#EAE6E4]"
+                      className="flex min-h-11 items-center justify-between rounded-xl px-3.5 text-xl font-semibold tracking-[-0.02em] text-[#09090B] hover:bg-[#FCE1C4]"
                     >
                       <span>Download Résumé PDF</span>
                       <ArrowUpRight className="h-4 w-4 text-[#524B4B]" aria-hidden="true" />
@@ -823,9 +816,9 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => setMobileOpen(false)}
-                      className="flex min-h-11 items-center justify-between rounded-xl px-3.5 text-base font-medium text-[#09090B] hover:bg-[#EAE6E4]"
+                      className="flex min-h-11 items-center justify-between rounded-xl px-3.5 text-xl font-semibold tracking-[-0.02em] text-[#09090B] hover:bg-[#FCE1C4]"
                     >
-                      <span>Visit 94X Agency</span>
+                      <span>Visit 94X</span>
                       <ArrowUpRight className="h-4 w-4 text-[#524B4B]" aria-hidden="true" />
                     </a>
                     <Link
@@ -833,7 +826,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                       onClick={() => setMobileOpen(false)}
                       className="mt-2 flex min-h-11 items-center justify-center rounded-xl bg-[#09090B] px-4 text-base font-semibold text-white"
                     >
-                      Contact Me →
+                      Contact me
                     </Link>
                   </nav>
                 </Dialog.Content>
@@ -862,7 +855,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
 
           <div
             ref={dropdownPanelRef}
-            className="mx-auto w-full max-w-[980px] rounded-[22px] border p-4 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.32)] backdrop-blur-2xl"
+            className="mx-auto w-full max-w-[980px] rounded-[28px] border p-4 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.32)] backdrop-blur-2xl"
             style={{
               backgroundColor: "var(--theme-dropdown-bg)",
               borderColor: "var(--theme-border)",
@@ -871,7 +864,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
           >
             <div className="mb-3 flex items-center justify-between px-2">
               <p
-                className="font-mono text-xs font-medium tracking-[0.12em] uppercase"
+                className="text-base font-semibold"
                 style={{ color: "var(--theme-muted)" }}
               >
                 {currentPanel.heading}
@@ -879,11 +872,10 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
               <Link
                 href={activeMenu === "resources" ? "/resume" : "/work"}
                 onClick={() => setActiveMenu(null)}
-                className="inline-flex items-center gap-1 font-mono text-xs font-medium tracking-wider uppercase transition-opacity hover:opacity-75"
+                className="inline-flex items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline"
                 style={{ color: "var(--theme-text)" }}
               >
-                <span>{activeMenu === "resources" ? "Open Résumé" : "View All 9"}</span>
-                <span aria-hidden="true">→</span>
+                <span>{activeMenu === "resources" ? "Open résumé" : "See all 9"}</span>
               </Link>
             </div>
 
@@ -900,13 +892,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                       />
                     </div>
                     <p
-                      className="mt-4 font-mono text-xs tracking-[0.08em] uppercase"
-                      style={{ color: "var(--theme-muted)" }}
-                    >
-                      {card.eyebrow}
-                    </p>
-                    <p
-                      className="mt-1 text-base font-semibold tracking-tight"
+                      className="mt-5 text-xl font-semibold tracking-[-0.025em]"
                       style={{ color: "var(--theme-text)" }}
                     >
                       {card.title}
@@ -930,7 +916,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
                     setHoveredCardId((cur) => (cur === card.id ? null : cur)),
                   onClick: () => setActiveMenu(null),
                   className:
-                    "mega-menu-card group flex flex-col justify-between rounded-2xl border p-4 transition-colors duration-200",
+                    "mega-menu-card group flex flex-col justify-start rounded-2xl border p-4 transition-colors duration-200",
                   style: {
                     backgroundColor: isCardHovered
                       ? "var(--theme-dropdown-card-hover)"

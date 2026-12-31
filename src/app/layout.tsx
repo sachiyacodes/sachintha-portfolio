@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   metadataBase: siteOrigin,
   title: "Sachintha Wijekoon — Data Science, ML & Software",
   description:
-    "Data Science & Business Analytics undergraduate at KDU building out-of-time ML models, reproducible analytics pipelines, and shipping web & desktop software.",
+    "Data science undergraduate at KDU and founder of 94X. I build data pipelines, machine learning models and web apps, and I'm open to internships.",
   openGraph: {
     title: "Sachintha Wijekoon — Data Science, ML & Software",
     description:
-      "Walk-forward ML evaluation, PostgreSQL & BigQuery analytics pipelines, and transactional full-stack software.",
+      "Data pipelines, machine learning models and web apps by a data science undergraduate in Sri Lanka.",
     type: "website",
     siteName: "Sachintha Wijekoon",
   },

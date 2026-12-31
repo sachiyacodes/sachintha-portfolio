@@ -12,15 +12,15 @@ test("every project slug has a matching case study in the approved hierarchy ord
   assert.deepEqual(
     projects.map((p) => p.slug),
     [
-      "94x",
+      "finguard",
+      "dataflow",
       "touchline",
+      "94x",
       "retailpulse",
       "ud-camera",
       "commercelab",
       "landrop",
       "kdu-academic-advisor",
-      "dataflow",
-      "finguard",
     ],
   );
   assert.equal(caseStudies.length, projects.length);
