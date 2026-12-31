@@ -266,7 +266,7 @@ export function HowIWork() {
           <Tile
             className="border border-black/[0.08] bg-white text-[#09090B] lg:col-span-5"
             title="Keep it simple."
-            body="A complex model has to win clearly. In FinGuard, Touchline and RetailPulse it didn't, so I kept the simple one."
+            body="A complex model has to win clearly. In FinGuard it didn't, so I kept the simple one. Touchline and RetailPulse kept their baselines too."
           >
             <Seesaw />
           </Tile>

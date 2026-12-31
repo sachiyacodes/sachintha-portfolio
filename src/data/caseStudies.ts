@@ -540,7 +540,7 @@ export const caseStudies: CaseStudy[] = [
       { label: "Audited", tone: "neutral" },
     ],
     summary:
-      "I cleaned real retail sales data into 1,003,214 rows and tested whether smarter models could forecast weekly product sales. The best one was only 1.05% better, so I kept the simpler baseline.",
+      "I cleaned real retail sales data into 1,003,214 rows and tested whether smarter models could forecast weekly product sales. The best one was only 1.05% better, so I kept the baseline.",
     status: "v1.0.0 pipeline released · v2 weekly product forecasting study complete",
     role: "Personal portfolio project; repository commit history is under Sachintha Wijekoon / sachiyacodes.",
     stack: ["Python", "Pandas", "PostgreSQL 16", "SQL", "Streamlit", "Docker"],
@@ -658,7 +658,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     evidence: [
       { value: "1,003,214", label: "Real sales rows cleaned", detail: "From 1,067,371 raw UCI Online Retail II rows, covering 104 complete weeks.", sourceRef: "docs/case-study-forecasting.md" },
-      { value: "1.05%", label: "Gain from the best model", detail: "ETS 0.5927 vs TSB 0.5990. Short of the 5% pass mark, so the simpler model stayed.", sourceRef: "docs/case-study-forecasting.md" },
+      { value: "1.05%", label: "Gain from the best model", detail: "ETS 0.5927 vs TSB 0.5990. Short of the 5% pass mark, so the baseline stayed.", sourceRef: "docs/case-study-forecasting.md" },
       { value: "14", label: "PostgreSQL SQL views", detail: "Star schema, foreign keys, snapshot reload, and rollback verified on PostgreSQL 16/18.", sourceRef: "docs/verification.md:25,83" },
       { value: "£0.00", label: "Money lost in loading", detail: "In v1, £10,246,820.87 across 522,504 cleaned rows matched exactly between CSV and PostgreSQL.", sourceRef: "docs/verification.md:40-50" },
     ],
