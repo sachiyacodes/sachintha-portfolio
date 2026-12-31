@@ -2,7 +2,7 @@
 
 Live site: **[sachinthawijekoon.vercel.app](https://sachinthawijekoon.vercel.app)**
 
-An editorial personal portfolio built with Next.js 16 App Router, React 19, and TypeScript. It presents six evidence-led software, data analytics, and machine-learning research case studies with self-hosted typography (`next/font`), responsive image optimization (`next/image`), a persisted light/dark theme, reduced-motion support, and commit-pinned source disclosures.
+An editorial personal portfolio built with Next.js 16 App Router, React 19, and TypeScript. It presents nine evidence-led software, data analytics, and machine-learning research case studies with self-hosted typography (`next/font`), responsive image optimization (`next/image`), a persisted light/dark theme, reduced-motion support, and commit-pinned source disclosures.
 
 ## Run locally (Windows PowerShell)
 
@@ -29,7 +29,7 @@ Stop any running development server before building so Next.js can write cleanly
 ## Routes
 
 - `/` — Recruiter-first introduction, role-focus navigation, flagship project scenes, capabilities summary, and contact.
-- `/work` — Filterable archive of all six projects (`Analytics`, `Software`, `Research`, `Group work`).
+- `/work` — Filterable archive of all nine projects (`Analytics`, `Software`, `Research`, `Group work`).
 - `/work/[slug]` — Deep-dive engineering case studies with authentic captures/architecture diagrams, system flows, technical decisions, commit-pinned SQL/evidence, and honest limitations.
 - `not-found` (`404`) — Branded editorial fallback route.
 - `/dev/palette` — Local development palette laboratory; excluded from `sitemap.xml`, blocked in `robots.txt`, and disabled (`404`) in production.

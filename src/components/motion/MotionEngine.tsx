@@ -4,7 +4,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { type ReactNode, useEffect, useRef } from "react";
-import { ensureLoaderPromise } from "@/components/motion/SessionPreloader";
 
 const VISUAL_PROPS = [
   "color",
@@ -19,15 +18,15 @@ const VISUAL_PROPS = [
   "text-decoration-color",
 ];
 
-/* [SRC-VERIFIED] Exact __identiaRevealInit MOTION constants */
+/* One shared motion language: quick, soft landings, and a small overshoot on buttons */
 const MOTION = {
   ease: "power4.out",
-  lines: { duration: 1.25, each: 0.09 },
-  blocks: { duration: 0.9, each: 0.09, total: 0.75 },
-  cards: { duration: 1.4, each: 0.16, total: 1.3, at: 0.2 },
-  pops: { duration: 0.85, each: 0.1, total: 0.7, at: 0.65 },
-  cascade: 0.5,
-  trigger: { section: 0.5, mobile: 0.68 },
+  lines: { duration: 0.9, each: 0.07 },
+  blocks: { duration: 0.7, each: 0.06, total: 0.45 },
+  cards: { duration: 0.85, each: 0.09, total: 0.5, at: 0.05 },
+  pops: { duration: 0.7, each: 0.08, total: 0.4, at: 0.3 },
+  cascade: 0.18,
+  trigger: { section: 0.84, mobile: 0.9 },
 };
 
 function findLineBreaks(el: HTMLElement): Array<[Text, number]> {
@@ -203,6 +202,33 @@ export function PolarityMotionShell({
     };
     document.addEventListener("click", handleAnchorClick);
 
+    // Magnetic buttons: lean towards the pointer, spring back on leave
+    const magnetCleanups: Array<() => void> = [];
+    if (shell && !reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      shell.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
+        const move = (e: PointerEvent) => {
+          const r = el.getBoundingClientRect();
+          gsap.to(el, {
+            x: (e.clientX - r.left - r.width / 2) * 0.22,
+            y: (e.clientY - r.top - r.height / 2) * 0.3,
+            duration: 0.35,
+            ease: "power3.out",
+            overwrite: "auto",
+          });
+        };
+        const leave = () =>
+          gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.45)", overwrite: "auto" });
+        el.addEventListener("pointermove", move);
+        el.addEventListener("pointerleave", leave);
+        magnetCleanups.push(() => {
+          el.removeEventListener("pointermove", move);
+          el.removeEventListener("pointerleave", leave);
+          gsap.killTweensOf(el);
+          gsap.set(el, { clearProps: "transform" });
+        });
+      });
+    }
+
     // 2. Whole-page CSS @property Polarity Cross-Fade Triggers (0.55s ease-in-out)
     const polarityTriggers: ScrollTrigger[] = [];
     if (shell) {
@@ -232,7 +258,8 @@ export function PolarityMotionShell({
 
       const readyPromise = Promise.all([
         document.fonts?.ready ?? Promise.resolve(),
-        ensureLoaderPromise(),
+        // Only the homepage has an intro. Elsewhere there is nothing to wait for.
+        window.__portfolioLoaderDone ?? Promise.resolve(),
       ]).then(
         () =>
           new Promise<void>((r) =>
@@ -285,7 +312,7 @@ export function PolarityMotionShell({
             const entry = { element: el, restore: split.restore };
             localSplits.push(entry);
             liveSplits.add(entry);
-            gsap.set(split.lines, { opacity: 0, y: 14 });
+            gsap.set(split.lines, { opacity: 0, y: 28 });
             tl.to(
               split.lines,
               {
@@ -323,7 +350,7 @@ export function PolarityMotionShell({
             scope.querySelectorAll<HTMLElement>("[data-reveal-card]"),
           );
           if (cards.length) {
-            gsap.set(cards, { opacity: 0, y: 16 });
+            gsap.set(cards, { opacity: 0, y: 44 });
             tl.to(
               cards,
               {
@@ -341,13 +368,14 @@ export function PolarityMotionShell({
 
           const pops = Array.from(scope.querySelectorAll<HTMLElement>("[data-reveal-pop]"));
           if (pops.length) {
-            gsap.set(pops, { opacity: 0, scale: 0.97, y: 8 });
+            gsap.set(pops, { opacity: 0, scale: 0.9, y: 14 });
             tl.to(
               pops,
               {
                 opacity: 1,
                 scale: 1,
                 y: 0,
+                ease: "back.out(1.8)",
                 duration: MOTION.pops.duration,
                 stagger: {
                   each: cappedStagger(pops.length, MOTION.pops.each, MOTION.pops.total),
@@ -400,6 +428,7 @@ export function PolarityMotionShell({
 
     return () => {
       alive = false;
+      for (const fn of magnetCleanups) fn();
       ro.disconnect();
       window.clearTimeout(resizeTimer);
       document.removeEventListener("click", handleAnchorClick);

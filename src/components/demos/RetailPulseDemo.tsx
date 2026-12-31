@@ -128,12 +128,9 @@ export function RetailPulseDemo() {
     <section aria-labelledby="retailpulse-demo-heading" className="mb-12">
       <Card className="overflow-hidden">
         {/* Top Provenance Header */}
-        <div className="border-b border-black/[0.08] bg-[#FAF8F7] px-5 py-4 sm:px-6">
+        <div className="border-b border-black/[0.08] bg-[#FCE1C4] px-5 py-6 sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-                INTERACTIVE EXPLORER · FORECAST AUDIT
-              </span>
               <Badge tone="success">UCI 522,504-row audited</Badge>
               <Badge tone="warn">Synthetic daily curve</Badge>
             </div>
@@ -141,14 +138,14 @@ export function RetailPulseDemo() {
               href={commitUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-9 items-center gap-1 font-mono text-xs font-semibold text-[#524B4B] underline decoration-black/25 underline-offset-4 hover:text-[#09090B]"
+              className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-[#524B4B] underline decoration-black/25 underline-offset-4 hover:text-[#09090B]"
             >
               <span>real-data-verification.json @ {rawData.provenance.commit.slice(0, 7)}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
-          <h2 id="retailpulse-demo-heading" className="mt-2 text-xl font-semibold text-[#09090B]">
-            Explore expanding-window folds &amp; 14-day holdout point forecasts
+          <h2 id="retailpulse-demo-heading" className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">
+            Explore the daily sales forecast
           </h2>
           <p className="mt-1 text-sm text-[#524B4B]">
             Compare <strong className="text-[#09090B]">56-day Weekday Mean</strong> against{" "}
@@ -206,7 +203,7 @@ export function RetailPulseDemo() {
               {/* Dataset & Metric Controls */}
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/[0.08] bg-[#FAF8F7] p-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs font-medium text-[#6B6260] uppercase">
+                  <span className="text-sm font-medium text-[#6B6260]">
                     Dataset:
                   </span>
                   {(["uci", "synthetic"] as const).map((key) => {
@@ -232,7 +229,7 @@ export function RetailPulseDemo() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs font-medium text-[#6B6260] uppercase">
+                  <span className="text-sm font-medium text-[#6B6260]">
                     Metric:
                   </span>
                   {(
@@ -249,8 +246,8 @@ export function RetailPulseDemo() {
                       onClick={() => setMetricKey(m.key)}
                       className={
                         metricKey === m.key
-                          ? "ed-btn-primary cursor-pointer !min-h-9 !px-3 !font-mono !text-xs"
-                          : "ed-btn-secondary cursor-pointer !min-h-9 !bg-white !px-3 !font-mono !text-xs"
+                          ? "ed-btn-primary cursor-pointer !min-h-9 !px-3 !text-xs"
+                          : "ed-btn-secondary cursor-pointer !min-h-9 !bg-white !px-3 !text-xs"
                       }
                     >
                       {m.label}
@@ -273,7 +270,7 @@ export function RetailPulseDemo() {
                     <strong>{formatGbp(dataset.grossRevenueGbp)}</strong> gross sales
                   </span>
                 </div>
-                <span className="font-mono text-xs font-semibold text-[#C2410C]">
+                <span className="text-sm font-semibold text-[#C2410C]">
                   WINNER: 56-DAY WEEKDAY_MEAN
                 </span>
               </div>
@@ -296,7 +293,7 @@ export function RetailPulseDemo() {
                     7-day Seasonal Naive (Baseline)
                   </span>
                 </div>
-                <span className="font-mono text-xs text-[#6B6260]">
+                <span className="text-sm text-[#6B6260]">
                   Shorter bar = lower error
                 </span>
               </div>
@@ -319,16 +316,16 @@ export function RetailPulseDemo() {
                     >
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-[#09090B]">
+                          <span className="text-sm font-bold text-[#09090B]">
                             {w.label}
                           </span>
-                          <span className="font-mono text-xs text-[#6B6260]">
+                          <span className="text-sm text-[#6B6260]">
                             ({w.window})
                           </span>
                           {w.isHoldout && <Badge tone="warn">Untouched holdout</Badge>}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-3 font-mono text-xs font-semibold">
+                        <div className="flex flex-wrap items-center gap-3 text-sm font-semibold">
                           <span className="text-[#09090B]">
                             Weekday Mean: {formatMetric(wmVal, metricKey)}
                             {wmWins ? " ★" : ""}
@@ -396,7 +393,7 @@ export function RetailPulseDemo() {
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/[0.08] bg-[#FAF8F7] px-4 py-3">
                 <div className="flex flex-wrap items-center gap-2 text-sm text-[#272220]">
                   <Badge tone="warn">Synthetic data · seed=42</Badge>
-                  <span className="font-mono text-xs text-[#524B4B]">
+                  <span className="text-sm text-[#524B4B]">
                     2023-11-20 → {showFutureForecast ? "2024-01-14" : "2023-12-31"}
                   </span>
                 </div>
@@ -446,7 +443,7 @@ export function RetailPulseDemo() {
                     </span>
                   )}
                 </div>
-                <span className="font-mono text-xs text-[#6B6260]">
+                <span className="text-sm text-[#6B6260]">
                   Y-axis: £0 – {formatGbp(chartGeometry.yCeiling)}
                 </span>
               </div>
@@ -585,7 +582,7 @@ export function RetailPulseDemo() {
                   )}
                 </svg>
 
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.08] pt-2 font-mono text-xs text-[#524B4B]">
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.08] pt-2 text-sm text-[#524B4B]">
                   <span>Train (2023-11-20)</span>
                   <span className="font-semibold text-[#C2410C]">Holdout (14d)</span>
                   {showFutureForecast && (
@@ -599,7 +596,7 @@ export function RetailPulseDemo() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="rp-day-scrubber"
-                    className="font-mono text-xs font-semibold text-[#09090B]"
+                    className="text-sm font-semibold text-[#09090B]"
                   >
                     Day {clampedIndex + 1} / {series.length}:{" "}
                     <span className="text-[#C2410C]">{activePoint.date}</span>
@@ -617,7 +614,7 @@ export function RetailPulseDemo() {
                     <button
                       type="button"
                       onClick={() => setSelectedIndex(28)}
-                      className="ed-btn-secondary cursor-pointer !min-h-9 !bg-white !px-3 font-mono !text-xs"
+                      className="ed-btn-secondary cursor-pointer !min-h-9 !bg-white !px-3 !text-sm"
                     >
                       Holdout start
                     </button>
@@ -651,8 +648,8 @@ export function RetailPulseDemo() {
                   className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-3"
                 >
                   <div className="rounded-xl border border-black/[0.08] bg-white p-3.5">
-                    <p className="font-mono text-xs text-[#6B6260]">Phase</p>
-                    <p className="mt-1 font-mono text-sm font-bold text-[#09090B] uppercase">
+                    <p className="text-sm text-[#6B6260]">Phase</p>
+                    <p className="mt-1 tabular-nums text-sm font-bold text-[#09090B]">
                       {activePoint.phase === "train"
                         ? "Training Context"
                         : activePoint.phase === "holdout"
@@ -662,8 +659,8 @@ export function RetailPulseDemo() {
                   </div>
 
                   <div className="rounded-xl border border-black/[0.08] bg-white p-3.5">
-                    <p className="font-mono text-xs text-[#6B6260]">Actual daily sales</p>
-                    <p className="mt-1 font-mono text-lg font-bold text-[#09090B]">
+                    <p className="text-sm text-[#6B6260]">Actual daily sales</p>
+                    <p className="mt-1 tabular-nums text-lg font-bold text-[#09090B]">
                       {activePoint.actual !== null
                         ? formatGbp(activePoint.actual)
                         : "Unobserved"}
@@ -671,8 +668,8 @@ export function RetailPulseDemo() {
                   </div>
 
                   <div className="rounded-xl border border-black/[0.08] bg-white p-3.5">
-                    <p className="font-mono text-xs text-[#6B6260]">56-day Weekday Mean</p>
-                    <p className="mt-1 font-mono text-lg font-bold text-[#C2410C]">
+                    <p className="text-sm text-[#6B6260]">56-day Weekday Mean</p>
+                    <p className="mt-1 tabular-nums text-lg font-bold text-[#C2410C]">
                       {activePoint.weekdayMean !== null
                         ? formatGbp(activePoint.weekdayMean)
                         : "Fit window"}
