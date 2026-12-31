@@ -1,8 +1,10 @@
 "use client";
 
+import gsap from "gsap";
+import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { ensureLoaderPromise } from "@/components/motion/SessionPreloader";
 
 export type CredibilityFact = {
@@ -11,20 +13,7 @@ export type CredibilityFact = {
   source: string;
 };
 
-const STACK_ITEMS = [
-  "PYTHON",
-  "POSTGRESQL 16",
-  "BIGQUERY SQL",
-  "SCIKIT-LEARN",
-  "SCIPY / NUMPY",
-  "TIME-SPLIT VALIDATION",
-  "FASTAPI",
-  "NEXT.JS 16",
-  "TYPESCRIPT",
-  "PRISMA 7",
-  "DOCKER CI",
-  "C# / .NET 10",
-];
+const STACK_ITEMS = ["Python", "PostgreSQL", "scikit-learn", "Next.js", "TypeScript", "FastAPI", "dbt", "BigQuery", "Docker", "Prisma", "C#"];
 
 /*
  * Progressive white SVG Voronoi polygon rays (viewBox 0 0 1240 680).
@@ -41,61 +30,61 @@ const VORONOI_RAYS: Array<{
   {
     id: "ray-top-stem",
     d: "M 770 0 L 760 92",
-    delayMs: 780,
-    durationMs: 720,
+    delayMs: 351,
+    durationMs: 576,
   },
   // 2. Forks left and right around top of head crown
   {
     id: "ray-crown-left",
     d: "M 760 92 L 642 188 L 610 342",
-    delayMs: 1220,
-    durationMs: 860,
+    delayMs: 549,
+    durationMs: 688,
   },
   {
     id: "ray-crown-right",
     d: "M 760 92 L 1048 146 L 1132 308",
-    delayMs: 1280,
-    durationMs: 880,
+    delayMs: 576,
+    durationMs: 704,
   },
   // 3. Upper-right cell closure to top & right frame edges
   {
     id: "ray-top-right",
     d: "M 1048 146 L 1146 0",
-    delayMs: 1650,
-    durationMs: 740,
+    delayMs: 742,
+    durationMs: 592,
   },
   {
     id: "ray-right-mid",
     d: "M 1132 308 L 1240 264",
-    delayMs: 1850,
-    durationMs: 720,
+    delayMs: 832,
+    durationMs: 576,
   },
   // 4. Mid-left editorial diagonal framing left of portrait shoulder
   {
     id: "ray-mid-left",
     d: "M 642 188 L 492 142 L 430 0",
-    delayMs: 1720,
-    durationMs: 860,
+    delayMs: 774,
+    durationMs: 688,
   },
   {
     id: "ray-shoulder-left",
     d: "M 610 342 L 498 418 L 540 680",
-    delayMs: 1960,
-    durationMs: 920,
+    delayMs: 882,
+    durationMs: 736,
   },
   // 5. Lower-left polygon cell closure
   {
     id: "ray-left-bridge",
     d: "M 492 142 L 388 302 L 498 418",
-    delayMs: 2220,
-    durationMs: 900,
+    delayMs: 999,
+    durationMs: 720,
   },
   // 6. Right-shoulder cell closure to bottom-right edge
   {
     id: "ray-shoulder-right",
     d: "M 1132 308 L 1184 472 L 1240 520",
-    delayMs: 2280,
-    durationMs: 860,
+    delayMs: 1026,
+    durationMs: 688,
   },
 ];
 
@@ -109,31 +98,31 @@ const HERO_POLYGON_TAGS: Array<{
 }> = [
   {
     id: "tag-founder",
-    label: "FOUNDER @ 94X",
-    leftPct: "51.5%",
+    label: "Founder of 94X",
+    leftPct: "57%",
     topPct: "9.8%",
-    delayMs: 2050,
+    delayMs: 922,
   },
   {
     id: "tag-kdu",
-    label: "KDU · DS & BA",
+    label: "Data science at KDU",
     leftPct: "85.2%",
     topPct: "10.8%",
-    delayMs: 2180,
+    delayMs: 981,
   },
   {
     id: "tag-ai",
-    label: "AI-ASSISTED BUILDER",
+    label: "Builds with AI",
     leftPct: "44.5%",
     topPct: "52.5%",
-    delayMs: 2520,
+    delayMs: 1134,
   },
   {
     id: "tag-loc",
-    label: "KANDY · SRI LANKA",
+    label: "Kandy, Sri Lanka",
     leftPct: "86.5%",
     topPct: "52.5%",
-    delayMs: 2660,
+    delayMs: 1197,
   },
 ];
 
@@ -174,6 +163,8 @@ function AnimatedFactValue({ raw, active }: { raw: string; active: boolean }) {
 
   return <>{display}</>;
 }
+
+const HEADLINE = ["Clean data", "Tested models", "Working software"];
 
 export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
   const stageRef = useRef<HTMLElement | null>(null);
@@ -217,6 +208,34 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
     );
     io.observe(el);
     return () => io.disconnect();
+  }, []);
+
+  // Portrait, lines and tags drift at different depths as the pointer moves
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add(
+      "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const layers = gsap.utils.toArray<HTMLElement>("[data-depth]", el).map((node) => ({
+          depth: Number(node.dataset.depth),
+          x: gsap.quickTo(node, "x", { duration: 1, ease: "power3.out" }),
+          y: gsap.quickTo(node, "y", { duration: 1, ease: "power3.out" }),
+        }));
+        const move = (e: PointerEvent) => {
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          for (const l of layers) {
+            l.x(nx * l.depth);
+            l.y(ny * l.depth * 0.6);
+          }
+        };
+        el.addEventListener("pointermove", move);
+        return () => el.removeEventListener("pointermove", move);
+      },
+    );
+    return () => mm.revert();
   }, []);
 
   // Trigger 4-column hairline stat roll-up once visible
@@ -289,6 +308,7 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
           {/* Progressive Thin Crisp White Voronoi SVG Polygon Lines */}
           <svg
             aria-hidden="true"
+            data-depth="-14"
             viewBox="0 0 1240 680"
             preserveAspectRatio="xMidYMid slice"
             className="pointer-events-none absolute inset-0 z-10 hidden h-full w-full md:block"
@@ -312,13 +332,13 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
             ))}
             {/* Crisp white polygon vertex nodes */}
             {[
-              [760, 92, 1300],
-              [642, 188, 1750],
-              [1048, 146, 1820],
-              [610, 342, 2050],
-              [1132, 308, 2120],
-              [492, 142, 2240],
-              [498, 418, 2450],
+              [760, 92, 585],
+              [642, 188, 788],
+              [1048, 146, 819],
+              [610, 342, 922],
+              [1132, 308, 954],
+              [492, 142, 1008],
+              [498, 418, 1102],
             ].map(([cx, cy, delay]) => (
               <circle
                 key={`${cx}-${cy}`}
@@ -337,7 +357,7 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
           {/* Clipped Transparent Monospace Identification Tags Inside Polygon Cells (Desktop) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 hidden lg:block"
+            className="pointer-events-none absolute inset-0 z-40 hidden lg:block"
           >
             {HERO_POLYGON_TAGS.map((tag) => (
               <div
@@ -353,9 +373,18 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
                 }}
                 className="absolute"
               >
-                <span className="id-tag-clipped inline-flex items-center border border-[#09090B]/35 bg-white/30 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.12em] text-[#09090B] uppercase backdrop-blur-[2px]">
+                <motion.span
+                  drag
+                  dragSnapToOrigin
+                  dragElastic={0.6}
+                  dragTransition={{ bounceStiffness: 320, bounceDamping: 11 }}
+                  whileHover={{ scale: 1.07, rotate: -3 }}
+                  whileDrag={{ scale: 1.14, rotate: 5 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 14 }}
+                  className="pointer-events-auto inline-flex cursor-grab touch-none items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#09090B] shadow-[0_10px_24px_-12px_rgba(124,45,18,0.55)] select-none active:cursor-grabbing"
+                >
                   {tag.label}
-                </span>
+                </motion.span>
               </div>
             ))}
           </div>
@@ -371,7 +400,7 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
                   "radial-gradient(ellipse at 52% 46%, rgba(255,244,224,0.82) 0%, rgba(251,158,58,0.45) 54%, rgba(244,128,36,0) 78%)",
               }}
             />
-            <div className="portrait-cinema-motion relative w-full">
+            <div data-depth="22" className="relative w-full">
               <Image
                 src="/images/sachintha-portrait-cutout.png"
                 alt="Portrait of Sachintha Wijekoon"
@@ -388,32 +417,37 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
           </div>
 
           {/* Foreground Editorial Grid: Left Headline + Lower-Left Copy & CTA */}
-          <div className="relative z-30 flex min-h-[380px] flex-col justify-between p-6 sm:p-10 md:min-h-[660px] lg:min-h-[690px] lg:p-14">
+          <div className="pointer-events-none relative z-30 flex min-h-[380px] flex-col justify-between p-6 sm:p-10 md:min-h-[660px] lg:min-h-[690px] lg:p-14">
             <div className="max-w-[590px]">
               <div
                 data-reveal-block
-                className="mb-5 inline-flex items-center gap-2"
+                className="mb-6 inline-flex items-center gap-2.5 text-[0.9375rem] font-semibold text-[#09090B]"
               >
-                <span className="id-tag-clipped inline-flex items-center border border-[#09090B]/30 bg-white/45 px-3 py-1 font-mono text-xs font-medium tracking-[0.12em] text-[#09090B] uppercase backdrop-blur-xs">
-                  SACHINTHA WIJEKOON
-                </span>
+                <span aria-hidden="true" className="open-dot" />
+                Open to internships
               </div>
 
               <h1
                 id="hero-heading"
-                data-reveal-lines
-                className="text-[2.3rem] leading-[1.04] font-semibold tracking-[-0.035em] text-[#09090B] sm:text-[3.2rem] lg:text-[3.95rem]"
+                className={`hero-title text-[clamp(1.9rem,9.6vw,2.6rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-[#09090B] sm:text-[3.4rem] lg:text-[4.3rem] ${
+                  voronoiReady ? "is-in" : ""
+                }`}
               >
-                Clean data. Tested models. Working software.
+                {HEADLINE.map((line, i) => (
+                  <span key={line} className="hero-line" style={{ "--i": i } as CSSProperties}>
+                    <span className="hero-line-text">{line}</span>
+                    <span className="hero-stop">.</span>{" "}
+                  </span>
+                ))}
               </h1>
             </div>
 
-            <div className="mt-8 max-w-[410px] md:mt-16">
+            <div className="pointer-events-auto mt-8 max-w-[430px] md:mt-16">
               <p
                 data-reveal-lines
                 className="text-base leading-relaxed font-normal text-[#241E1C] sm:text-[1.0625rem]"
               >
-                Data Science undergraduate at KDU &amp; Founder of{" "}
+                I&apos;m Sachintha Wijekoon, a data science undergraduate at KDU and founder of{" "}
                 <a
                   href="https://94x-site.94xglobal.workers.dev"
                   target="_blank"
@@ -421,9 +455,8 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
                   className="font-semibold text-[#09090B] underline decoration-[#09090B]/35 underline-offset-4 transition-opacity hover:opacity-75"
                 >
                   94X
-                </a>{" "}
-                — building web apps, SQL pipelines, and ML projects with AI-assisted
-                workflows.
+                </a>
+                . I build data pipelines, machine learning models and web apps.
               </p>
 
               <div
@@ -431,22 +464,24 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
                 className="mt-6 flex flex-wrap items-center gap-2.5"
               >
                 <Link
-                  href="/contact"
+                  href="#featured"
+                  data-magnetic
                   className="ed-btn-primary group !min-h-11 !bg-[#09090B] !px-5 !text-white hover:!bg-[#262626]"
                 >
-                  <span>Contact Me</span>
+                  <span>See my work</span>
                   <span
                     aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="transition-transform duration-200 group-hover:translate-y-0.5"
                   >
-                    →
+                    ↓
                   </span>
                 </Link>
                 <Link
-                  href="/work"
+                  href="/contact"
+                  data-magnetic
                   className="ed-btn-secondary !min-h-11 !border-[#09090B]/20 !bg-white/65 !px-4 !font-semibold !text-[#09090B] backdrop-blur-xs hover:!border-[#09090B]/40 hover:!bg-white/90"
                 >
-                  <span>View 7 Projects</span>
+                  <span>Contact me</span>
                 </Link>
               </div>
             </div>
@@ -460,12 +495,12 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
               {[...STACK_ITEMS, ...STACK_ITEMS].map((item, idx) => (
                 <span
                   key={`${item}-${idx}`}
-                  className="inline-flex items-center gap-3 font-mono text-xs font-medium tracking-[0.14em] uppercase"
+                  className="inline-flex items-center gap-8 text-lg font-semibold tracking-[-0.01em]"
                   style={{ color: "var(--theme-muted)" }}
                 >
                   <span
                     aria-hidden="true"
-                    className="inline-block h-1.5 w-1.5 rotate-45 bg-[#EA580C]"
+                    className="inline-block h-2 w-2 rounded-full bg-[#EA580C]"
                   />
                   <span>{item}</span>
                 </span>
@@ -478,7 +513,7 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
         <div
           ref={statsRef}
           data-reveal-scope
-          className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-0"
+          className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 lg:mt-14 lg:grid-cols-4 lg:gap-0"
         >
           {facts.map((fact, idx) => (
             <div
@@ -491,7 +526,7 @@ export function HeroVoronoiStage({ facts }: { facts: CredibilityFact[] }) {
             >
               <div>
                 <p
-                  className="font-sans text-4xl font-semibold tracking-[-0.035em] sm:text-5xl"
+                  className="font-sans text-[1.9rem] font-semibold tracking-[-0.035em] sm:text-5xl"
                   style={{ color: "var(--theme-text)" }}
                 >
                   <AnimatedFactValue raw={fact.value} active={statsActive} />

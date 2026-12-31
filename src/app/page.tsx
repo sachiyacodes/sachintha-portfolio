@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { CapabilityRows } from "@/components/CapabilityRows";
-import { GeometricDisciplineColumns } from "@/components/GeometricDisciplineColumns";
+import { FeaturedWork } from "@/components/FeaturedWork";
 import { HeroVoronoiStage } from "@/components/HeroVoronoiStage";
-import { IgniteProjectTiles } from "@/components/IgniteProjectTiles";
-import { LiveCapabilityCards } from "@/components/LiveCapabilityCards";
+import { HowIWork } from "@/components/HowIWork";
+import { MatchGame } from "@/components/MatchGame";
 import { PolarityMotionShell } from "@/components/motion/MotionEngine";
 import { SessionPreloader } from "@/components/motion/SessionPreloader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SystemGraphTheatre } from "@/components/SystemGraphTheatre";
+import { WhatIDo } from "@/components/WhatIDo";
 
 const siteUrl = process.env.SITE_URL;
 
@@ -51,23 +51,23 @@ const personJsonLd = {
 const credibilityFacts = [
   {
     value: "6,080",
-    label: "Audited EPL fixtures modeled",
+    label: "football matches modelled",
     source: "Touchline · MODEL_REPORT.md:7",
   },
   {
-    value: "522,504",
-    label: "UCI retail rows SQL-reconciled",
-    source: "RetailPulse · verification.md:43",
+    value: "1,003,214",
+    label: "retail sales rows cleaned",
+    source: "RetailPulse · docs/case-study-forecasting.md",
   },
   {
-    value: "585",
-    label: "Automated 94X platform tests",
-    source: "94X · 454 unit + 83 Postgres + 48 E2E",
+    value: "284,807",
+    label: "card transactions tested",
+    source: "FinGuard · docs/case-study-finguard.md",
   },
   {
-    value: "14",
-    label: "PostgreSQL star-schema views",
-    source: "RetailPulse · sql/analytics.sql",
+    value: "99,441",
+    label: "online orders reconciled",
+    source: "DataFlow · docs/case-study-dataflow.md",
   },
 ];
 
@@ -79,7 +79,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
 
-      {/* 1. Session-gated warm alabaster preloader (RESOLVING / EVIDENCE + 3-fragment mark) */}
+      {/* 1. Session-gated warm alabaster preloader (name + 3-fragment mark, under 1s) */}
       <SessionPreloader />
 
       {/* 2. Adaptive Header + Gliding Flip Pad + 3-Card Mega-Menu */}
@@ -89,27 +89,27 @@ export default function Home() {
         {/* 3. Warm Atmospheric Hero + Sachintha's Portrait + Progressive White Voronoi Polygons + Hairline Metrics */}
         <HeroVoronoiStage facts={credibilityFacts} />
 
+        {/* Featured projects: sticky card stack */}
+        <FeaturedWork />
+
         {/* 4. Dark Polarity Zone (0.55s whole-page @property cross-fade to pure #000000 black) */}
         <div data-theme-dark>
-          {/* 4a. Exact 14.800s Delta-Timed Progressive Out-of-Time Verification Graph */}
-          <SystemGraphTheatre />
+          {/* 4a. Guess real match results against the Touchline model */}
+          <MatchGame />
 
-          {/* 4b. Three Live-Animated Capability Preview Cards */}
-          <LiveCapabilityCards />
-
-          {/* 4c. Five Two-Layer Blur-Ignite Voronoi Project Tiles */}
-          <IgniteProjectTiles />
+          {/* 4b. Three areas that open up on hover */}
+          <WhatIDo />
         </div>
 
         {/* 5. Light Polarity Return (0.55s cross-fade back to warm alabaster #F5F3F2) */}
-        {/* 5a. Six Interactive Case-Study Rows with Provenance Badges & Merged [->][Open] Hover */}
+        {/* 5a. All nine Case-Study Rows with Provenance Badges & Merged [->][Open] Hover */}
         <CapabilityRows />
 
-        {/* 5b. Five Self-Drawing 1px Geometric SVG Line-Art Methodology Columns */}
-        <GeometricDisciplineColumns />
+        {/* 5b. Four working habits, each with something to play with */}
+        <HowIWork />
       </main>
 
-      {/* 6. Moving Warm Red-Orange-Yellow-Cream Atmospheric Pre-Footer & Sculpted White Panels */}
+      {/* 6. Closing call to action, links and the jumping name */}
       <SiteFooter home />
     </PolarityMotionShell>
   );

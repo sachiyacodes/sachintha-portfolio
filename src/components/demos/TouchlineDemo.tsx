@@ -18,9 +18,9 @@ interface FixtureRecord {
 }
 
 const OUTCOME_META = [
-  { key: "H" as const, index: 0, label: "Home win", short: "HOME" },
-  { key: "D" as const, index: 1, label: "Draw", short: "DRAW" },
-  { key: "A" as const, index: 2, label: "Away win", short: "AWAY" },
+  { key: "H" as const, index: 0, label: "Home win", short: "Home" },
+  { key: "D" as const, index: 1, label: "Draw", short: "Draw" },
+  { key: "A" as const, index: 2, label: "Away win", short: "Away" },
 ];
 
 function topPick(probs: [number, number, number]): "H" | "D" | "A" {
@@ -160,38 +160,33 @@ export function TouchlineDemo() {
     <section aria-labelledby="touchline-demo-heading" className="mb-12">
       <Card className="overflow-hidden">
         {/* Top Provenance Header */}
-        <div className="border-b border-black/[0.08] bg-[#FAF8F7] px-5 py-4 sm:px-6">
+        <div className="border-b border-black/[0.08] bg-[#FCE1C4] px-5 py-6 sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-                INTERACTIVE EXPLORER · 2025/26 CONFIRMATION
-              </span>
               <Badge tone="success">Real data · 380 fixtures</Badge>
             </div>
             <a
               href={commitUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-9 items-center gap-1 font-mono text-xs font-semibold text-[#524B4B] underline decoration-black/25 underline-offset-4 hover:text-[#09090B]"
+              className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-[#524B4B] underline decoration-black/25 underline-offset-4 hover:text-[#09090B]"
             >
               <span>confirmation.json @ {rawData.provenance.commit.slice(0, 7)}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
-          <h2 id="touchline-demo-heading" className="mt-2 text-xl font-semibold text-[#09090B]">
-            Inspect calibrated probabilities across all 380 unseen 2025/26 matches
+          <h2 id="touchline-demo-heading" className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">
+            Explore all 380 matches
           </h2>
           <p className="mt-1 text-sm text-[#524B4B]">
-            Compare the <strong className="text-[#09090B]">Retained Logistic Baseline</strong> against
-            the <strong className="text-[#09090B]">Rejected Challenger</strong> using only pre-match
-            history up to each rolling cutoff date.
+            Pick two clubs to see what each model expected and what happened. The baseline is the model I kept.
           </p>
         </div>
 
         <div className="p-5 sm:p-6">
           {/* Quick Preset Pills */}
           <div className="mb-5">
-            <p className="mb-2 font-mono text-xs font-medium tracking-[0.06em] text-[#6B6260] uppercase">
+            <p className="mb-2 text-sm font-medium text-[#6B6260]">
               Notable fixtures:
             </p>
             <div className="flex flex-wrap gap-2">
@@ -225,7 +220,7 @@ export function TouchlineDemo() {
             <div>
               <label
                 htmlFor="touchline-home-select"
-                className="block font-mono text-xs font-medium tracking-[0.06em] text-[#524B4B] uppercase"
+                className="block text-sm font-medium text-[#524B4B]"
               >
                 Home Club
               </label>
@@ -256,7 +251,7 @@ export function TouchlineDemo() {
             <div>
               <label
                 htmlFor="touchline-away-select"
-                className="block font-mono text-xs font-medium tracking-[0.06em] text-[#524B4B] uppercase"
+                className="block text-sm font-medium text-[#524B4B]"
               >
                 Away Club
               </label>
@@ -282,13 +277,13 @@ export function TouchlineDemo() {
           >
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-black/[0.08] pb-4">
               <div>
-                <p className="font-mono text-xs text-[#524B4B]">
+                <p className="text-sm text-[#524B4B]">
                   Date: <strong className="text-[#09090B]">{activeFixture.d}</strong> · Fit cutoff:{" "}
                   <strong className="text-[#09090B]">{activeFixture.c}</strong>
                 </p>
                 <h3 className="mt-1 text-xl font-semibold text-[#09090B] sm:text-2xl">
                   {activeFixture.h}{" "}
-                  <span className="font-mono text-base font-normal text-[#6B6260]">vs</span>{" "}
+                  <span className="tabular-nums text-base font-normal text-[#6B6260]">vs</span>{" "}
                   {activeFixture.a}
                 </h3>
               </div>
@@ -325,7 +320,7 @@ export function TouchlineDemo() {
                     Rejected Challenger (T={rawData.summary.challenger.temperature})
                   </span>
                 </div>
-                <span className="font-mono text-xs text-[#6B6260]">
+                <span className="text-sm text-[#6B6260]">
                   Dashed line = 33.3% uniform prior
                 </span>
               </div>
@@ -349,7 +344,7 @@ export function TouchlineDemo() {
                     >
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-[#09090B]">
+                          <span className="text-sm font-bold text-[#09090B]">
                             {outcome.short}
                           </span>
                           <span className="text-sm text-[#383230]">
@@ -362,7 +357,7 @@ export function TouchlineDemo() {
                           {isActual && <Badge tone="success">Actual outcome</Badge>}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-3 font-mono text-xs font-semibold">
+                        <div className="flex flex-wrap items-center gap-3 text-sm font-semibold">
                           <span className="text-[#09090B]">
                             Base: {formatPct(baseProb)}
                             {isBaseTop ? " ★" : ""}
@@ -433,15 +428,15 @@ export function TouchlineDemo() {
             {/* Per-match & Club Log-Loss Readout */}
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-black/[0.08] bg-white p-3.5">
-                <p className="font-mono text-xs text-[#6B6260]">Baseline match log loss</p>
-                <p className="mt-1 font-mono text-lg font-bold text-[#09090B]">
+                <p className="text-sm text-[#6B6260]">Baseline match log loss</p>
+                <p className="mt-1 tabular-nums text-lg font-bold text-[#09090B]">
                   {activeFixture.bl.toFixed(4)}
                 </p>
               </div>
 
               <div className="rounded-xl border border-black/[0.08] bg-white p-3.5">
-                <p className="font-mono text-xs text-[#6B6260]">Challenger match log loss</p>
-                <p className="mt-1 font-mono text-lg font-bold text-[#C2410C]">
+                <p className="text-sm text-[#6B6260]">Challenger match log loss</p>
+                <p className="mt-1 tabular-nums text-lg font-bold text-[#C2410C]">
                   {activeFixture.sl.toFixed(4)}{" "}
                   <span className="text-xs font-normal text-[#524B4B]">
                     ({lossDelta > 0 ? "+" : ""}
@@ -451,10 +446,10 @@ export function TouchlineDemo() {
               </div>
 
               <div className="rounded-xl border border-black/[0.08] bg-white p-3.5">
-                <p className="font-mono text-xs text-[#6B6260]">
+                <p className="text-sm text-[#6B6260]">
                   {clubStats.club} 2025/26 accuracy
                 </p>
-                <p className="mt-1 font-mono text-lg font-bold text-[#09090B]">
+                <p className="mt-1 tabular-nums text-lg font-bold text-[#09090B]">
                   {clubStats.accuracyPct}%{" "}
                   <span className="text-xs font-normal text-[#524B4B]">
                     ({clubStats.matches} matches)

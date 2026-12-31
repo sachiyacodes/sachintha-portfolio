@@ -450,19 +450,20 @@ try {
   const pageMatches = pdfLatin1.match(/\/Type\s*\/Page\b(?!s)/g) ?? [];
 
   const previewArg = process.argv.find((arg) => arg.startsWith("--preview="));
-  if (previewArg) {
-    const previewPath = previewArg.slice("--preview=".length);
-    execFileSync(chromePath, [
-      "--headless=new",
-      "--disable-gpu",
-      "--no-sandbox",
-      "--hide-scrollbars",
-      "--window-size=794,1123",
-      "--force-device-scale-factor=2",
-      `--screenshot=${previewPath}`,
-      fileUrl,
-    ]);
-  }
+  // The résumé page shows this picture of the sheet, so it is refreshed with every PDF
+  const previewPath = previewArg
+    ? previewArg.slice("--preview=".length)
+    : path.join(ROOT, "public", "images", "resume-preview.png");
+  execFileSync(chromePath, [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-sandbox",
+    "--hide-scrollbars",
+    "--window-size=794,1123",
+    "--force-device-scale-factor=2",
+    `--screenshot=${previewPath}`,
+    fileUrl,
+  ]);
 
   console.log(
     JSON.stringify(

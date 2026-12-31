@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,13 +13,16 @@ import { CaseStudyDemoSlot } from "@/components/demos/CaseStudyDemoSlot";
 import { PolarityMotionShell } from "@/components/motion/MotionEngine";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { Badge, ButtonLink, Card } from "@/components/ui/primitives";
+import { Card } from "@/components/ui/primitives";
 import {
   type CaseStudy,
   caseStudies,
   caseStudyBySlug,
   sourceCommitUrl,
 } from "@/data/caseStudies";
+import { projectLook, projectStatus } from "@/data/projectLook";
+
+const heroButton = "inline-flex min-h-13 items-center rounded-2xl px-6 text-base font-semibold transition-colors";
 
 export function generateStaticParams() {
   return caseStudies.map(({ slug }) => ({ slug }));
@@ -53,20 +56,14 @@ function EvaluationTableSection({ study }: { study: CaseStudy }) {
   if (!table) return null;
 
   return (
-    <section data-reveal-scope aria-labelledby="eval-table-heading" className="mb-12">
+    <section data-reveal-scope aria-labelledby="eval-table-heading" className="mb-16 sm:mb-24">
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-black/[0.08] px-5 py-4 sm:px-6">
           <div>
-            <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-              EVALUATION RESULTS
-            </p>
-            <h2 id="eval-table-heading" className="mt-1 text-xl font-semibold text-[#09090B]">
+            <h2 id="eval-table-heading" className="mb-5 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">
               {table.caption}
             </h2>
           </div>
-          <span className="font-mono text-xs text-[#524B4B]">
-            Source: {table.sourceRef}
-          </span>
         </div>
 
         <div
@@ -78,7 +75,7 @@ function EvaluationTableSection({ study }: { study: CaseStudy }) {
         >
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-black/[0.08] bg-[#FAF8F7] font-mono text-xs text-[#524B4B] uppercase">
+              <tr className="border-b border-black/[0.08] bg-[#FCE1C4] text-sm text-[#3B322F]">
                 {table.columns.map((col) => (
                   <th key={col} scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
                     {col}
@@ -91,14 +88,14 @@ function EvaluationTableSection({ study }: { study: CaseStudy }) {
                 <tr
                   key={row.cells[0]}
                   className={`border-b border-black/[0.06] ${
-                    row.highlight ? "bg-emerald-500/[0.08] text-[#09090B]" : "text-[#383230]"
+                    row.highlight ? "bg-[#FFF3E4] font-semibold text-[#09090B]" : "text-[#383230]"
                   }`}
                 >
                   {row.cells.map((cell, cellIdx) => (
                     <td
                       key={`${row.cells[0]}-${table.columns[cellIdx]}`}
                       className={`px-4 py-3.5 whitespace-nowrap ${
-                        cellIdx === 0 ? "font-semibold text-[#09090B]" : "font-mono"
+                        cellIdx === 0 ? "font-semibold text-[#09090B]" : "tabular-nums"
                       }`}
                     >
                       {cell}
@@ -128,14 +125,11 @@ function CodeBlockSection({
   if (!study.querySample || !highlightedCode) return null;
 
   return (
-    <section data-reveal-scope aria-labelledby="code-heading" className="mb-12 min-w-0">
+    <section data-reveal-scope aria-labelledby="code-heading" className="mb-16 sm:mb-24 min-w-0">
       <Card className="min-w-0 overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] px-5 py-3.5">
           <div>
-            <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-              VERIFIED SOURCE EXCERPT · {study.querySample.lang.toUpperCase()}
-            </p>
-            <h2 id="code-heading" className="text-base font-semibold text-[#09090B]">
+            <h2 id="code-heading" className="mb-5 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">
               {study.querySample.title}
             </h2>
           </div>
@@ -151,9 +145,9 @@ function CodeBlockSection({
             href={study.querySample.sourceHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#09090B] underline decoration-black/25 underline-offset-4 hover:text-[#C2410C]"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[#09090B] underline decoration-black/25 underline-offset-4 hover:text-[#C2410C]"
           >
-            <span>Full file at commit</span>
+            <span>See the full file</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
@@ -183,8 +177,12 @@ export default async function CaseStudyPage({
       })
     : null;
 
+  const look = projectLook(study.slug);
+  const status = projectStatus(study.badges);
+  const quiet = look.dark ? "bg-white/15 text-white hover:bg-white/25" : "bg-black/10 text-[#09090B] hover:bg-black/15";
+  const nextLook = projectLook(next.slug);
+
   const isDataMlFlagship = study.templateTier === "data-ml-flagship";
-  const isSoftwareFlagship = study.templateTier === "software-flagship";
   const hasInteractiveDemo =
     study.slug === "touchline" || study.slug === "retailpulse";
 
@@ -197,206 +195,106 @@ export default async function CaseStudyPage({
         className="overflow-x-clip px-3 pt-4 pb-16 sm:px-6 sm:pt-5"
       >
         <div className="mx-auto w-full max-w-[1280px]">
-          {/* Warm Moving-Gradient Case-Study Hero Stage */}
           <header
             data-reveal-scope
             data-reveal-hero
-            className="relative mb-10 overflow-hidden rounded-[26px] border border-black/[0.08] p-6 shadow-[0_24px_60px_-30px_rgba(124,45,18,0.24)] sm:p-10 lg:p-12"
-            style={{
-              background:
-                "linear-gradient(125deg, #FBF4EA 0%, #FCE0C1 40%, #F8B76A 76%, #F38226 100%)",
-            }}
+            className={`mb-14 rounded-[28px] p-6 sm:mb-20 sm:p-10 lg:p-14 ${look.dark ? "text-white" : "text-[#09090B]"}`}
+            style={{ background: look.background }}
           >
-            <div
-              aria-hidden="true"
-              className="warm-light-orb pointer-events-none absolute -top-24 -right-16 h-[420px] w-[480px] rounded-full opacity-85 blur-3xl"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(234,88,12,0.72) 0%, rgba(251,176,82,0.38) 56%, rgba(251,176,82,0) 80%)",
-              }}
-            />
-
-            <div className="relative z-10">
-              {/* Top Breadcrumb Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-4 font-mono text-xs text-[#383230]">
-                <Link
-                  href="/work"
-                  className="inline-flex min-h-9 items-center gap-1.5 font-semibold text-[#09090B] transition-opacity hover:opacity-70"
-                >
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  <span>ALL 9 PROJECTS</span>
-                </Link>
-                <span>
-                  CASE STUDY {study.number} / 09 ·{" "}
-                  {isDataMlFlagship
-                    ? "DATA / ML DEEP DIVE"
-                    : isSoftwareFlagship
-                      ? "SOFTWARE ENGINEERING"
-                      : "TECHNICAL DEEP DIVE"}
-                </span>
+            <Link href="/work" className="inline-flex min-h-10 items-center text-base font-semibold underline-offset-4 hover:underline">
+              All projects
+            </Link>
+            <h1
+              data-reveal-lines
+              className="mt-10 text-[3rem] leading-[0.96] font-semibold tracking-[-0.05em] text-balance sm:mt-16 sm:text-7xl lg:text-[7rem]"
+            >
+              {study.fullTitle}
+            </h1>
+            <p data-reveal-block className="mt-5 text-xl font-semibold tracking-[-0.02em] sm:text-3xl">
+              {look.line}
+            </p>
+            <div className="mt-10 grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
+              <div>
+                <p data-reveal-block className="max-w-2xl text-lg leading-relaxed">
+                  {study.summary}
+                </p>
+                <div data-reveal-pop className="mt-8 flex flex-wrap gap-3">
+                  {hasInteractiveDemo && (
+                    <a href="#interactive-demo" className={`${heroButton} ${look.dark ? "bg-white text-[#09090B]" : "bg-[#09090B] text-white"}`}>
+                      Try the demo
+                    </a>
+                  )}
+                  {study.demo && (
+                    <a href={study.demo} target="_blank" rel="noreferrer" className={`${heroButton} ${look.dark ? "bg-white text-[#09090B]" : "bg-[#09090B] text-white"}`}>
+                      Visit it live
+                    </a>
+                  )}
+                  {study.repo && (
+                    <a
+                      href={study.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`${heroButton} ${
+                        hasInteractiveDemo || study.demo ? quiet : look.dark ? "bg-white text-[#09090B]" : "bg-[#09090B] text-white"
+                      }`}
+                    >
+                      See the code
+                    </a>
+                  )}
+                  {study.releaseUrl && (
+                    <a href={study.releaseUrl} target="_blank" rel="noreferrer" className={`${heroButton} ${quiet}`}>
+                      Latest release
+                    </a>
+                  )}
+                </div>
               </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                <span className="id-tag-clipped inline-flex items-center border border-[#09090B]/30 bg-white/45 px-3 py-1 font-mono text-xs font-medium tracking-[0.11em] text-[#09090B] uppercase backdrop-blur-xs">
-                  {study.category}
-                </span>
-                {study.badges.map((b) => (
-                  <Badge key={b.label} tone={b.tone}>
-                    {b.label}
-                  </Badge>
-                ))}
-              </div>
-
-              <h1
-                data-reveal-lines
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-[#09090B] sm:text-5xl"
-              >
-                {study.fullTitle}
-              </h1>
-              <p
-                data-reveal-lines
-                className="mt-3 max-w-3xl text-base leading-relaxed text-[#241E1C] sm:text-lg"
-              >
-                {study.summary}
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-1.5">
-                {study.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="inline-flex items-center rounded-lg border border-black/15 bg-white/70 px-2.5 py-1 font-mono text-xs font-medium text-[#09090B]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              {/* Unified Editorial Action Buttons */}
-              <div className="mt-7 flex flex-wrap items-center gap-2.5">
-                {study.repo && (
-                  <ButtonLink
-                    href={study.repo}
-                    variant="primary"
-                    external
-                    className="!bg-[#09090B] !text-white hover:!bg-[#262626]"
-                  >
-                    <span>Source Repository</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </ButtonLink>
+              <dl className="grid content-start gap-5 text-base leading-relaxed">
+                <div>
+                  <dt className="font-semibold">Built with</dt>
+                  <dd>{study.stack.join(", ")}</dd>
+                </div>
+                {status && (
+                  <div>
+                    <dt className="font-semibold">Good to know</dt>
+                    <dd>{status}</dd>
+                  </div>
                 )}
-                {study.demo && (
-                  <ButtonLink
-                    href={study.demo}
-                    variant={study.repo ? "secondary" : "primary"}
-                    external
-                    className={
-                      study.repo
-                        ? "!border-black/20 !bg-white/75 !text-[#09090B] hover:!bg-white"
-                        : "!bg-[#09090B] !text-white hover:!bg-[#262626]"
-                    }
-                  >
-                    <span>Live Platform</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </ButtonLink>
-                )}
-                {!study.repo && (
-                  <span className="ed-btn-secondary !border-black/18 !bg-white/65 !text-[#241E1C] select-none">
-                    <Lock className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
-                    <span>Private Source</span>
-                  </span>
-                )}
-                {study.releaseUrl && (
-                  <ButtonLink
-                    href={study.releaseUrl}
-                    variant="secondary"
-                    external
-                    className="!border-black/20 !bg-white/75 !text-[#09090B] hover:!bg-white"
-                  >
-                    <span>Release: {study.releaseLabel}</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </ButtonLink>
-                )}
-                {hasInteractiveDemo && (
-                  <ButtonLink
-                    href="#interactive-demo"
-                    variant="secondary"
-                    className="!border-black/20 !bg-white/75 !font-semibold !text-[#09090B] hover:!bg-white"
-                  >
-                    <span>Interactive Explorer ↓</span>
-                  </ButtonLink>
-                )}
-                {sourceAtCommit && (
-                  <a
-                    href={sourceAtCommit}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-10 items-center px-2 font-mono text-xs font-semibold text-[#241E1C] underline decoration-black/30 underline-offset-4 hover:opacity-75"
-                  >
-                    Snapshot @ {study.sourceCommit?.slice(0, 7)}
-                  </a>
-                )}
-              </div>
+              </dl>
             </div>
           </header>
 
           {/* Main Case-Study Deep-Dive Body (Dedicated Full-Detail Page) */}
           <div className="mx-auto max-w-[1240px]">
             {/* Key Verified Stats Strip */}
-            <section data-reveal-scope aria-label="Verified evidence metrics" className="mb-10">
+            <section data-reveal-scope aria-label="Key results" className="mb-16 sm:mb-24">
               <div
-                className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+                className={`grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 ${
                   study.evidence.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
                 }`}
               >
                 {study.evidence.map((item) => (
-                  <Card key={item.label} data-reveal-card className="p-5">
-                    <p className="font-sans text-3xl font-semibold tracking-[-0.03em] text-[#09090B]">
-                      {item.value}
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-[#09090B]">{item.label}</p>
-                    <p className="mt-1.5 text-sm text-[#524B4B]">{item.detail}</p>
-                    <p className="mt-2 font-mono text-xs text-[#6B6260]">
-                      Source: {item.sourceRef}
-                    </p>
-                  </Card>
+                  <div key={item.label} data-reveal-card className="border-t-2 border-[#09090B] pt-5">
+                    <p className="text-4xl leading-none font-semibold tracking-[-0.045em] text-[#09090B] sm:text-5xl">{item.value}</p>
+                    <p className="mt-3 text-base font-semibold text-[#09090B]">{item.label}</p>
+                    <p className="mt-1.5 text-base leading-relaxed text-[#524B4B]">{item.detail}</p>
+                  </div>
                 ))}
               </div>
             </section>
 
-            {/* Metadata strip */}
-            <dl className="mb-10 grid grid-cols-1 gap-4 rounded-[22px] border border-black/[0.09] bg-white p-5 sm:px-6 md:grid-cols-2">
-              <div>
-                <dt className="font-mono text-xs font-semibold tracking-[0.1em] text-[#C2410C] uppercase">
-                  STATUS
-                </dt>
-                <dd className="mt-1 text-sm text-[#272220]">{study.status}</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-xs font-semibold tracking-[0.1em] text-[#C2410C] uppercase">
-                  AUTHORSHIP &amp; ATTRIBUTION
-                </dt>
-                <dd className="mt-1 text-sm text-[#272220]">{study.role}</dd>
-              </div>
-            </dl>
-
             {isDataMlFlagship ? (
               <>
-                <div data-reveal-scope className="mb-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
-                  <Card className="p-6 lg:col-span-5">
-                    <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-                      01 · PROBLEM &amp; DATA
-                    </p>
-                    <h2 className="mt-2 text-xl font-semibold text-[#09090B]">
-                      Question &amp; dataset provenance
+                <div data-reveal-scope className="mb-16 sm:mb-24 grid grid-cols-1 gap-5 lg:grid-cols-12">
+                  <Card className="p-6 sm:p-9 lg:col-span-5">
+                    <h2 className="mb-5 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">
+                      The question
                     </h2>
                     <p className="mt-3 text-base leading-relaxed text-[#383230]">
                       {study.problem}
                     </p>
                     {study.dataAndAudit && (
                       <div className="mt-5 border-t border-black/[0.08] pt-4">
-                        <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-                          AUDITED DATASET SCOPE
-                        </p>
+                        <h3 className="text-lg font-semibold text-[#09090B]">The data</h3>
                         <p className="mt-2 text-sm leading-relaxed text-[#383230]">
                           {study.dataAndAudit}
                         </p>
@@ -404,12 +302,9 @@ export default async function CaseStudyPage({
                     )}
                   </Card>
 
-                  <Card className="p-6 lg:col-span-7">
-                    <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-                      02 · MODELING &amp; VALIDATION PROTOCOL
-                    </p>
-                    <h2 className="mt-2 text-xl font-semibold text-[#09090B]">
-                      Out-of-time method
+                  <Card className="p-6 sm:p-9 lg:col-span-7">
+                    <h2 className="mb-5 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">
+                      How I tested it
                     </h2>
                     <div className="mt-3 grid gap-3.5 text-base leading-relaxed text-[#383230]">
                       {study.approach.map((paragraph) => (
@@ -423,22 +318,19 @@ export default async function CaseStudyPage({
                 <CaseStudyDemoSlot slug={study.slug} />
                 <CodeBlockSection study={study} highlightedCode={highlightedCode} />
 
-                <div className="mb-12">
+                <div className="mb-16 sm:mb-24">
                   <CaseStudyMedia media={study.media} projectTitle={study.fullTitle} />
                   {study.note && (
-                    <p className="mt-3 font-mono text-xs text-[#524B4B]">
-                      Note: {study.note}
+                    <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#524B4B]">
+                      {study.note}
                     </p>
                   )}
                 </div>
 
-                <section data-reveal-scope aria-labelledby="flow-heading" className="mb-12">
+                <section data-reveal-scope aria-labelledby="flow-heading" className="mb-16 sm:mb-24">
                   <Card className="p-6">
-                    <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-                      03 · INTERACTIVE PIPELINE STAGES
-                    </p>
-                    <h2 id="flow-heading" className="mt-1 mb-4 text-xl font-semibold text-[#09090B]">
-                      Select any stage to inspect verification details
+                    <h2 id="flow-heading" className="mb-5 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">
+                      Step by step
                     </h2>
                     <InteractiveFlowDiagram nodes={study.flowNodes} />
                   </Card>
@@ -446,34 +338,28 @@ export default async function CaseStudyPage({
               </>
             ) : (
               <>
-                <div className="mb-12">
+                <div className="mb-16 sm:mb-24">
                   <CaseStudyMedia media={study.media} projectTitle={study.fullTitle} />
                   {study.note && (
-                    <p className="mt-3 font-mono text-xs text-[#524B4B]">
-                      Note: {study.note}
+                    <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#524B4B]">
+                      {study.note}
                     </p>
                   )}
                 </div>
 
-                <div data-reveal-scope className="mb-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
-                  <Card className="p-6 lg:col-span-5">
-                    <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-                      01 · PROBLEM
-                    </p>
-                    <h2 className="mt-2 text-xl font-semibold text-[#09090B]">
-                      What needed solving
+                <div data-reveal-scope className="mb-16 sm:mb-24 grid grid-cols-1 gap-5 lg:grid-cols-12">
+                  <Card className="p-6 sm:p-9 lg:col-span-5">
+                    <h2 className="mb-5 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">
+                      The problem
                     </h2>
                     <p className="mt-3 text-base leading-relaxed text-[#383230]">
                       {study.problem}
                     </p>
                   </Card>
 
-                  <Card className="p-6 lg:col-span-7">
-                    <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-                      02 · ARCHITECTURE &amp; IMPLEMENTATION
-                    </p>
-                    <h2 className="mt-2 text-xl font-semibold text-[#09090B]">
-                      How it was built
+                  <Card className="p-6 sm:p-9 lg:col-span-7">
+                    <h2 className="mb-5 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">
+                      How I built it
                     </h2>
                     <div className="mt-3 grid gap-3.5 text-base leading-relaxed text-[#383230]">
                       {study.approach.map((paragraph) => (
@@ -483,15 +369,10 @@ export default async function CaseStudyPage({
                   </Card>
                 </div>
 
-                <section data-reveal-scope aria-labelledby="flow-heading" className="mb-12">
+                <section data-reveal-scope aria-labelledby="flow-heading" className="mb-16 sm:mb-24">
                   <Card className="p-6">
-                    <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-                      03 · SYSTEM ARCHITECTURE FLOW
-                    </p>
-                    <h2 id="flow-heading" className="mt-1 mb-4 text-xl font-semibold text-[#09090B]">
-                      {isSoftwareFlagship
-                        ? "Transactional request & database boundary (click any stage)"
-                        : "End-to-end execution sequence (click any stage)"}
+                    <h2 id="flow-heading" className="mb-5 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">
+                      Step by step
                     </h2>
                     <InteractiveFlowDiagram nodes={study.flowNodes} />
                   </Card>
@@ -502,50 +383,51 @@ export default async function CaseStudyPage({
             )}
 
             {/* Key decisions */}
-            <section data-reveal-scope aria-labelledby="decisions-heading" className="mb-12">
-              <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-                04 · KEY DECISIONS &amp; TRADE-OFFS
-              </p>
-              <h2 id="decisions-heading" className="mt-1 mb-5 text-2xl font-semibold text-[#09090B]">
-                Why these choices were made
+            <section data-reveal-scope aria-labelledby="decisions-heading" className="mb-16 sm:mb-24">
+              <h2 id="decisions-heading" className="mb-5 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">
+                Choices I made
               </h2>
               <div
-                className={`grid grid-cols-1 gap-4 ${
+                className={`grid grid-cols-1 gap-8 ${
                   study.decisions.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"
                 }`}
               >
-                {study.decisions.map((d, i) => (
-                  <Card key={d.title} data-reveal-card className="p-5">
-                    <span className="font-mono text-xs font-semibold tracking-[0.08em] text-[#C2410C]">
-                      DECISION {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-2 text-base font-semibold text-[#09090B]">
-                      {d.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#524B4B]">
+                {study.decisions.map((d) => (
+                  <div key={d.title} data-reveal-card className="border-t border-black/20 pt-5">
+                    <h3 className="text-xl leading-snug font-semibold tracking-[-0.02em] text-[#09090B]">{d.title}</h3>
+                    <p className="mt-3 text-base leading-relaxed text-[#524B4B]">
                       {d.detail}
                     </p>
-                  </Card>
+                  </div>
                 ))}
               </div>
             </section>
 
             {/* Collapsible Honest Boundaries panel */}
-            <div className="mb-12">
+            <div className="mb-16 sm:mb-24">
               <HonestBoundariesPanel limits={study.limits} />
             </div>
 
             {/* Source documentation links */}
-            <section data-reveal-scope aria-labelledby="sources-heading" className="mb-12">
+            <section data-reveal-scope aria-labelledby="sources-heading" className="mb-16 sm:mb-24">
               <Card className="p-6">
-                <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-                  SOURCE DOCUMENTATION
-                </p>
-                <h2 id="sources-heading" className="mt-1 text-xl font-semibold text-[#09090B]">
+                <h2 id="sources-heading" className="mb-5 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">
                   {study.sourceDocs.length > 0
-                    ? "Traceable repository files"
-                    : "Privacy & audit boundary"}
+                    ? "Read the source"
+                    : "Why the code is private"}
                 </h2>
+                <p className="max-w-3xl text-base leading-relaxed text-[#524B4B]">
+                  {study.role} {study.status}.
+                  {sourceAtCommit && (
+                    <>
+                      {" "}
+                      <a href={sourceAtCommit} target="_blank" rel="noreferrer" className="font-semibold text-[#09090B] underline underline-offset-4">
+                        See the exact version I describe here
+                      </a>
+                      .
+                    </>
+                  )}
+                </p>
                 {study.sourceDocs.length > 0 ? (
                   <ul className="mt-4 grid gap-2.5 sm:grid-cols-3">
                     {study.sourceDocs.map((doc) => (
@@ -570,34 +452,22 @@ export default async function CaseStudyPage({
               </Card>
             </section>
 
-            {/* Previous / Next navigation */}
-            <nav
-              aria-label="Adjacent case studies"
-              className="grid grid-cols-1 gap-4 border-t border-black/10 pt-8 sm:grid-cols-2"
-            >
-              <Link
-                href={`/work/${previous.slug}`}
-                className="tech-card tech-card--interactive flex flex-col justify-between p-5"
-              >
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#6B6260]">
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  PREVIOUS · {previous.number}
-                </span>
-                <strong className="mt-2 text-lg font-semibold text-[#09090B]">
-                  {previous.fullTitle}
-                </strong>
-              </Link>
+            <nav aria-label="More projects">
               <Link
                 href={`/work/${next.slug}`}
-                className="tech-card tech-card--interactive flex flex-col justify-between p-5 sm:text-right"
+                className={`project-tile group flex flex-col justify-between gap-12 overflow-hidden rounded-[28px] p-6 sm:p-10 ${
+                  nextLook.dark ? "text-white" : "text-[#09090B]"
+                }`}
+                style={{ background: nextLook.background }}
               >
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#6B6260] sm:justify-end">
-                  NEXT · {next.number}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span className="text-lg font-semibold">Next project</span>
+                <span className="block transition-transform duration-500 ease-out group-hover:translate-x-3">
+                  <span className="block text-5xl leading-none font-semibold tracking-[-0.045em] sm:text-7xl">{next.fullTitle}</span>
+                  <span className="mt-4 block text-lg sm:text-xl">{nextLook.line}</span>
                 </span>
-                <strong className="mt-2 text-lg font-semibold text-[#09090B]">
-                  {next.fullTitle}
-                </strong>
+              </Link>
+              <Link href={`/work/${previous.slug}`} className="mt-5 inline-block py-2 text-base font-semibold text-[#09090B] underline underline-offset-4">
+                Or go back to {previous.fullTitle}
               </Link>
             </nav>
           </div>

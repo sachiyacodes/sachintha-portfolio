@@ -1,83 +1,60 @@
 "use client";
 
+import gsap from "gsap";
+import Image from "next/image";
 import Link from "next/link";
-import { Badge } from "@/components/ui/primitives";
+import { useEffect, useRef, useState } from "react";
+import { projectLook } from "@/data/projectLook";
 import { projects } from "@/data/projects";
 
-/*
- * Light Interactive Case-Study Rows (Ref 60.0s–66.0s):
- * Exiting [data-theme-dark] cross-fades the page smoothly (550ms) to warm alabaster (#F5F3F2).
- * Renders all 6 portfolio case studies with honest provenance badges (Real data, Synthetic data,
- * Private, Prerelease, Group project), left hexagonal icon container, crisp dark title, concise
- * summary, and right [->] square that darkens and smoothly expands its paired merged [->][Open]
- * action pill on hover without shifting row height.
- */
-
-function RowHexIcon({ index }: { index: number }) {
-  return (
-    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-black/[0.1] bg-white/80 text-[#09090B] transition-colors duration-200 group-hover:border-[#EA580C]/45 group-hover:bg-[#FFF5EC]">
-      <svg aria-hidden="true" viewBox="0 0 28 28" className="h-6 w-6">
-        <polygon
-          points="14,2.5 24,8.2 24,19.8 14,25.5 4,19.8 4,8.2"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.35"
-        />
-        {index === 0 && (
-          <circle cx="14" cy="14" r="3.5" fill="#EA580C" />
-        )}
-        {index === 1 && (
-          <path
-            d="M8.5 16.5 L12 12.5 L15.5 14.5 L19.5 10"
-            fill="none"
-            stroke="#EA580C"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        )}
-        {index === 2 && (
-          <rect
-            x="10"
-            y="10"
-            width="8"
-            height="8"
-            rx="1.5"
-            fill="none"
-            stroke="#EA580C"
-            strokeWidth="1.6"
-          />
-        )}
-        {index === 3 && (
-          <polygon
-            points="9,10 19,10 16,18 12,18"
-            fill="none"
-            stroke="#EA580C"
-            strokeWidth="1.5"
-          />
-        )}
-        {index === 4 && (
-          <path
-            d="M9 12 H19 M9 16 H19"
-            fill="none"
-            stroke="#EA580C"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        )}
-        {index >= 5 && (
-          <polygon
-            points="14,8.5 19,14 14,19.5 9,14"
-            fill="none"
-            stroke="#EA580C"
-            strokeWidth="1.5"
-          />
-        )}
-      </svg>
-    </div>
-  );
-}
-
+/* Every project as one line. A preview follows the pointer on desktop. */
 export function CapabilityRows() {
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const previewRef = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState<number | null>(null);
+
+  // A project preview follows the pointer and leans into the direction of travel
+  useEffect(() => {
+    const list = listRef.current;
+    const preview = previewRef.current;
+    if (!list || !preview) return;
+    const mm = gsap.matchMedia();
+    mm.add(
+      "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const x = gsap.quickTo(preview, "x", { duration: 0.55, ease: "power3.out" });
+        const y = gsap.quickTo(preview, "y", { duration: 0.55, ease: "power3.out" });
+        const rot = gsap.quickTo(preview, "rotation", { duration: 0.6, ease: "power3.out" });
+        let placed = false;
+        const move = (e: PointerEvent) => {
+          const row = (e.target as HTMLElement).closest<HTMLElement>("[data-row]");
+          if (!row) return;
+          const px = Math.min(e.clientX + 36, window.innerWidth - 380);
+          const py = Math.max(90, Math.min(e.clientY - 120, window.innerHeight - 260));
+          if (!placed) {
+            gsap.set(preview, { x: px, y: py });
+            placed = true;
+          }
+          x(px);
+          y(py);
+          rot(gsap.utils.clamp(-9, 9, e.movementX * 0.9));
+          setActive(Number(row.dataset.row));
+        };
+        const hide = () => {
+          placed = false;
+          setActive(null);
+        };
+        list.addEventListener("pointermove", move);
+        list.addEventListener("pointerleave", hide);
+        return () => {
+          list.removeEventListener("pointermove", move);
+          list.removeEventListener("pointerleave", hide);
+        };
+      },
+    );
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
       id="projects"
@@ -85,127 +62,62 @@ export function CapabilityRows() {
       className="py-20 sm:py-28"
     >
       <div className="mx-auto w-full max-w-[1240px] px-4 sm:px-6">
-        {/* Two-Tone Section Header */}
-        <div
-          data-reveal-scope
-          className="mb-12 flex flex-col justify-between gap-5 md:mb-14 md:flex-row md:items-end"
-        >
-          <div className="max-w-xl">
-            <p
-              data-reveal-block
-              className="font-mono text-xs font-medium tracking-[0.14em] text-[#C2410C] uppercase"
-            >
-              SELECTED WORK
-            </p>
-            <h2
-              id="case-study-rows-heading"
-              data-reveal-lines
-              className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] sm:text-[2.65rem] sm:leading-[1.08]"
-              style={{ color: "var(--theme-text)" }}
-            >
-              Seven projects.{" "}
-              <span style={{ color: "var(--theme-heading-accent)" }}>
-                Open any row for full details.
-              </span>
-            </h2>
-          </div>
-
-          <Link
-            href="/work"
-            className="ed-btn-secondary group w-fit"
+        <div data-reveal-scope className="mb-8 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
+          <h2
+            id="case-study-rows-heading"
+            data-reveal-lines
+            className="text-4xl leading-[1.04] font-semibold tracking-[-0.035em] sm:text-6xl"
+            style={{ color: "var(--theme-text)" }}
           >
-            <span>Filter &amp; Search Index</span>
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover:translate-x-0.5"
-            >
-              →
-            </span>
+            All nine projects.
+          </h2>
+          <Link href="/work" data-magnetic className="ed-btn-secondary w-fit">
+            Filter and search
           </Link>
         </div>
 
-        {/* Hairline-Divided Interactive Rows (Locked row height, smooth merged [->][Open] hover) */}
-        <div
-          data-reveal-scope
-          className="divide-y divide-black/[0.08] border-y"
-          style={{ borderColor: "var(--theme-border)" }}
-        >
+        <div ref={listRef} data-reveal-scope className="border-b border-black/12">
           {projects.map((project, idx) => (
             <Link
               key={project.slug}
               href={`/work/${project.slug}`}
               data-reveal-block
-              className="group relative flex flex-col gap-4 px-3 py-6 transition-colors duration-240 hover:bg-white/70 focus-visible:bg-white/70 sm:px-5 lg:grid lg:grid-cols-[auto_290px_1fr_auto] lg:items-center lg:gap-7"
-              style={{ borderColor: "var(--theme-border)" }}
+              data-row={idx}
+              className="group flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-t border-black/12 py-5 text-[#09090B] sm:py-6"
             >
-              {/* Left Hexagonal Icon + Number */}
-              <div className="flex items-center gap-4">
-                <RowHexIcon index={idx} />
-                <span
-                  className="font-mono text-xs font-medium tracking-[0.12em] lg:hidden"
-                  style={{ color: "var(--theme-muted)" }}
-                >
-                  {project.number} · {project.category.toUpperCase()}
-                </span>
-              </div>
-
-              {/* Project Title + Explicit Provenance Badges */}
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className="hidden font-mono text-xs font-medium lg:inline"
-                    style={{ color: "var(--theme-muted)" }}
-                  >
-                    {project.number}
-                  </span>
-                  <h3
-                    className="text-xl font-semibold tracking-[-0.02em] sm:text-2xl"
-                    style={{ color: "var(--theme-text)" }}
-                  >
-                    {project.title}
-                  </h3>
-                </div>
-
-                <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  {project.badges.map((badge) => (
-                    <Badge
-                      key={`${project.slug}-${badge.label}`}
-                      tone={badge.tone}
-                    >
-                      {badge.label}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              {/* Minimal 1-Line Role / Type — Full Details Live Inside /work/[slug] */}
-              <div className="max-w-lg">
-                <p
-                  className="text-sm font-medium"
-                  style={{ color: "var(--theme-muted)" }}
-                >
-                  {project.type}
-                </p>
-              </div>
-
-              {/* Right Paired Merged [->][Open] Action Control (Ref 60s–66s, zero height shift) */}
-              <div className="flex items-center justify-end">
-                <div className="inline-flex h-10 items-center">
-                  <span className="merge-btn-left inline-flex h-10 w-11 items-center justify-center border border-black/12 bg-[#ECE8E6] text-sm font-semibold text-[#09090B] transition-colors duration-240 group-hover:border-[#09090B] group-hover:bg-[#09090B] group-hover:text-white group-focus-visible:border-[#09090B] group-focus-visible:bg-[#09090B] group-focus-visible:text-white">
-                    <span
-                      aria-hidden="true"
-                      className="transition-transform duration-240 group-hover:translate-x-0.5"
-                    >
-                      →
-                    </span>
-                  </span>
-                  <span className="row-merge-reveal merge-btn-right inline-flex h-10 max-w-0 items-center overflow-hidden bg-[#09090B] font-sans text-xs font-semibold tracking-wide text-white opacity-0 transition-all duration-240 group-hover:max-w-[84px] group-hover:pr-4 group-hover:opacity-100 group-focus-visible:max-w-[84px] group-focus-visible:pr-4 group-focus-visible:opacity-100">
-                    Open
-                  </span>
-                </div>
-              </div>
+              <h3 className="text-2xl font-semibold tracking-[-0.03em] transition-[translate,color] duration-300 ease-out group-hover:translate-x-3 group-hover:text-[#C2410C] sm:text-4xl">
+                {project.shortTitle}
+              </h3>
+              <p className="text-base text-[#524B4B] sm:text-lg">{projectLook(project.slug).line}</p>
             </Link>
           ))}
+        </div>
+      </div>
+
+      <div
+        ref={previewRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-0 z-50 hidden lg:block"
+      >
+        <div
+          className={`relative h-[220px] w-[340px] overflow-hidden rounded-2xl bg-[#09090B] shadow-[0_28px_60px_-20px_rgba(9,9,11,0.45)] transition-[opacity,scale] duration-300 ease-out ${
+            active === null ? "scale-75 opacity-0" : "scale-100 opacity-100"
+          }`}
+        >
+          {projects.map((project, idx) =>
+            project.image ? (
+              <Image
+                key={project.slug}
+                src={project.image}
+                alt=""
+                fill
+                sizes="340px"
+                className={`object-cover object-left-top transition-opacity duration-200 ${
+                  active === idx ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ) : null,
+          )}
         </div>
       </div>
     </section>
