@@ -149,7 +149,7 @@ export const resumeData = {
       repoUrl: "https://github.com/sachiyacodes/retailpulse",
       repoLabel: "github.com/sachiyacodes/retailpulse",
       bullets: [
-        "Cleaned 1,003,214 retail sales rows and backtested weekly forecasts, keeping the simpler model when gains were 1.05%.",
+        "Cleaned 1,003,214 retail sales rows and backtested weekly forecasts, keeping the baseline when the best gain was only 1.05%.",
       ],
     },
     {

@@ -232,7 +232,7 @@ export const projects: PortfolioProject[] = [
     accentHex: "#06B6D4",
     type: "Data Pipeline, PostgreSQL Warehouse & Forecasting",
     summary:
-      "ETS improved on TSB by only 1.05%, so I kept the simpler baseline. Full-cohort weekly SKU forecasting across 1,067,371 real UCI Online Retail II rows (13 non-overlapping 4-week windows) alongside a PostgreSQL star schema.",
+      "ETS improved on TSB by only 1.05%, so I kept the baseline. Full-cohort weekly SKU forecasting across 1,067,371 real UCI Online Retail II rows (13 non-overlapping 4-week windows) alongside a PostgreSQL star schema.",
     proof:
       "Full >=26-week cohort on real UCI Online Retail II: ETS 0.5927 vs TSB 0.5990 weighted RMSSE (1.05%, short of 5% pass mark; duplicate sensitivity 1.07% — verdict unchanged).",
     badges: [
