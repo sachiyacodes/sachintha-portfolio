@@ -9,20 +9,20 @@ import {
 } from "@/components/BrandSignature";
 
 const STORAGE_KEY = "sachintha-loader-v1";
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const GLYPHS = "abcdefghijklmnopqrstuvwxyz";
 
-/* [SRC-VERIFIED] Exact timing constants from __identiaLoader */
+/* Short first-visit intro: the logo snaps together, then the page takes over (under 1s) */
 const TIMING = {
-  leftStart: 150,
-  rightStart: 950,
-  labelDuration: 650,
-  frag1: 1750,
-  frag2: 2130,
-  frag3: 2510,
-  fragDuration: 1000,
-  exit: 3750,
-  exitDuration: 1000,
-  cap: 6000,
+  leftStart: 0,
+  rightStart: 80,
+  labelDuration: 320,
+  frag1: 0,
+  frag2: 110,
+  frag3: 220,
+  fragDuration: 420,
+  exit: 700,
+  exitDuration: 320,
+  cap: 1500,
 };
 
 const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -122,14 +122,14 @@ export function SessionPreloader() {
     const decoders = [
       {
         el: leftRef.current,
-        text: "RESOLVING",
+        text: "Sachintha",
         start: TIMING.leftStart,
         end: TIMING.leftStart + TIMING.labelDuration,
         done: false,
       },
       {
         el: rightRef.current,
-        text: "EVIDENCE",
+        text: "Wijekoon",
         start: TIMING.rightStart,
         end: TIMING.rightStart + TIMING.labelDuration,
         done: false,
@@ -190,7 +190,7 @@ export function SessionPreloader() {
         window.clearInterval(glyphTimer);
       }
     };
-    const glyphTimer = window.setInterval(tick, 70);
+    const glyphTimer = window.setInterval(tick, 32);
     tick();
 
     // 3-fragment geometric mark assembly: dot -> stem -> D-arch
@@ -204,7 +204,7 @@ export function SessionPreloader() {
         [
           {
             opacity: 0,
-            transform: "translateY(12%) scale(0.94)",
+            transform: "translateY(40%) rotate(-8deg) scale(0.8)",
             filter: "blur(6px)",
           },
           { opacity: 1, transform: "none", filter: "blur(0px)" },
@@ -265,7 +265,7 @@ export function SessionPreloader() {
 
       const fade = wrap.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration: TIMING.exitDuration,
-        delay: 180,
+        delay: 0,
         easing: EASE_IN_OUT,
         fill: "both",
       });
@@ -295,7 +295,7 @@ export function SessionPreloader() {
     >
       <span
         ref={leftRef}
-        className="font-mono text-sm tracking-[0.14em] text-[#09090B] uppercase"
+        className="text-xl font-semibold tracking-[-0.02em] text-[#09090B]"
       >
         {"\u00A0".repeat(9)}
       </span>
@@ -332,7 +332,7 @@ export function SessionPreloader() {
 
       <span
         ref={rightRef}
-        className="font-mono text-sm tracking-[0.14em] text-[#09090B] uppercase"
+        className="text-xl font-semibold tracking-[-0.02em] text-[#09090B]"
       >
         {"\u00A0".repeat(8)}
       </span>
