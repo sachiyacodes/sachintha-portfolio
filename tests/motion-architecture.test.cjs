@@ -11,7 +11,7 @@ test("motion reconstruction files, personal portrait cutout, and /contact route 
     "src/components/motion/MotionEngine.tsx",
     "src/components/motion/SessionPreloader.tsx",
     "src/components/SiteHeader.tsx",
-    "src/components/HeroVoronoiStage.tsx",
+    "src/components/HomeHero.tsx",
     "src/components/MatchGame.tsx",
     "src/components/WhatIDo.tsx",
     "src/components/FeaturedWork.tsx",
@@ -47,4 +47,23 @@ test("globals.css registers typed @property color tokens and 0.55s polarity cros
   assert.match(css, /@property\s+--theme-dropdown-bg\b/);
   assert.match(css, /--theme-fade-duration:\s*0\.55s/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
+});
+
+test("globals.css keeps the styling that interactive sections rely on", () => {
+  const css = fs.readFileSync(path.join(root, "src/app/globals.css"), "utf8");
+  for (const name of [
+    "pitch-stripes",
+    "split-range",
+    "area-panel",
+    "area-shot",
+    "tile-shot",
+    "stack-slot",
+    "fraud-dot",
+    "flow-dot",
+    "hero-sentence",
+    "hero-chip",
+    "logo-loader",
+  ]) {
+    assert.ok(css.includes(`.${name}`), `globals.css lost the .${name} styles`);
+  }
 });

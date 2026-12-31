@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import { S_LOGO_BOTTOM_PATH, S_LOGO_ORANGE_PATH, S_LOGO_TOP_PATH, S_LOGO_VIEWBOX } from "@/components/BrandSignature";
+import { LOGO_DOTS, LOGO_ORANGE, LOGO_VIEWBOX } from "@/components/BrandSignature";
 
 export const shareSize = { width: 1200, height: 630 };
 
@@ -23,6 +23,8 @@ export async function shareCard({
     readFile(path.join(fonts, "Geist-Regular.ttf")),
   ]);
   const ink = dark ? "#FFFFFF" : "#09090B";
+  // Orange disappears on the orange backgrounds, so the odd dot turns white there
+  const accent = ["#F2792B", "#F79A45", "#B93A0B"].includes(background) ? (dark ? "#FBC98B" : "#FFFFFF") : dark ? LOGO_ORANGE : "#C2410C";
 
   return new ImageResponse(
     (
@@ -40,10 +42,10 @@ export async function shareCard({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 32, fontWeight: 600 }}>
-          <svg aria-hidden="true" viewBox={S_LOGO_VIEWBOX} width="72" height="50">
-            <path d={S_LOGO_TOP_PATH} fill={ink} />
-            <path d={S_LOGO_ORANGE_PATH} fill={background === "#F2792B" ? "#FFFFFF" : "#FA7921"} />
-            <path d={S_LOGO_BOTTOM_PATH} fill={ink} />
+          <svg aria-hidden="true" viewBox={LOGO_VIEWBOX} width="54" height="67">
+            {LOGO_DOTS.map((dot) => (
+              <circle key={dot.id} cx={dot.cx} cy={dot.cy} r="9.8" fill={dot.accent ? accent : ink} />
+            ))}
           </svg>
           Sachintha Wijekoon
         </div>
