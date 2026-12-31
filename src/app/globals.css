@@ -834,22 +834,10 @@ html.anim-ready .hero-sentence.is-in .sentence-text {
   transform-box: fill-box;
   transform-origin: center;
 }
-/* Waits a moment before showing, so quick page loads never flash it */
-.logo-loader {
-  animation: loader-in 0.3s ease 0.5s both;
-}
-.logo-loader circle {
-  animation: logo-hop 1.2s cubic-bezier(0.34, 1.5, 0.5, 1) infinite;
-}
 /* A small wave runs through the dots when the logo is hovered */
 @media (hover: hover) and (pointer: fine) {
   a:hover > .brand-signature circle {
     animation: logo-hop 0.7s cubic-bezier(0.34, 1.5, 0.5, 1) 1;
-  }
-}
-@keyframes loader-in {
-  from {
-    opacity: 0;
   }
 }
 @keyframes logo-hop {

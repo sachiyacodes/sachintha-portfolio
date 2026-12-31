@@ -371,13 +371,13 @@ export const projects: PortfolioProject[] = [
     imageAlt: "LanDrop peer-to-peer LAN transfer protocol diagram showing UDP discovery, TCP LZ4 streaming, and a 64-bit streaming checksum",
     imageNote: "Protocol architecture summary (no fabricated desktop GUI mockup)",
     repoUrl: "https://github.com/sachiyacodes/LanDrop",
-    releaseUrl: "https://github.com/sachiyacodes/LanDrop/releases/tag/v2.0.1-rc.1",
-    releaseLabel: "v2.0.1-rc.1",
+    releaseUrl: "https://github.com/sachiyacodes/LanDrop/releases/tag/v2.1.0-rc.1",
+    releaseLabel: "v2.1.0-rc.1",
     href: "https://github.com/sachiyacodes/LanDrop",
     hrefLabel: "View source on GitHub",
     featured: true,
     caveat:
-      "v2.0.1-rc.1 is an unsigned prerelease pending two-PC and WiFi Direct hardware tests. Plaintext LAN transport; not end-to-end encrypted.",
+      "v2.1.0-rc.1 is an unsigned prerelease, tried on one PC sending to itself; two-PC and hotspot tests are pending. Plaintext LAN transport; not end-to-end encrypted.",
   },
   {
     slug: "kdu-academic-advisor",

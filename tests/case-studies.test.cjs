@@ -86,12 +86,11 @@ test("external repository, commit snapshot, and documentation URLs use HTTPS and
   }
 });
 
-test("essential App Router files exist including custom 404, loading, error, sitemap, robots, and per-page/project Open Graph images", async () => {
+test("essential App Router files exist including custom 404, error, sitemap, robots, and per-page/project Open Graph images", async () => {
   const { caseStudies } = await import("../src/data/caseStudies.ts");
   const requiredFiles = [
     "src/app/layout.tsx",
     "src/app/page.tsx",
-    "src/app/loading.tsx",
     "src/app/error.tsx",
     "src/app/work/page.tsx",
     "src/app/work/opengraph-image.tsx",
@@ -105,6 +104,8 @@ test("essential App Router files exist including custom 404, loading, error, sit
   for (const rel of requiredFiles) {
     assert.ok(fs.existsSync(path.join(root, rel)), `Missing required route file: ${rel}`);
   }
+  // A root loading screen hides every page from visitors and bots without JavaScript
+  assert.ok(!fs.existsSync(path.join(root, "src/app/loading.tsx")), "src/app/loading.tsx must not come back");
   for (const study of caseStudies) {
     assert.equal(study.flowNodes.length, study.flow.length, `${study.slug} flowNodes must match flow steps`);
     if (study.templateTier === "data-ml-flagship") {
