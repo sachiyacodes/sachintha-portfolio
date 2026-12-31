@@ -41,7 +41,7 @@ export default function ResumePage() {
             data-reveal-hero
             className="relative overflow-hidden rounded-[28px] bg-[#FBC98B] p-6 sm:p-10 lg:min-h-[460px] lg:p-14"
           >
-            <div className="relative z-10 flex h-full max-w-[680px] flex-col justify-between gap-10 lg:min-h-[348px]">
+            <div className="relative z-10 flex h-full max-w-[680px] flex-col lg:max-w-[500px] xl:max-w-[680px] justify-between gap-10 lg:min-h-[348px]">
               <div>
                 <h1
                   data-reveal-lines
