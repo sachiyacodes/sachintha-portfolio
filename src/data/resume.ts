@@ -96,7 +96,7 @@ export const resumeData = {
     },
     {
       category: "Data & ML",
-      items: ["pandas", "scikit-learn", "Data Cleaning", "Forecasting", "Streamlit"],
+      items: ["pandas", "scikit-learn", "dbt", "Data Cleaning", "Forecasting", "Streamlit"],
     },
     {
       category: "Web & Software",
@@ -109,6 +109,28 @@ export const resumeData = {
   ] satisfies ResumeSkillGroup[],
   projects: [
     {
+      name: "FinGuard",
+      subtitle: "Card Fraud Detection Study",
+      stack: "Python, scikit-learn, NumPy, pandas",
+      caseStudyHref: "/work/finguard",
+      repoUrl: "https://github.com/sachiyacodes/finguard",
+      repoLabel: "github.com/sachiyacodes/finguard",
+      bullets: [
+        "Tested models on 284,807 real card transactions; caught 64 of 75 test frauds while flagging only 0.5% of payments.",
+      ],
+    },
+    {
+      name: "DataFlow",
+      subtitle: "Monthly ELT Pipeline & Warehouse",
+      stack: "Python, PostgreSQL, dbt, Docker",
+      caseStudyHref: "/work/dataflow",
+      repoUrl: "https://github.com/sachiyacodes/dataflow",
+      repoLabel: "github.com/sachiyacodes/dataflow",
+      bullets: [
+        "Loaded 25 months of real Olist data (99,441 orders) into a dbt star schema, matching order value to the cent.",
+      ],
+    },
+    {
       name: "Touchline",
       subtitle: "Premier League Match Probability App",
       stack: "Python, scikit-learn, FastAPI, Next.js",
@@ -116,7 +138,7 @@ export const resumeData = {
       repoUrl: "https://github.com/sachiyacodes/epl-match-outcome-predictor",
       repoLabel: "github.com/sachiyacodes/epl-match-outcome-predictor",
       bullets: [
-        "Cleaned 6,080 historical Premier League matches, tested 5 probability models on past seasons without future data leakage, and built a FastAPI + Next.js web app.",
+        "Tested 5 probability models on 6,080 Premier League matches without future data, then built a web app around them.",
       ],
     },
     {
@@ -127,7 +149,7 @@ export const resumeData = {
       repoUrl: "https://github.com/sachiyacodes/retailpulse",
       repoLabel: "github.com/sachiyacodes/retailpulse",
       bullets: [
-        "Cleaned 522,504 UCI retail sales rows into 14 PostgreSQL reporting views and evaluated a 14-day daily revenue forecast on held-out data.",
+        "Cleaned 1,003,214 retail sales rows and backtested weekly forecasts, keeping the simpler model when gains were 1.05%.",
       ],
     },
     {
@@ -137,18 +159,7 @@ export const resumeData = {
       caseStudyHref: "/work/ud-camera",
       repoLabel: "Private repository",
       bullets: [
-        "Built a store inventory and point-of-sale web app handling stock batches, supplier orders, safe concurrent checkouts, and locked invoice records.",
-      ],
-    },
-    {
-      name: "LanDrop & CommerceLab",
-      subtitle: "Windows LAN File App & E-Commerce Analytics",
-      stack: "C#, WPF, Python, BigQuery SQL",
-      caseStudyHref: "/work/landrop",
-      repoUrl: "https://github.com/sachiyacodes/LanDrop",
-      repoLabel: "github.com/sachiyacodes/LanDrop",
-      bullets: [
-        "Built LanDrop for local Wi-Fi/LAN PC file transfers in C#/WPF and CommerceLab for e-commerce funnel analysis in Python and BigQuery SQL.",
+        "Built a shop inventory and checkout web app covering stock batches, supplier orders and locked invoices.",
       ],
     },
   ] satisfies ResumeProject[],

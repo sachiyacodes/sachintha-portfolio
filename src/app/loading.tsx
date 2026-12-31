@@ -1,19 +1,14 @@
+import { S_LOGO_BOTTOM_PATH, S_LOGO_ORANGE_PATH, S_LOGO_TOP_PATH, S_LOGO_VIEWBOX } from "@/components/BrandSignature";
+
 export default function Loading() {
   return (
-    <div
-      aria-live="polite"
-      aria-busy="true"
-      className="mx-auto flex min-h-screen w-full max-w-[1240px] flex-col justify-center gap-4 px-4 py-16 sm:px-6"
-    >
-      <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-        LOADING
-      </p>
-      <div className="h-10 w-72 animate-pulse rounded-xl bg-black/[0.06]" />
-      <div className="h-5 max-w-xl animate-pulse rounded-lg bg-black/[0.05]" />
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="h-56 animate-pulse rounded-[22px] border border-black/[0.08] bg-white" />
-        <div className="h-56 animate-pulse rounded-[22px] border border-black/[0.08] bg-white" />
-      </div>
+    <div role="status" className="page-theme-shell flex min-h-screen items-center justify-center">
+      <span className="sr-only">Loading</span>
+      <svg aria-hidden="true" viewBox={S_LOGO_VIEWBOX} className="logo-loader h-14 w-auto overflow-visible">
+        <path d={S_LOGO_TOP_PATH} fill="#09090B" />
+        <path d={S_LOGO_ORANGE_PATH} fill="#FA7921" />
+        <path d={S_LOGO_BOTTOM_PATH} fill="#09090B" />
+      </svg>
     </div>
   );
 }

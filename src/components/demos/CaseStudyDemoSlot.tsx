@@ -17,10 +17,7 @@ function DemoFallback({
     <Card className="mb-12 p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#C2410C] uppercase">
-            INTERACTIVE ARTIFACT · VERIFIED STATIC DATASET
-          </p>
-          <h2 className="mt-1 text-xl font-semibold text-[#09090B]">{title}</h2>
+          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-[#09090B] sm:text-3xl">{title}</h2>
           <p className="mt-2 max-w-2xl text-sm text-[#524B4B]">{summary}</p>
         </div>
         {onActivate && (
