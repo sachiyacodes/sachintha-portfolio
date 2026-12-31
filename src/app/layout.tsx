@@ -40,6 +40,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         >
           Skip to main content
         </a>
+        {/* Without JavaScript, skip the intro and show everything in its finished state */}
+        <noscript>
+          <style>{"[data-intro]{display:none!important}.hero-sentence .sentence-text,.hero-chip{transform:none!important}"}</style>
+        </noscript>
         {children}
       </body>
     </html>

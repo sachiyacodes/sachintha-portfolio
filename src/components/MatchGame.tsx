@@ -58,6 +58,8 @@ export function MatchGame() {
   const [step, setStep] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const nextRef = useRef<HTMLButtonElement | null>(null);
+  const firstAnswerRef = useRef<HTMLButtonElement | null>(null);
+  const movedOn = useRef(false);
 
   const matches = GAME_ROUNDS[round];
   const finished = step >= matches.length;
@@ -82,7 +84,15 @@ export function MatchGame() {
     if (revealed) nextRef.current?.focus({ preventScroll: true });
   }, [revealed]);
 
+  // "Next match" disappears when pressed, so hand keyboard focus to the new answers
+  useEffect(() => {
+    if (!movedOn.current || revealed || pick || finished) return;
+    movedOn.current = false;
+    firstAnswerRef.current?.focus({ preventScroll: true });
+  }, [revealed, pick, finished]);
+
   const next = () => {
+    movedOn.current = true;
     if (finished) {
       setRound((r) => (r + 1) % GAME_ROUNDS.length);
       setPicks([]);
@@ -214,6 +224,7 @@ export function MatchGame() {
                     return (
                       <motion.button
                         key={outcome}
+                        ref={i === 0 ? firstAnswerRef : undefined}
                         type="button"
                         disabled={Boolean(pick) || finished}
                         onClick={() => setPicks((p) => [...p, outcome])}

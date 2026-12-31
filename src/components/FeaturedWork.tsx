@@ -334,7 +334,7 @@ export function FeaturedWork() {
                     <p className={`mt-4 max-w-md text-base leading-relaxed ${f.dark ? "text-white/85" : "text-[#2B2422]"}`}>
                       {f.body}
                     </p>
-                    <p className={`mt-3 text-sm ${f.dark ? "text-white/75" : "text-[#4A403D]"}`}>{f.tools}</p>
+                    <p className={`mt-3 text-sm ${f.dark ? "text-white" : "text-[#4A403D]"}`}>{f.tools}</p>
                   </div>
                   <Link
                     href={`/work/${f.slug}`}
