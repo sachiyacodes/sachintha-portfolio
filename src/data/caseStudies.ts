@@ -134,7 +134,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     decisions: [
       { title: "Preserve Time directly from ARFF", detail: "fetch_openml drops Time by default because OpenML marks it as ignore_attribute; parsing creditcard.arff.gz directly preserves strict chronological ordering." },
-      { title: "Separate tie-fix from tuning (v2 correction)", detail: "v1 isotonic calibration created 741 tied HGB scores at 0.5%/1.0%; margin ranking fixed the ties, while a 4-config val-only HGB grid lifted raw PR-AUC from 0.3354 to 0.7850." },
+      { title: "Separate tie-fix from tuning (v2 correction)", detail: "v1 isotonic calibration left many tied HGB scores; margin ranking fixed the ties, while a 4-config val-only HGB grid lifted PR-AUC to 0.7850." },
       { title: "Keep Logistic Regression on pre-set bar", detail: "At 0.5% capacity the two models differed by one fraud (64 vs 63 of 75), so Logistic Regression was kept because boosting missed the pre-set gain." },
     ],
     querySample: {
