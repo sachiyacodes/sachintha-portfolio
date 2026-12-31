@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CapabilityRows } from "@/components/CapabilityRows";
 import { FeaturedWork } from "@/components/FeaturedWork";
-import { HeroVoronoiStage } from "@/components/HeroVoronoiStage";
+import { HomeHero } from "@/components/HomeHero";
 import { HowIWork } from "@/components/HowIWork";
 import { MatchGame } from "@/components/MatchGame";
 import { PolarityMotionShell } from "@/components/motion/MotionEngine";
@@ -52,22 +52,18 @@ const credibilityFacts = [
   {
     value: "6,080",
     label: "football matches modelled",
-    source: "Touchline · MODEL_REPORT.md:7",
   },
   {
     value: "1,003,214",
     label: "retail sales rows cleaned",
-    source: "RetailPulse · docs/case-study-forecasting.md",
   },
   {
     value: "284,807",
     label: "card transactions tested",
-    source: "FinGuard · docs/case-study-finguard.md",
   },
   {
     value: "99,441",
     label: "online orders reconciled",
-    source: "DataFlow · docs/case-study-dataflow.md",
   },
 ];
 
@@ -79,15 +75,15 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
 
-      {/* 1. Session-gated warm alabaster preloader (name + 3-fragment mark, under 1s) */}
+      {/* 1. First-visit intro: scattered dots gather into the logo */}
       <SessionPreloader />
 
       {/* 2. Adaptive Header + Gliding Flip Pad + 3-Card Mega-Menu */}
       <SiteHeader />
 
       <main id="main-content">
-        {/* 3. Warm Atmospheric Hero + Sachintha's Portrait + Progressive White Voronoi Polygons + Hairline Metrics */}
-        <HeroVoronoiStage facts={credibilityFacts} />
+        {/* One sentence that says what I do, with small live pictures inside it */}
+        <HomeHero facts={credibilityFacts} />
 
         {/* Featured projects: sticky card stack */}
         <FeaturedWork />

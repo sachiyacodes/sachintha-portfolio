@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  S_LOGO_BOTTOM_PATH,
-  S_LOGO_ORANGE_PATH,
-  S_LOGO_TOP_PATH,
-  S_LOGO_VIEWBOX,
-} from "@/components/BrandSignature";
+import { LOGO_DOTS, LOGO_ORANGE, LOGO_VIEWBOX } from "@/components/BrandSignature";
 
 const STORAGE_KEY = "sachintha-loader-v1";
 const GLYPHS = "abcdefghijklmnopqrstuvwxyz";
@@ -16,13 +11,11 @@ const TIMING = {
   leftStart: 0,
   rightStart: 80,
   labelDuration: 320,
-  frag1: 0,
-  frag2: 110,
-  frag3: 220,
-  fragDuration: 420,
-  exit: 700,
+  dotStep: 22,
+  dotDuration: 480,
+  exit: 860,
   exitDuration: 320,
-  cap: 1500,
+  cap: 1700,
 };
 
 const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -51,9 +44,6 @@ export function SessionPreloader() {
   const leftRef = useRef<HTMLSpanElement | null>(null);
   const rightRef = useRef<HTMLSpanElement | null>(null);
   const markRef = useRef<SVGSVGElement | null>(null);
-  const frag1Ref = useRef<SVGPathElement | null>(null);
-  const frag2Ref = useRef<SVGPathElement | null>(null);
-  const frag3Ref = useRef<SVGPathElement | null>(null);
   const [removed, setRemoved] = useState(false);
 
   useEffect(() => {
@@ -193,30 +183,24 @@ export function SessionPreloader() {
     const glyphTimer = window.setInterval(tick, 32);
     tick();
 
-    // 3-fragment geometric mark assembly: dot -> stem -> D-arch
-    const frags = [
-      { el: frag1Ref.current, delay: TIMING.frag1 },
-      { el: frag2Ref.current, delay: TIMING.frag2 },
-      { el: frag3Ref.current, delay: TIMING.frag3 },
-    ];
-    for (const f of frags) {
-      f.el?.animate(
+    // Scattered dots gather into the S
+    markRef.current?.querySelectorAll("circle").forEach((dot, i) => {
+      const angle = i * 2.4;
+      const spread = 130 + (i % 3) * 55;
+      dot.animate(
         [
-          {
-            opacity: 0,
-            transform: "translateY(40%) rotate(-8deg) scale(0.8)",
-            filter: "blur(6px)",
-          },
-          { opacity: 1, transform: "none", filter: "blur(0px)" },
+          { opacity: 0, transform: `translate(${Math.cos(angle) * spread}px, ${Math.sin(angle) * spread}px) scale(0.4)` },
+          { opacity: 1, offset: 0.35 },
+          { opacity: 1, transform: "none" },
         ],
         {
-          duration: TIMING.fragDuration,
-          delay: f.delay,
-          easing: EASE_OUT,
+          duration: TIMING.dotDuration,
+          delay: i * TIMING.dotStep,
+          easing: "cubic-bezier(0.3, 1.35, 0.5, 1)",
           fill: "both",
         },
       );
-    }
+    });
 
     let finished = false;
     const timers: number[] = [];
@@ -300,34 +284,10 @@ export function SessionPreloader() {
         {"\u00A0".repeat(9)}
       </span>
 
-      {/* Central 3-fragment assembly of Sachintha's uploaded 3-piece S logo */}
-      <svg
-        ref={markRef}
-        aria-hidden="true"
-        viewBox={S_LOGO_VIEWBOX}
-        className="h-14 w-auto overflow-visible text-[#09090B]"
-      >
-        {/* Fragment 1: top curved S-blade */}
-        <path
-          ref={frag1Ref}
-          d={S_LOGO_TOP_PATH}
-          fill="currentColor"
-          style={{ opacity: 0 }}
-        />
-        {/* Fragment 2: centre vivid orange parallelogram core */}
-        <path
-          ref={frag2Ref}
-          d={S_LOGO_ORANGE_PATH}
-          fill="#FA7921"
-          style={{ opacity: 0 }}
-        />
-        {/* Fragment 3: bottom curved S-blade */}
-        <path
-          ref={frag3Ref}
-          d={S_LOGO_BOTTOM_PATH}
-          fill="currentColor"
-          style={{ opacity: 0 }}
-        />
+      <svg ref={markRef} aria-hidden="true" viewBox={LOGO_VIEWBOX} className="h-20 w-auto overflow-visible">
+        {LOGO_DOTS.map((dot) => (
+          <circle key={dot.id} cx={dot.cx} cy={dot.cy} r="9.8" fill={dot.accent ? LOGO_ORANGE : "#09090B"} style={{ opacity: 0 }} />
+        ))}
       </svg>
 
       <span
