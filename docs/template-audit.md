@@ -18,7 +18,6 @@ Inspected 17 November 2026. The three ZIP archives are unpacked under `templates
 ## Prototype motion decisions
 
 - Headline words enter from a clipped mask once, with the content present without JavaScript.
-- The UD Camera scene opens with a restrained mask and a small media offset; it remains a normal link/section on touch and keyboard.
 - Theme changes use CSS token transitions and persisted light/dark choice, without a blocking overlay.
 - `prefers-reduced-motion` removes entrance, parallax and smooth-scroll motion.
 - There is no scroll hijacking, custom cursor, fabricated result, or template imagery.
